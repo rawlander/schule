@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="UTF-8">
+<html lang="de" data-fach="de"><head><meta charset="UTF-8">
 <meta name="ablauf" content="2026-12-17">
 <meta name="kurs" content="Deutsch 8">
 <meta name="robots" content="noindex, nofollow">
@@ -20,25 +20,119 @@
 <style>
 html.ka-abgelaufen body>*:not(.ka-weg){display:none}
 .ka-weg{max-width:640px;margin:15vh auto;padding:0 20px;font-family:Assistant,Arial,Helvetica,sans-serif;color:#605f5f}
-.ka-weg h1{color:#193b8f;font-weight:400;font-size:30px}
+.ka-weg h1{color:#7A5236;font-weight:400;font-size:30px}
 </style>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700&display=swap">
 <style>
-body{margin:0;font-family:Assistant,Arial,Helvetica,sans-serif;color:#605f5f;background:#fff;font-size:18px}
+:root{--fa:#7A5236;--fa2:#C8714E;--fa-hell:#F3EADB;--fa-hl:#E2B65A;--fa-linie:#CBB89A;--ink:#4A3F35;--papier:#FCF9F3}
+body{margin:0;font-family:Assistant,Arial,Helvetica,sans-serif;color:var(--ink);background:var(--papier);font-size:18px}
 .wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px}
-header{border-bottom:3px solid #b1b2b3;padding-bottom:14px;margin-bottom:24px;display:flex;align-items:center;gap:16px}
+header{border-bottom:3px solid var(--fa-linie);padding-bottom:14px;margin-bottom:18px;display:flex;align-items:center;gap:16px}
 header img{height:56px}
-.k{color:#193b8f;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin:0}
-h1{color:#193b8f;font-weight:400;font-size:32px;margin:2px 0 0}
+.k{color:var(--fa2);font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin:0}
+h1{color:var(--fa);font-weight:800;font-size:32px;margin:2px 0 0}
+.band{margin:0 0 18px;text-align:center}
 ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-a{display:flex;align-items:center;gap:14px;text-decoration:none;color:#193b8f;background:#e6e9ea;padding:12px 16px;font-weight:700}
-a:hover{background:#193b8f;color:#fff}
-.nr{min-width:2.2em;height:2.2em;display:flex;align-items:center;justify-content:center;background:#193b8f;color:#fff}
-a:hover .nr{background:#fff;color:#193b8f}
-.f{margin-top:28px;font-size:14px}
-</style></head><body><div class="wrap">
-<header><img src="../../assets/kapu-bildmarke.png" alt="Kapu" onerror="this.remove()"><div><p class="k">Deutsch · Klasse 8</p><h1>Wilhelm Tell – Held, Tyrann, Tat</h1></div></header>
-<ol><li><a href="tell-std01-held-oder-tyrann.html"><span class="nr">1</span><span class="t">Held oder Tyrann?</span></a></li><li><a href="tell-std02-exposition.html"><span class="nr">2</span><span class="t">Exposition I.1: Ort und Atmosphäre</span></a></li><li><a href="tell-std03-auftritt-des-helden.html"><span class="nr">3</span><span class="t">Auftritt des Helden</span></a></li><li><a href="tell-std04-dramentheorie-1.html"><span class="nr">4</span><span class="t">Dramentheorie I</span></a></li><li><a href="tell-std05-erregendes-moment.html"><span class="nr">5</span><span class="t">Erregendes Moment I.3</span></a></li><li><a href="tell-std06-quellenkritik.html"><span class="nr">6</span><span class="t">Quellenkritik: Wer erzählt Tell richtig?</span></a></li><li><a href="tell-std07-hoehepunkt-spielen.html"><span class="nr">7</span><span class="t">Höhepunkt III.3 (1)</span></a></li><li><a href="tell-std08-hoehepunkt-analyse.html"><span class="nr">8</span><span class="t">Höhepunkt III.3 (2)</span></a></li><li><a href="tell-std09-schiller-frisch.html"><span class="nr">9</span><span class="t">Schiller und Frisch</span></a></li><li><a href="tell-std10-hohle-gasse.html"><span class="nr">10</span><span class="t">Lösung IV.3: Hohle Gasse</span></a></li><li><a href="tell-std11-dramentheorie-2.html"><span class="nr">11</span><span class="t">Dramentheorie II</span></a></li><li><a href="tell-std12-produkt.html"><span class="nr">12</span><span class="t">Produkt und Reflexion</span></a></li></ol>
-<p class="f">Online bis <span data-ablauf-text></span>. Dramentext: Friedrich Schiller, „Wilhelm Tell“ (1804), gemeinfrei. Bilder: KI-generierte Illustrationen für den Unterricht.</p>
+a{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--fa);background:var(--fa-hell);padding:12px 16px;font-weight:700;border-left:4px solid transparent}
+a:hover{border-left-color:var(--fa2);background:#EFE2CC}
+.nr{min-width:2.2em;height:2.2em;display:flex;align-items:center;justify-content:center;background:var(--fa);color:#fff;border-radius:50%}
+.neu{margin-left:auto;font-size:12px;font-weight:700;color:var(--fa2);text-transform:uppercase;letter-spacing:.06em}
+.f{margin-top:28px;font-size:14px;color:#6E6257}
+.ka-weg h1{color:var(--fa)!important}
+
+.dd .ink{fill:none;stroke:#3E2F25;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.dd .ink2{fill:none;stroke:#3E2F25;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dd .fine{fill:none;stroke:#5A4636;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.dd .paper{fill:#FFFDF8;stroke:#3E2F25;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dd .dot{fill:#3E2F25}
+.dd .hl-ocker{fill:#E2B65A;opacity:.7;mix-blend-mode:multiply}
+.dd .hl-salbei{fill:#A9B98F;opacity:.75;mix-blend-mode:multiply}
+.dd .hl-sand{fill:#E8D7BC;opacity:.9;mix-blend-mode:multiply}
+.dd .hl-terra{fill:#C8714E;opacity:.55;mix-blend-mode:multiply}
+.dd .stift{fill:none;stroke:#C8714E;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.dd .star{fill:#E2B65A;stroke:#3E2F25;stroke-width:1.5;stroke-linejoin:round}
+svg.dd .tw{transform-box:fill-box;transform-origin:50% 50%;animation:fxTwinkle 2.6s ease-in-out infinite;animation-delay:var(--fxd,0s)}
+svg.dd .fx-bob{animation:fxBob 4.6s ease-in-out infinite alternate;animation-delay:var(--fxd,0s)}
+svg.dd .fx-sway{transform-box:fill-box;transform-origin:50% 100%;animation:fxSway 5.2s ease-in-out infinite alternate;animation-delay:var(--fxd,0s)}
+@keyframes fxTwinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.28) rotate(16deg)}}
+@keyframes fxBob{from{transform:translateY(1.5px) rotate(-1.6deg)}to{transform:translateY(-3px) rotate(1.6deg)}}
+@keyframes fxSway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+html.still svg.dd :is(.tw,.fx-bob,.fx-sway){animation:none!important}
+@media (prefers-reduced-motion:reduce){svg.dd :is(.tw,.fx-bob,.fx-sway){animation:none}}
+@media print{svg.dd *{animation:none!important}}
+
+</style></head></head><body><div class="wrap">
+<header><img src="../../assets/kapu-bildmarke.png" alt="Kapu" onerror="this.remove()"><div><p class="k">Deutsch · Klasse 8</p><h1>Wilhelm Tell – Held, Tyrann, Tat</h1></div></header><div class="band"><svg class="dd dd-strip" viewBox="0 0 840 120" aria-hidden="true" style="height:78px;max-width:100%"><g transform="translate(0 0)">
+<g transform="translate(26 24)"><circle class="hl-ocker" r="12"/><g class="fine"><path d="M0 -18 v-5 M15 -10 l4 -3 M18 4 h5 M-15 -10 l-4 -3"/></g></g>
+<path class="hl-salbei" transform="translate(4 4)" d="M6 80 L36 36 L50 54 L68 22 L94 66 L104 54 L116 80 Z"/>
+<path class="ink" d="M6 80 L36 36 L50 54 L68 22 L94 66 L104 54 L116 80"/>
+<path class="paper" d="M60 35 L68 22 L76 35 L71 32 L66 36 Z"/>
+<path class="ink2" d="M28 48 l6 4 l5 -3"/>
+<path class="hl-sand" d="M4 86 H116 V112 H4 Z" opacity=".55"/>
+<path class="ink2" d="M8 92 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0"/>
+<path class="fine" d="M18 104 q8 -5 16 0 t16 0 t16 0 t16 0 t16 0"/>
+<g class="fx-bob"><path class="paper" d="M70 96 h24 l-4 6 h-16 z"/><path class="ink2" d="M82 96 V84 l9 8"/></g></g><g transform="translate(120 0)">
+<g transform="rotate(-12 60 60)">
+ <path class="hl-ocker" transform="translate(4 5)" d="M16 66 Q60 60 104 55 L106 64 Q60 69 18 75 Z"/>
+ <path class="paper" d="M16 64 Q60 58 102 53 L104 62 Q60 67 18 73 Z"/>
+ <path class="ink" d="M84 18 Q104 58 86 100"/>
+ <path class="fine" d="M84 18 L66 58 L86 100"/>
+ <path class="ink2" d="M34 58 L114 49"/>
+ <path class="dot" d="M114 49 l-9 -5 l2 5.5 l-1 5.5 z"/>
+ <path class="ink2" d="M34 58 l-7 -6 M34 58 l-7 6 M40 57.5 l-7 -6 M40 57.5 l-7 6"/>
+ <path class="ink2" d="M46 68 q6 12 -2 17"/>
+ <path class="fine" d="M24 67 l10 -1 M24 71 l12 -1.4"/>
+</g></g><g transform="translate(240 0)">
+<path class="hl-sand" d="M18 112 q42 -10 86 0"/>
+<path class="ink2" d="M20 110 q40 -8 82 0"/>
+<path class="ink" d="M60 110 L63 46"/>
+<g class="fx-sway">
+ <path class="hl-ocker" transform="translate(4 4)" d="M28 48 Q62 60 96 46 Q62 36 28 48 Z"/>
+ <path class="paper" d="M44 46 Q46 20 63 18 Q80 20 81 44 Q62 50 44 46 Z"/>
+ <path class="paper" d="M28 48 Q62 60 96 46 Q62 38 28 48 Z"/>
+ <path class="hl-salbei" d="M45 40 Q62 46 80 39 L81 34 Q62 40 45 35 Z"/>
+ <path class="stift" d="M76 26 Q96 6 108 12 Q94 22 80 32"/>
+ <path class="fine" d="M84 22 l6 -3 M90 17 l5 -2"/>
+</g></g><g transform="translate(360 0)">
+<path class="hl-terra" transform="translate(5 4)" d="M60 40 C40 28 18 42 22 66 C26 92 46 102 60 94 C74 102 94 92 98 66 C102 42 80 28 60 40 Z"/>
+<path class="ink" d="M60 40 C40 28 18 42 22 66 C26 92 46 102 60 94 C74 102 94 92 98 66 C102 42 80 28 60 40 Z"/>
+<path class="ink2" d="M60 40 Q61 28 68 20"/>
+<path class="hl-salbei" d="M66 30 Q80 18 90 26 Q78 38 66 30 Z"/>
+<path class="ink2" d="M66 30 Q80 18 90 26 Q78 38 66 30 Z"/>
+<path class="fine" d="M34 58 q2 -8 10 -12"/>
+<path class="ink2" d="M6 66 L114 58"/>
+<path class="dot" d="M116 58 l-10 -5 l2 5.6 l-1.4 5.8 z"/>
+<path class="ink2" d="M8 66 l-6 -7 M8 66 l-6 7 M15 65.5 l-6 -7 M15 65.5 l-6 7"/>
+<g transform="translate(104 30)"><g class="tw"><path class="stift" d="M0 0 q6 -8 12 -2 q4 6 -3 8 q-6 1 -5 -6"/></g></g></g><g transform="translate(480 0)">
+<path class="hl-ocker" transform="translate(3 4)" d="M12 96 L30 90 L60 28 L74 46 L92 68 L108 96 Z"/>
+<path class="ink2" d="M6 98 H114"/>
+<path class="ink" d="M12 96 L30 90 L60 28 L74 46 L92 68 L108 96"/>
+<circle class="paper" cx="30" cy="90" r="4"/><circle class="paper" cx="74" cy="46" r="4"/><circle class="paper" cx="92" cy="68" r="4"/>
+<path class="ink2" d="M60 28 V8"/>
+<g class="fx-sway"><path class="hl-terra" d="M60 9 l18 5 l-18 6 z"/><path class="ink2" d="M60 9 l18 5 l-18 6"/></g>
+<g transform="translate(96 22)"><g class="tw"><path class="star" d="M0,-7 L2,-2.2 L7,-2 L3,1.5 L4.4,6.5 L0,3.6 L-4.4,6.5 L-3,1.5 L-7,-2 L-2,-2.2 Z"/></g></g></g><g transform="translate(600 0)">
+<path class="hl-sand" d="M38 100 h44 v8 h-44 z"/>
+<path class="ink" d="M60 26 V102 M40 104 h40"/>
+<circle class="paper" cx="60" cy="24" r="5"/>
+<g class="fx-sway" style="transform-origin:50% 0">
+ <path class="ink" d="M20 42 L100 32"/>
+ <path class="fine" d="M22 42 L12 66 M22 42 L34 66 M98 32 L88 54 M98 32 L110 54"/>
+ <path class="hl-terra" d="M8 66 q15 14 30 0 z"/><path class="ink2" d="M8 66 q15 14 30 0 z"/>
+ <path class="hl-salbei" d="M84 54 q15 14 30 0 z"/><path class="ink2" d="M84 54 q15 14 30 0 z"/>
+</g>
+<path class="stift" d="M10 16 q4 -8 10 -4 q4 4 -4 8 v4"/><circle class="dot" cx="16" cy="30" r="2"/></g><g transform="translate(720 0)">
+<path class="hl-ocker" transform="translate(4 5)" d="M16 52 h84 v48 h-84 z"/>
+<path class="paper" d="M16 52 h84 v48 h-84 z"/>
+<path class="ink2" d="M16 66 h84"/>
+<path class="fine" d="M24 78 h30 M24 88 h46 M66 78 h26"/>
+<g transform="rotate(-12 16 50)">
+ <path class="paper" d="M16 36 h84 v14 h-84 z"/>
+ <path class="hl-salbei" d="M24 36 l10 14 h10 l-10 -14 z M48 36 l10 14 h10 l-10 -14 z M72 36 l10 14 h10 l-10 -14 z"/>
+ <path class="ink2" d="M16 36 h84 v14 h-84 z"/>
+</g>
+<circle class="dot" cx="19" cy="52" r="3"/>
+<g transform="translate(104 24)"><g class="tw"><path class="star" d="M0,-7 L2,-2.2 L7,-2 L3,1.5 L4.4,6.5 L0,3.6 L-4.4,6.5 L-3,1.5 L-7,-2 L-2,-2.2 Z"/></g></g></g></svg></div>
+<ol><li><a href="tell-std01-held-oder-tyrann.html"><span class="nr">1</span><span class="t">Held oder Tyrann?</span></a></li><li><a href="tell-std02-exposition.html"><span class="nr">2</span><span class="t">Exposition I.1: Ort und Atmosphäre</span></a></li><li><a href="tell-std03-auftritt-des-helden.html"><span class="nr">3</span><span class="t">Auftritt des Helden</span></a></li><li><a href="tell-std04-dramentheorie-1.html"><span class="nr">4</span><span class="t">Dramentheorie I</span></a></li><li><a href="tell-std05-erregendes-moment.html"><span class="nr">5</span><span class="t">Erregendes Moment I.3</span></a></li><li><a href="tell-std06-quellenkritik.html"><span class="nr">6</span><span class="t">Quellenkritik: Wer erzählt Tell richtig?</span></a></li><li><a href="tell-std07-hoehepunkt-spielen.html"><span class="nr">7</span><span class="t">Höhepunkt III.3 (1)</span></a></li><li><a href="tell-std08-hoehepunkt-analyse.html"><span class="nr">8</span><span class="t">Höhepunkt III.3 (2)</span></a></li><li><a href="tell-std09-schiller-frisch.html"><span class="nr">9</span><span class="t">Schiller und Frisch</span></a></li><li><a href="tell-std10-hohle-gasse.html"><span class="nr">10</span><span class="t">Lösung IV.3: Hohle Gasse</span><span class="neu">+ Kino-Zusatz</span></a></li><li><a href="tell-std11-dramentheorie-2.html"><span class="nr">11</span><span class="t">Dramentheorie II</span><span class="neu">+ Filmanfang</span></a></li><li><a href="tell-std12-produkt.html"><span class="nr">12</span><span class="t">Produkt und Reflexion</span><span class="neu">+ Filmvergleich</span></a></li></ol>
+<p class="f">Online bis <span data-ablauf-text></span>. Dramentext: Friedrich Schiller, „Wilhelm Tell“ (1804), gemeinfrei. Bilder: KI-generierte Illustrationen für den Unterricht. Doodles: eigene Zeichnungen. Filmausschnitte zeigt die Lehrkraft im Unterricht.</p>
 </div></body></html>
