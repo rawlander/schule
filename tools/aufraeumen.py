@@ -5,6 +5,11 @@ Jede Schülerseite liegt in seiten/<name>/index.html und trägt im <head>:
     <meta name="ablauf" content="JJJJ-MM-TT">   letzter Tag, an dem sie online ist
     <meta name="kurs"   content="EF Informatik"> optional, für die Übersicht
     <meta name="uebersicht" content="nein">      optional: online, aber nicht in seiten.json/Übersicht
+    <meta name="reihe"  content="Wilhelm Tell">  optional: Unterrichtsreihe für das Inhaltsverzeichnis (index.html)
+    <meta name="fach"   content="Informatik">    optional, sonst aus „kurs“ abgeleitet
+    <meta name="stufe"  content="10">            optional, sonst aus „kurs“ bzw. Ordnernamen abgeleitet
+Weitere .html-Dateien im Ordner erscheinen als „unterseiten“ (Titel aus <title>), sofern sie nicht
+<meta name="uebersicht" content="nein"> tragen.
 
 Das Skript
   1. löscht mit --loeschen alle Seiten, deren Ablaufdatum vor heute (Europe/Berlin) liegt,
@@ -38,6 +43,35 @@ def titel(text, fallback):
     return html.unescape(m.group(1)).strip() if m else fallback
 
 
+def fach_von(kurs, ordner):
+    k = (kurs + " " + ordner).lower()
+    for schluessel, name in (("informatik", "Informatik"), ("-inf-", "Informatik"), ("nieder", "Niederländisch"),
+                             ("-nl-", "Niederländisch"), ("deutsch", "Deutsch"), ("-de-", "Deutsch")):
+        if schluessel in k:
+            return name
+    return "Allgemein"
+
+
+def stufe_von(kurs, ordner):
+    m = re.search(r"\b(EF|Q1|Q2)\b", kurs, re.I) or re.match(r"(ef|q1|q2)-", ordner)
+    if m:
+        return m.group(1).upper()
+    m = re.search(r"\b(5|6|7|8|9|10)\b", kurs) or re.match(r"(\d+)-", ordner)
+    return m.group(1) if m else ""
+
+
+def unterseiten(ordner):
+    liste = []
+    for f in sorted(ordner.glob("*.html")):
+        if f.name == "index.html":
+            continue
+        t = f.read_text(encoding="utf-8", errors="replace")
+        if (meta(t, "uebersicht") or "").strip().lower() in ("nein", "no", "false", "0"):
+            continue
+        liste.append({"titel": titel(t, f.stem), "pfad": f"seiten/{ordner.name}/{f.name}"})
+    return liste
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--loeschen", action="store_true", help="abgelaufene Seiten löschen")
@@ -63,6 +97,10 @@ def main():
         eintrag = {"ordner": ordner.name, "titel": titel(text, ordner.name),
                    "kurs": meta(text, "kurs") or "", "ablauf": ablauf.isoformat(),
                    "pfad": f"seiten/{ordner.name}/",
+                   "fach": meta(text, "fach") or fach_von(meta(text, "kurs") or "", ordner.name),
+                   "stufe": meta(text, "stufe") or stufe_von(meta(text, "kurs") or "", ordner.name),
+                   "reihe": meta(text, "reihe") or "",
+                   "unterseiten": unterseiten(ordner),
                    "versteckt": (meta(text, "uebersicht") or "").strip().lower() in ("nein", "no", "false", "0")}
         (abgelaufen if ablauf < heute else aktiv).append(eintrag)
 

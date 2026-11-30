@@ -6,63 +6,172 @@
    "titel": "Marsrover: Parameter und Rückgabe",
    "kurs": "EF Informatik",
    "ablauf": "2026-12-15",
-   "pfad": "seiten/ef-inf-marsrover-parameter/"
+   "pfad": "seiten/ef-inf-marsrover-parameter/",
+   "fach": "Informatik",
+   "stufe": "EF",
+   "reihe": "Greenfoot-Marsrover",
+   "unterseiten": []
   },
   {
    "ordner": "q1-nl-oefenuur-grammatica-spelling-lezen",
    "titel": "Oefenuur Q1 – grammatica, spelling en lezen",
    "kurs": "Q1 Niederländisch",
    "ablauf": "2026-12-16",
-   "pfad": "seiten/q1-nl-oefenuur-grammatica-spelling-lezen/"
+   "pfad": "seiten/q1-nl-oefenuur-grammatica-spelling-lezen/",
+   "fach": "Niederländisch",
+   "stufe": "Q1",
+   "reihe": "Proefwerk-voorbereiding",
+   "unterseiten": []
   },
   {
    "ordner": "8-de-tell",
    "titel": "Wilhelm Tell – Held, Tyrann, Tat (Deutsch 8)",
    "kurs": "Deutsch 8",
    "ablauf": "2026-12-17",
-   "pfad": "seiten/8-de-tell/"
+   "pfad": "seiten/8-de-tell/",
+   "fach": "Deutsch",
+   "stufe": "8",
+   "reihe": "Wilhelm Tell",
+   "unterseiten": [
+    {
+     "titel": "Tell – Stunde 1: Held oder Tyrann?",
+     "pfad": "seiten/8-de-tell/tell-std01-held-oder-tyrann.html"
+    },
+    {
+     "titel": "Tell – Stunde 2: Exposition I.1: Ort und Atmosphäre",
+     "pfad": "seiten/8-de-tell/tell-std02-exposition.html"
+    },
+    {
+     "titel": "Tell – Stunde 3: Auftritt des Helden",
+     "pfad": "seiten/8-de-tell/tell-std03-auftritt-des-helden.html"
+    },
+    {
+     "titel": "Tell – Stunde 4: Dramentheorie I",
+     "pfad": "seiten/8-de-tell/tell-std04-dramentheorie-1.html"
+    },
+    {
+     "titel": "Tell – Stunde 5: Erregendes Moment I.3",
+     "pfad": "seiten/8-de-tell/tell-std05-erregendes-moment.html"
+    },
+    {
+     "titel": "Tell – Stunde 6: Quellenkritik: Wer erzählt Tell richtig?",
+     "pfad": "seiten/8-de-tell/tell-std06-quellenkritik.html"
+    },
+    {
+     "titel": "Tell – Stunde 7: Höhepunkt III.3 (1)",
+     "pfad": "seiten/8-de-tell/tell-std07-hoehepunkt-spielen.html"
+    },
+    {
+     "titel": "Tell – Stunde 8: Höhepunkt III.3 (2)",
+     "pfad": "seiten/8-de-tell/tell-std08-hoehepunkt-analyse.html"
+    },
+    {
+     "titel": "Tell – Stunde 9: Schiller und Frisch",
+     "pfad": "seiten/8-de-tell/tell-std09-schiller-frisch.html"
+    },
+    {
+     "titel": "Tell – Stunde 10: Lösung IV.3: Hohle Gasse",
+     "pfad": "seiten/8-de-tell/tell-std10-hohle-gasse.html"
+    },
+    {
+     "titel": "Tell – Stunde 11: Dramentheorie II",
+     "pfad": "seiten/8-de-tell/tell-std11-dramentheorie-2.html"
+    },
+    {
+     "titel": "Tell – Stunde 12: Produkt und Reflexion",
+     "pfad": "seiten/8-de-tell/tell-std12-produkt.html"
+    }
+   ]
   },
   {
    "ordner": "q1-nl-foutenanalyse",
    "titel": "Mijn foutenanalyse Nederlands",
    "kurs": "Q1 Niederländisch",
    "ablauf": "2026-12-23",
-   "pfad": "seiten/q1-nl-foutenanalyse/"
+   "pfad": "seiten/q1-nl-foutenanalyse/",
+   "fach": "Niederländisch",
+   "stufe": "Q1",
+   "reihe": "Schrijven & overwerken",
+   "unterseiten": []
   },
   {
    "ordner": "q1-nl-oefenboekje-grammatica",
    "titel": "Oefenboekje · Grammatica in de sociale-mediawereld",
    "kurs": "Q1 Niederländisch",
    "ablauf": "2026-12-23",
-   "pfad": "seiten/q1-nl-oefenboekje-grammatica/"
+   "pfad": "seiten/q1-nl-oefenboekje-grammatica/",
+   "fach": "Niederländisch",
+   "stufe": "Q1",
+   "reihe": "Proefwerk-voorbereiding",
+   "unterseiten": []
   },
   {
    "ordner": "6-inf-scratch-beetle-race",
    "titel": "Plateau-Check Beetle-Race",
    "kurs": "Informatik 6",
    "ablauf": "2026-12-23",
-   "pfad": "seiten/6-inf-scratch-beetle-race/"
+   "pfad": "seiten/6-inf-scratch-beetle-race/",
+   "fach": "Informatik",
+   "stufe": "6",
+   "reihe": "Scratch-Reihe",
+   "unterseiten": []
   },
   {
    "ordner": "6-inf-scratch-plateau-check",
    "titel": "Plateau-Check Scratch",
    "kurs": "Informatik 6",
    "ablauf": "2026-12-23",
-   "pfad": "seiten/6-inf-scratch-plateau-check/"
+   "pfad": "seiten/6-inf-scratch-plateau-check/",
+   "fach": "Informatik",
+   "stufe": "6",
+   "reihe": "Scratch-Reihe",
+   "unterseiten": []
   },
   {
    "ordner": "ef-inf-autovermietung",
    "titel": "Palm Bay Rentals – Autovermietung in Java",
    "kurs": "EF Informatik",
    "ablauf": "2026-12-24",
-   "pfad": "seiten/ef-inf-autovermietung/"
+   "pfad": "seiten/ef-inf-autovermietung/",
+   "fach": "Informatik",
+   "stufe": "EF",
+   "reihe": "Autovermietung in Java",
+   "unterseiten": []
+  },
+  {
+   "ordner": "10-inf-java-python",
+   "titel": "Eine Idee – zwei Sprachen (Informatik 10 Diff)",
+   "kurs": "Informatik 10 Diff",
+   "ablauf": "2026-12-28",
+   "pfad": "seiten/10-inf-java-python/",
+   "fach": "Informatik",
+   "stufe": "10",
+   "reihe": "Eine Idee – zwei Sprachen (Java vs. Python)",
+   "unterseiten": [
+    {
+     "titel": "Stunde 1: Eine Idee – zwei Sprachen",
+     "pfad": "seiten/10-inf-java-python/Stunde1_Eine_Idee_zwei_Sprachen.html"
+    },
+    {
+     "titel": "Stunde 2: Übersetzen: Python ↔ Java",
+     "pfad": "seiten/10-inf-java-python/Stunde2_Uebersetzen.html"
+    },
+    {
+     "titel": "Stunde 3: Wordle PLUS",
+     "pfad": "seiten/10-inf-java-python/Stunde3_Wordle_PLUS.html"
+    }
+   ]
   },
   {
    "ordner": "q1-nl-proefwerk-klimaat",
    "titel": "Op weg naar het proefwerk",
    "kurs": "Q1 Niederländisch",
    "ablauf": "2027-01-29",
-   "pfad": "seiten/q1-nl-proefwerk-klimaat/"
+   "pfad": "seiten/q1-nl-proefwerk-klimaat/",
+   "fach": "Niederländisch",
+   "stufe": "Q1",
+   "reihe": "Proefwerk-voorbereiding",
+   "unterseiten": []
   }
  ]
 }

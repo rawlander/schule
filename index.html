@@ -6,47 +6,179 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="assets/favicon-16.png">
 <title>Unterrichtsseiten – Kapu Bocholt</title>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font:16px/1.3 Assistant,Arial,Helvetica,sans-serif;color:#605f5f;background:#fff}
-header{border-bottom:2px solid #b1b2b3}
-header div{max-width:1000px;margin:0 auto;padding:14px 20px;display:flex;gap:16px;align-items:center}
-header img{height:56px}
-main{max-width:1000px;margin:0 auto;padding:32px 20px}
-h1{color:#193b8f;font-weight:400;font-size:40px;margin:0 0 8px}
-table{width:100%;border-collapse:collapse;margin-top:24px}
-th{text-align:left;color:#193b8f;border-bottom:2px solid #dadada;padding:8px}
-td{border-bottom:1px solid #dadada;padding:8px;vertical-align:top}
-a{color:#193b8f}
-.bald{font-weight:700}
-button{font:inherit;color:#193b8f;background:#fff;border:1.5px solid #193b8f;padding:4px 10px;cursor:pointer}
-input{font:inherit;padding:6px;border:1.5px solid #b1b2b3;width:260px}
+/* Inhaltsverzeichnis als One-page: links (Desktop) bzw. oben (Handy) eine Navigation nach Fach → Stufe → Reihe,
+   die beim Scrollen mitläuft und den aktuellen Abschnitt markiert. Farben: Fachfarben v1. */
+:root{--fa:#5B6B8C;--fa2:#8E7CC3;--fa-hell:#EEF1F7;--fa-linie:#C9CFDA;--ink:#33373D;--grau:#6b7280;--linie:#dfe3e8}
+[data-fach=inf]{--fa:#1F4E8C;--fa2:#2E7D4F;--fa-hell:#EAF3FA;--fa-linie:#BFD6EA}
+[data-fach=nl]{--fa:#1F4E9C;--fa2:#E05A00;--fa-hell:#FFF1E3;--fa-linie:#9CA3AF}
+[data-fach=de]{--fa:#7A5236;--fa2:#C8714E;--fa-hell:#F3EADB;--fa-linie:#CBB89A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:17px/1.45 Assistant,Arial,Helvetica,sans-serif;color:var(--ink);background:#fff}
+a{color:inherit}
+header.kopf{border-bottom:2px solid var(--linie);background:#fff}
+header.kopf .in{max-width:1180px;margin:0 auto;padding:16px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header.kopf img{height:56px}
+header.kopf h1{margin:0;font-size:30px;line-height:1.1;color:#33373D}
+header.kopf p{margin:2px 0 0;color:var(--grau);font-size:15px}
+header.kopf .rechts{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#suche{font:inherit;font-size:15px;padding:8px 14px;border:1.5px solid var(--linie);border-radius:999px;width:240px}
+.tab{font-size:14px;font-weight:700;color:#5B6B8C;text-decoration:none;border:1.5px solid var(--linie);border-radius:999px;padding:6px 12px}
+.raster{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px}
+/* Navigation */
+nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:22px 0 30px}
+.toc .f{display:block;font-weight:800;font-size:17px;text-decoration:none;padding:7px 12px;border-radius:8px;margin-top:10px;color:var(--fa);border-left:4px solid var(--fa)}
+.toc .s{display:block;font-weight:700;font-size:14px;text-decoration:none;padding:4px 12px 4px 20px;color:var(--grau);text-transform:uppercase;letter-spacing:.05em;margin-top:4px}
+.toc .r{display:block;font-size:15px;text-decoration:none;padding:4px 12px 4px 30px;border-radius:6px;color:var(--ink)}
+.toc a:hover{background:var(--fa-hell)}
+.toc a.aktiv{background:var(--fa-hell);color:var(--fa);font-weight:700}
+.toc .r.aktiv{box-shadow:inset 3px 0 0 var(--fa)}
+/* Inhalt */
+main{padding:10px 0 80px;min-width:0}
+section.fach{scroll-margin-top:10px;margin-top:26px}
+section.fach>h2{margin:0;padding:14px 18px;color:#fff;background:var(--fa);font-size:26px;border-radius:10px 10px 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+section.fach>h2 small{font-size:14px;font-weight:600;opacity:.85}
+.stufe{scroll-margin-top:10px;border:1.5px solid var(--fa-linie);border-top:0;padding:6px 18px 18px}
+.stufe:last-child{border-radius:0 0 10px 10px}
+.stufe>h3{margin:14px 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--fa2)}
+.reihen{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+article.reihe{scroll-margin-top:12px;background:var(--fa-hell);border-radius:10px;padding:14px 16px;border-left:5px solid var(--fa);display:flex;flex-direction:column;gap:6px}
+article.reihe:target,article.reihe.blink{outline:3px solid var(--fa2);outline-offset:2px}
+article.reihe h4{margin:0;font-size:19px;color:var(--fa);line-height:1.2}
+.meta{font-size:13px;color:var(--grau)}
+.bald{color:#B45309;font-weight:700}
+ul.seiten{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:4px}
+ul.seiten li{display:flex;gap:8px;align-items:center}
+ul.seiten a{flex:1;text-decoration:none;background:#fff;padding:7px 10px;border-radius:6px;font-weight:600;color:var(--ink);border:1px solid transparent}
+ul.seiten a:hover{border-color:var(--fa);color:var(--fa)}
+ul.seiten li.start a{font-weight:800;color:var(--fa)}
+ul.seiten .nr{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:var(--fa);color:#fff;font-size:12px;margin-right:8px}
+button.kopie{font:600 12px Assistant,Arial,sans-serif;color:var(--fa);background:#fff;border:1.5px solid var(--fa-linie);border-radius:6px;padding:5px 8px;cursor:pointer;white-space:nowrap}
+details.mehr summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--fa);margin-top:4px}
+.leer{color:var(--grau);margin:30px 0}
+#hoch{position:fixed;right:18px;bottom:18px;border:0;background:#33373D;color:#fff;font:700 14px Assistant,sans-serif;border-radius:999px;padding:10px 16px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+#hoch.zeigen{opacity:.85;pointer-events:auto}
+footer{max-width:1180px;margin:0 auto;padding:16px 20px 40px;font-size:13px;color:var(--grau);border-top:1px solid var(--linie)}
+/* Handy/Tablet: Navigation als klebende Leiste oben */
+@media (max-width:860px){
+ .raster{grid-template-columns:minmax(0,1fr);gap:0}
+ nav.toc{z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);max-height:none;overflow:visible;padding:8px 0;border-bottom:1px solid var(--linie);margin:0 -20px;padding-left:20px;padding-right:20px}
+ .toc .zeile{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+ .toc .zeile::-webkit-scrollbar{display:none}
+ .toc .f,.toc .r{margin:0;white-space:nowrap;border-radius:999px;border:1.5px solid var(--fa-linie);padding:5px 12px;font-size:14px}
+ .toc .f{border-left:1.5px solid var(--fa)}
+ .toc .s,.toc .gruppe{display:none}
+ .toc .zeile.reihen-zeile{margin-top:6px}
+ section.fach,.stufe,article.reihe{scroll-margin-top:110px}
+ #suche{width:100%}
+}
+@media (min-width:861px){.toc .zeile{display:none}}
 </style>
 </head>
 <body>
-<header><div><img src="assets/kapu-bildmarke.png" alt="Kapu" onerror="this.remove()"><b style="color:#193b8f">Bischöfliches St.-Josef-Gymnasium Bocholt</b></div></header>
-<main>
-<h1>Unterrichtsseiten</h1>
-<p id="stand">Wird geladen …</p>
-<input id="filter" type="search" placeholder="Filtern nach Kurs oder Titel">
-<table>
-<thead><tr><th>Titel</th><th>Kurs</th><th>online bis</th><th>Link</th></tr></thead>
-<tbody id="liste"></tbody>
-</table>
-</main>
+<header class="kopf"><div class="in">
+ <img src="assets/kapu-bildmarke.png" alt="Kapu" onerror="this.remove()">
+ <div><h1>Unterrichtsseiten</h1><p id="stand">Wird geladen …</p></div>
+ <div class="rechts"><input id="suche" type="search" placeholder="Suchen: Titel, Kurs, Reihe …" aria-label="Seiten durchsuchen"><a class="tab" href="uebersicht.html">Tabelle</a></div>
+</div></header>
+<div class="raster">
+ <nav class="toc" id="toc" aria-label="Inhaltsverzeichnis"></nav>
+ <main id="inhalt"><p class="leer">Die Liste wird geladen …</p></main>
+</div>
+<footer>Bischöfliches St.-Josef-Gymnasium Bocholt · Jede Seite hat ein Ablaufdatum und verschwindet danach automatisch. · Eingaben bleiben im eigenen Browser bzw. im PDF.</footer>
+<button id="hoch" type="button">↑ nach oben</button>
 <script>
-function datum(s){var a=s.split('-');return a[2]+'.'+a[1]+'.'+a[0]}
-fetch('seiten.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
- document.getElementById('stand').textContent=d.seiten.length+' Seite(n) online · Stand '+datum(d.stand)+' · abgelaufene Seiten werden jede Nacht entfernt.';
- var tb=document.getElementById('liste'),base=location.href.replace(/[^\/]*$/,''),in7=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
- d.seiten.forEach(function(s){var tr=document.createElement('tr'),url=base+s.pfad;tr.dataset.such=(s.titel+' '+s.kurs).toLowerCase();
-  tr.innerHTML='<td><a></a></td><td></td><td></td><td><button type="button">Link kopieren</button></td>';
-  var a=tr.querySelector('a');a.href=url;a.textContent=s.titel;tr.children[1].textContent=s.kurs;tr.children[2].textContent=datum(s.ablauf);
-  if(s.ablauf<=in7)tr.children[2].className='bald';
-  tr.querySelector('button').onclick=function(e){navigator.clipboard.writeText(url).then(function(){e.target.textContent='Kopiert'})};
-  tb.appendChild(tr)});
- document.getElementById('filter').oninput=function(e){var q=e.target.value.toLowerCase();[].forEach.call(tb.children,function(tr){tr.hidden=tr.dataset.such.indexOf(q)<0})};
-}).catch(function(){document.getElementById('stand').textContent='Die Liste konnte nicht geladen werden.'});
+(function(){
+ var FACH=['Informatik','Niederländisch','Deutsch','Allgemein'];
+ var KUERZEL={Informatik:'inf','Niederländisch':'nl',Deutsch:'de',Allgemein:'allg'};
+ var STUFE=['5','6','7','8','9','10','EF','Q1','Q2',''];
+ var STUFE_NAME={EF:'EF · Einführungsphase',Q1:'Q1 · Qualifikationsphase',Q2:'Q2 · Qualifikationsphase','':'ohne Stufe'};
+ function stufeName(s,kurse){if(STUFE_NAME[s])return STUFE_NAME[s];return 'Klasse '+s+(kurse.some(function(k){return /diff/i.test(k)})?' · Differenzierung':'')}
+ function datum(s){var a=s.split('-');return a[2]+'.'+a[1]+'.'+a[0]}
+ function slug(t){return t.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
+ function el(tag,attr,html){var e=document.createElement(tag);for(var k in attr||{})e.setAttribute(k,attr[k]);if(html!=null)e.innerHTML=html;return e}
+ function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+ var base=location.href.replace(/[#?].*$/,'').replace(/[^\/]*$/,'');
+ var in7=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
+
+ fetch('seiten.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  document.getElementById('stand').textContent=d.seiten.length+' Seite(n) online · Stand '+datum(d.stand)+' · nach Fach, Stufe und Reihe sortiert';
+  // gruppieren: Fach → Stufe → Reihe
+  var baum={};
+  d.seiten.forEach(function(s){var f=s.fach||'Allgemein',st=s.stufe||'',r=s.reihe||s.titel;
+   ((baum[f]=baum[f]||{})[st]=baum[f][st]||{})[r]=(baum[f][st][r]||[]).concat([s])});
+  var faecher=Object.keys(baum).sort(function(a,b){return (FACH.indexOf(a)+99)%99-(FACH.indexOf(b)+99)%99||a.localeCompare(b)});
+  var main=document.getElementById('inhalt'),toc=document.getElementById('toc');main.innerHTML='';
+  var zeileF=el('div',{'class':'zeile'}),zeileR=el('div',{'class':'zeile reihen-zeile'});
+  var desk=el('div',{'class':'gruppe'});
+  faecher.forEach(function(f){
+   var fid=slug(f),fk=KUERZEL[f]||'allg',sec=el('section',{'class':'fach',id:fid,'data-fach':fk});
+   var n=0;Object.keys(baum[f]).forEach(function(st){Object.keys(baum[f][st]).forEach(function(r){n+=baum[f][st][r].length})});
+   sec.appendChild(el('h2',null,esc(f)+'<small>'+n+' Seite'+(n==1?'':'n')+'</small>'));
+   var fLink=el('a',{'class':'f',href:'#'+fid,'data-fach':fk},esc(f));desk.appendChild(fLink);zeileF.appendChild(fLink.cloneNode(true));
+   Object.keys(baum[f]).sort(function(a,b){return STUFE.indexOf(a)-STUFE.indexOf(b)}).forEach(function(st){
+    var reihen=baum[f][st],kurse=[];Object.keys(reihen).forEach(function(r){reihen[r].forEach(function(s){kurse.push(s.kurs)})});
+    var sid=fid+'-'+slug(st||'x'),name=stufeName(st,kurse),box=el('div',{'class':'stufe',id:sid});
+    box.appendChild(el('h3',null,esc(name)));desk.appendChild(el('a',{'class':'s',href:'#'+sid,'data-fach':fk},esc(name)));
+    var grid=el('div',{'class':'reihen'});
+    Object.keys(reihen).sort(function(a,b){return a.localeCompare(b,'de')}).forEach(function(r){
+     var rid=sid+'-'+slug(r),seiten=reihen[r],art=el('article',{'class':'reihe',id:rid});
+     var ab=seiten.map(function(s){return s.ablauf}).sort(),kurs=seiten[0].kurs;
+     art.dataset.such=(f+' '+name+' '+r+' '+seiten.map(function(s){return s.titel+' '+s.kurs+' '+(s.unterseiten||[]).map(function(u){return u.titel}).join(' ')}).join(' ')).toLowerCase();
+     art.appendChild(el('h4',null,esc(r)));
+     art.appendChild(el('div',{'class':'meta'},esc(kurs)+' · online bis <span class="'+(ab[0]<=in7?'bald':'')+'">'+datum(ab[0])+'</span>'+(ab[0]!==ab[ab.length-1]?' bis '+datum(ab[ab.length-1]):'')));
+     var ul=el('ul',{'class':'seiten'});
+     seiten.sort(function(a,b){return a.titel.localeCompare(b.titel,'de')}).forEach(function(s){
+      var li=el('li',{'class':'start'}),a=el('a',{href:base+s.pfad},esc(s.titel)),b=el('button',{type:'button','class':'kopie','data-url':base+s.pfad},'Link kopieren');
+      li.appendChild(a);li.appendChild(b);ul.appendChild(li);
+      var u=s.unterseiten||[];
+      if(u.length){var ziel=ul;if(u.length>4){var det=el('details',{'class':'mehr'});det.appendChild(el('summary',null,'alle '+u.length+' Einzelseiten'));ziel=el('ul',{'class':'seiten'});det.appendChild(ziel);
+        var li2=el('li');li2.appendChild(det);ul.appendChild(li2)}
+       u.forEach(function(x,i){var l=el('li');l.appendChild(el('a',{href:base+x.pfad},'<span class="nr">'+(i+1)+'</span>'+esc(x.titel.replace(/^Stunde \d+:\s*/,''))));ziel.appendChild(l)})}
+     });
+     art.appendChild(ul);grid.appendChild(art);
+     var rl=el('a',{'class':'r',href:'#'+rid,'data-fach':fk},esc(r));desk.appendChild(rl);
+     var rl2=rl.cloneNode(true);rl2.dataset.stufe=f;zeileR.appendChild(rl2);
+    });
+    box.appendChild(grid);sec.appendChild(box);
+   });
+   main.appendChild(sec);
+  });
+  toc.appendChild(zeileF);toc.appendChild(desk);toc.appendChild(zeileR);
+  main.appendChild(el('p',{'class':'leer',id:'keine',hidden:''},'Keine Treffer.'));
+
+  // Link kopieren
+  main.addEventListener('click',function(e){var b=e.target.closest('button.kopie');if(!b)return;
+   navigator.clipboard.writeText(b.dataset.url).then(function(){b.textContent='Kopiert ✓';setTimeout(function(){b.textContent='Link kopieren'},1600)})});
+  // Sprung: Reihe kurz hervorheben
+  toc.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var z=document.querySelector(a.getAttribute('href'));
+   if(z&&z.tagName==='ARTICLE'){z.classList.add('blink');setTimeout(function(){z.classList.remove('blink')},1400)}});
+  // Scrollspy: aktuellen Abschnitt in der Navigation markieren
+  var links=[].slice.call(toc.querySelectorAll('a[href^="#"]')),sichtbar={};
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){sichtbar[e.target.id]=e.isIntersecting?e.boundingClientRect.top:null});
+   var ids=Object.keys(sichtbar).filter(function(k){return sichtbar[k]!=null});if(!ids.length)return;
+   var reihe=ids.filter(function(k){return document.getElementById(k).tagName==='ARTICLE'}).sort(function(a,b){return sichtbar[a]-sichtbar[b]})[0];
+   var art=reihe?document.getElementById(reihe):document.getElementById(ids[0]);
+   var stufe=art.closest('.stufe'),fach=art.closest('section.fach');
+   links.forEach(function(l){var h=l.getAttribute('href').slice(1);l.classList.toggle('aktiv',h===(reihe||'')||h===(stufe&&stufe.id)||h===(fach&&fach.id))});
+   var ak=toc.querySelector('.reihen-zeile a.aktiv,.zeile a.f.aktiv');if(ak&&ak.scrollIntoView&&innerWidth<=860){var z=ak.parentNode;z.scrollLeft=ak.offsetLeft-z.offsetLeft-20}
+  },{rootMargin:'-15% 0px -55% 0px'});
+  [].forEach.call(main.querySelectorAll('section.fach,.stufe,article.reihe'),function(x){io.observe(x)});
+  // Suche
+  document.getElementById('suche').addEventListener('input',function(e){var q=e.target.value.trim().toLowerCase(),t=0;
+   [].forEach.call(main.querySelectorAll('article.reihe'),function(a){var ok=!q||a.dataset.such.indexOf(q)>=0;a.hidden=!ok;if(ok)t++;
+    var l=toc.querySelectorAll('a[href="#'+a.id+'"]');[].forEach.call(l,function(x){x.hidden=!ok})});
+   [].forEach.call(main.querySelectorAll('.stufe'),function(s){var ok=!!s.querySelector('article.reihe:not([hidden])');s.hidden=!ok;[].forEach.call(toc.querySelectorAll('a[href="#'+s.id+'"]'),function(x){x.hidden=!ok})});
+   [].forEach.call(main.querySelectorAll('section.fach'),function(s){var ok=!!s.querySelector('article.reihe:not([hidden])');s.hidden=!ok;[].forEach.call(toc.querySelectorAll('a[href="#'+s.id+'"]'),function(x){x.hidden=!ok})});
+   document.getElementById('keine').hidden=t>0});
+  if(location.hash){var z=document.querySelector(location.hash);if(z)z.scrollIntoView()}
+ }).catch(function(){document.getElementById('stand').textContent='Die Liste konnte nicht geladen werden.';document.getElementById('inhalt').innerHTML=''});
+ var hoch=document.getElementById('hoch');addEventListener('scroll',function(){hoch.classList.toggle('zeigen',scrollY>600)},{passive:true});
+ hoch.onclick=function(){scrollTo(0,0)};
+})();
 </script>
 </body>
 </html>
