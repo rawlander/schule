@@ -24,7 +24,7 @@
 <style>
 html.ka-abgelaufen body>*:not(.ka-weg){display:none}
 .ka-weg{max-width:640px;margin:15vh auto;padding:0 20px;font-family:Assistant,Arial,Helvetica,sans-serif;color:#605f5f}
-.ka-weg h1{color:#193b8f;font-weight:400;font-size:30px}
+.ka-weg h1{color:#193b8f;font-weight:400;font-size:39px}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -58,7 +58,7 @@ html.ka-abgelaufen body>*:not(.ka-weg){display:none}
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 21px; line-height: 1.5; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; display: grid; gap: 28px; }
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.15; }
 h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; }
@@ -128,6 +128,24 @@ footer { color: var(--muted); font-size: .85rem; }
 @media print { :root, :root[data-theme="dark"] { --ink:#1b2a4a; --paper:#fff; --card:#fff; --line:#d8dde8; --muted:#5b6680; --marker:#ffe45c; --cyan:#38bdf8; --redpen:#E05A00; --good:#1f8a4c; color-scheme: light; } .counter button, .row button { display:none; } .card, .focus { break-inside: avoid; } }
 .kapu-logo { height: 40px; width: auto; }
 </style>
+<!-- ===== Zoom-Schutz v1: zoomen ohne Umblättern ===== -->
+<style>
+html{font-size:16pt;-webkit-text-size-adjust:100%;touch-action:pan-x pan-y pinch-zoom;scroll-snap-type:none!important}
+body{line-height:1.5}
+img,svg,video,canvas{max-width:100%}
+</style>
+<script>
+window.ZOOM=(function(){var dpr0=window.devicePixelRatio||1;
+ function faktor(){return (window.devicePixelRatio||1)/dpr0}
+ function gezoomt(){return (window.visualViewport&&visualViewport.scale>1.05)||faktor()>1.05}
+ function darf(e){if(gezoomt())return false;if(!e)return true;
+  if(e.ctrlKey||e.metaKey||e.altKey)return false;
+  if(e.touches&&e.touches.length>1)return false;
+  if(e.type==='wheel'&&(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)))return false;
+  if(window.getSelection&&String(getSelection()).length)return false;
+  return true}
+ return {darf:darf,gezoomt:gezoomt,faktor:faktor}})();
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -200,7 +218,7 @@ footer { color: var(--muted); font-size: .85rem; }
 </div>
 <style>
 .gn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:28px 0}
-.gn-btn{font:700 15px/1 system-ui,sans-serif;padding:12px 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.gn-btn{font:700 20px/1 system-ui,sans-serif;padding:12px 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
 .gn-btn[disabled]{opacity:.5;cursor:wait}
 .gn-msg{font-size:.9rem;opacity:.8}
 .gn-mirror{display:none;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.8em;padding:4px 2px;border-bottom:1px solid #888;font:inherit;color:inherit}
@@ -523,8 +541,8 @@ load(); renderGrid(); bindMeta(); update();
 .qri-gross[hidden]{display:none}
 .qri-karte{background:#fff;padding:22px 22px 16px;text-align:center;max-width:min(92vw,560px);cursor:default;font-family:Assistant,Arial,sans-serif;animation:qriAuf .25s ease}
 .qri-big{display:block;width:min(78vw,68vh,480px);height:auto;margin:0 auto}
-.qri-t{margin:12px 0 2px;font-weight:700;font-size:20px;color:var(--qri)}.qri-s,.qri-u{margin:2px 0;color:#605f5f;font-size:15px}.qri-u{font-size:13px}
-.qri-zu{margin-top:12px;font:700 15px Assistant,Arial,sans-serif;border:0;background:var(--qri);color:#fff;padding:10px 22px;cursor:pointer}
+.qri-t{margin:12px 0 2px;font-weight:700;font-size:26px;color:var(--qri)}.qri-s,.qri-u{margin:2px 0;color:#605f5f;font-size:20px}.qri-u{font-size:19px}
+.qri-zu{margin-top:12px;font:700 20px Assistant,Arial,sans-serif;border:0;background:var(--qri);color:#fff;padding:10px 22px;cursor:pointer}
 @keyframes qriAuf{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
 html.still .qri-karte{animation:none}@media (prefers-reduced-motion:reduce){.qri-karte{animation:none}}
 body.qri-rand{padding-right:64px;box-sizing:border-box}
