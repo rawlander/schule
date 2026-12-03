@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-02",
+ "stand": "2026-12-03",
  "seiten": [
   {
    "ordner": "ef-inf-marsrover-parameter",
@@ -161,6 +161,17 @@
      "pfad": "seiten/10-inf-java-python/Stunde3_Wordle_PLUS.html"
     }
    ]
+  },
+  {
+   "ordner": "q1-nl-filmles-de-storm",
+   "titel": "Kijkopdrachten · De Storm (2009) · Watersnoodramp 1953",
+   "kurs": "Q1 Niederländisch",
+   "ablauf": "2026-12-31",
+   "pfad": "seiten/q1-nl-filmles-de-storm/",
+   "fach": "Niederländisch",
+   "stufe": "Q1",
+   "reihe": "Proefwerk-voorbereiding",
+   "unterseiten": []
   },
   {
    "ordner": "q1-nl-proefwerk-klimaat",

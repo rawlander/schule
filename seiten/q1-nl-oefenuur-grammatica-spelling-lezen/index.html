@@ -192,6 +192,11 @@ window.ZOOM=(function(){var dpr0=window.devicePixelRatio||1;
   return true}
  return {darf:darf,gezoomt:gezoomt,faktor:faktor}})();
 </script>
+<style>/* Mobil: Kopf umbrechen, Titel nicht überlaufen */
+.kapu-kopf .in{flex-wrap:wrap;min-width:0}
+.kop-doodle>div{min-width:0}.kop-doodle h1,.kop-doodle .h1{overflow-wrap:anywhere}
+@media (max-width:640px){.bis{margin-left:0;text-align:left;width:100%}.kop-doodle{flex-direction:column;align-items:flex-start}.kop-doodle h1,.kop-doodle .h1{font-size:2.1rem}}
+</style>
 </head>
 <body>
 <header class="kapu-kopf">
