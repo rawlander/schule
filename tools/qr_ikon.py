@@ -97,7 +97,11 @@ body.qri-rand{{padding-right:64px;box-sizing:border-box}}
    var r2=k.getBoundingClientRect(),unten=0;k.style.visibility='hidden';
    for(var x=r2.left-4;x<=r2.right;x+=6)for(var y=r2.top;y<=r2.bottom;y+=6){{var el=document.elementFromPoint(x,y);if(el&&el!==B&&!el.closest('.qri-gross')&&inhalt(el)&&getComputedStyle(el).position!=='fixed')unten=Math.max(unten,el.getBoundingClientRect().bottom)}}
    k.style.visibility='';if(unten)k.style.top=Math.min(unten+8,240)+'px'}}}}
- if(document.readyState==='complete')setTimeout(pruef,50);else addEventListener('load',function(){{setTimeout(pruef,50)}});var t;addEventListener('resize',function(){{clearTimeout(t);t=setTimeout(pruef,200)}});var t2;addEventListener('scroll',function(){{if(window.scrollY>300)return;clearTimeout(t2);t2=setTimeout(pruef,250)}},{{passive:true}});}})();
+ /* v1.1: nur beim Laden und bei echter Breitenänderung prüfen – nie beim Scrollen oder Pinch-Zoomen,
+    sonst verschiebt sich das Layout und die gezoomte Ansicht springt zurück */
+ var breite=innerWidth;function ungezoomt(){{return !window.visualViewport||visualViewport.scale<1.05}}
+ if(document.readyState==='complete')setTimeout(pruef,50);else addEventListener('load',function(){{setTimeout(pruef,50)}});
+ var t;addEventListener('resize',function(){{if(Math.abs(innerWidth-breite)<2||!ungezoomt())return;clearTimeout(t);t=setTimeout(function(){{breite=innerWidth;if(ungezoomt())pruef()}},300)}});}})();
 </script>
 {ENDE}'''
 

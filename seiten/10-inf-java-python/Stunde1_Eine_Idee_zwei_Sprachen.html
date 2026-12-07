@@ -286,6 +286,50 @@ Die Programmiersprache ist dann nur noch <input type="text" class="luecke" data-
 </section>
 <div class="weiter einblenden"><span>Nächste Stunde: Wir übersetzen selbst – mit einem Python-Java-Wörterbuch.</span><a class="gross" href="Stunde2_Uebersetzen.html">Weiter zu Stunde 2 →</a></div>
 </main>
+<!-- ===== Stunden-Navigation v1 ===== -->
+<nav class="sn-nav noprint gn-noexport" aria-label="Stunden-Navigation">
+<p class="sn-t">Alle Stunden</p>
+<ol class="sn-liste"><li><a href="./">Übersicht der Reihe</a></li><li><a href="Stunde1_Eine_Idee_zwei_Sprachen.html" aria-current="page">Stunde 1: Eine Idee – zwei Sprachen</a></li><li><a href="Stunde2_Uebersetzen.html">Stunde 2: Übersetzen: Python ↔ Java</a></li><li><a href="Stunde3_Wordle_PLUS.html">Stunde 3: Wordle PLUS</a></li></ol>
+<a class="sn-hoch" href="#">↑ nach oben</a>
+</nav>
+<style>
+.sn-nav{margin:3rem auto 1.5rem;max-width:48rem;padding:1.2rem 1rem 1rem;border-top:3px solid var(--fa,#5B6B8C);font-family:Assistant,Arial,sans-serif;font-size:1rem;line-height:1.4;clear:both}
+.sn-t{margin:0 0 .6rem;font-weight:700;font-size:1.2rem;color:var(--fa,#3d4a66)}
+.sn-t2{margin:1.2rem 0 .5rem;font-weight:700;font-size:1rem;color:var(--fa,#3d4a66)}
+.sn-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.45rem}
+.sn-liste a{display:block;padding:.55rem .8rem;background:var(--fa-hell,#EEF1F7);color:var(--fa,#3d4a66);text-decoration:none;font-weight:700;border-left:4px solid transparent}
+.sn-liste a:hover,.sn-liste a:focus-visible{border-left-color:var(--fa,#3d4a66)}
+.sn-liste a[aria-current]{background:var(--fa,#3d4a66);color:#fff}
+.sn-liste small{display:block;font-weight:400;font-size:.9rem;opacity:.85}
+.sn-hoch{display:inline-block;margin-top:1rem;color:var(--fa,#3d4a66);font-weight:700;text-decoration:none}
+@media print{.sn-nav{display:none!important}}
+</style>
+<script>
+(function(){var N=document.querySelector('.sn-nav');if(!N)return;
+ function markiere(id){[].forEach.call(N.querySelectorAll('[data-sn-tab]'),function(a){if(a.getAttribute('data-sn-tab')===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+ var tabs=document.querySelector('nav.tabs');
+ if(tabs){tabs.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)markiere(b.getAttribute('data-go'))});
+  var akt=tabs.querySelector('[data-go][aria-selected="true"],[data-go].on,[data-go].aktiv,[data-go].active');markiere(akt?akt.getAttribute('data-go'):(tabs.querySelector('[data-go]')||{getAttribute:function(){return''}}).getAttribute('data-go'))}
+ N.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;
+  if(a.hasAttribute('data-sn-tab')){var t=tabs&&tabs.querySelector('[data-go="'+a.getAttribute('data-sn-tab')+'"]');if(!t)return;e.preventDefault();t.click();markiere(a.getAttribute('data-sn-tab'));
+   var ziel=document.getElementById(a.getAttribute('data-sn-tab'));var y=ziel&&!ziel.hidden&&ziel.offsetParent?ziel.getBoundingClientRect().top+pageYOffset-tabs.offsetHeight-8:0;window.scrollTo(0,Math.max(0,y))}
+  else if(a.classList.contains('sn-hoch')){e.preventDefault();window.scrollTo(0,0)}});
+})();
+/* Breiten-Schutz v1: nichts darf breiter als der Bildschirm sein, sonst springt die gezoomte Ansicht beim Verschieben.
+   Läuft nur beim Laden und bei echter Breitenänderung (nie beim Scrollen oder Pinch-Zoomen). */
+(function(){var R=document.documentElement,breite=0;
+ function ungezoomt(){return !window.visualViewport||visualViewport.scale<1.05}
+ function pass(){var W=R.clientWidth;if(R.scrollWidth<=W+1)return;
+  [].forEach.call(document.body.querySelectorAll('*'),function(e){if(e.closest('.qri-knopf,.qri-gross'))return;var b=e.getBoundingClientRect();if(b.right<=W+1||!b.width)return;
+   for(var x=e.parentElement;x&&x!==document.body;x=x.parentElement){var o=getComputedStyle(x).overflowX;if(o==='auto'||o==='scroll'||o==='hidden')return}
+   var p=e.parentElement&&getComputedStyle(e.parentElement).display;if(p&&/grid|flex/.test(p))e.style.minWidth='0';
+   if(/^(TABLE|PRE)$/.test(e.tagName)&&!e.parentElement.classList.contains('bs-rolle')){var w=document.createElement('div');w.className='bs-rolle';w.style.cssText='overflow-x:auto;max-width:100%';e.parentNode.insertBefore(w,e);w.appendChild(e)}
+   if(/^(IMG|SVG|VIDEO|CANVAS|IFRAME)$/i.test(e.tagName)){e.style.maxWidth='100%';e.style.height='auto'}})}
+ function los(){if(!ungezoomt())return;breite=innerWidth;pass();pass()}
+ if(document.readyState==='complete')setTimeout(los,60);else addEventListener('load',function(){setTimeout(los,60)});
+ var t;addEventListener('resize',function(){if(Math.abs(innerWidth-breite)<2||!ungezoomt())return;clearTimeout(t);t=setTimeout(los,300)})})();
+</script>
+<!-- ===== Ende Stunden-Navigation v1 ===== -->
 <footer>Online bis <span data-ablauf-text></span>. Deine Eingaben werden nur in diesem Browser gespeichert. Für die Mappe: „Als PDF sichern“ → Teilen → GoodNotes. · Doodles: eigene Zeichnungen. · Wordle ist ein Spiel von Josh Wardle (2021), heute bei der New York Times; hier ein eigener Nachbau für den Unterricht.</footer>
 
 <script>
@@ -464,7 +508,11 @@ body.qri-rand{padding-right:64px;box-sizing:border-box}
    var r2=k.getBoundingClientRect(),unten=0;k.style.visibility='hidden';
    for(var x=r2.left-4;x<=r2.right;x+=6)for(var y=r2.top;y<=r2.bottom;y+=6){var el=document.elementFromPoint(x,y);if(el&&el!==B&&!el.closest('.qri-gross')&&inhalt(el)&&getComputedStyle(el).position!=='fixed')unten=Math.max(unten,el.getBoundingClientRect().bottom)}
    k.style.visibility='';if(unten)k.style.top=Math.min(unten+8,240)+'px'}}
- if(document.readyState==='complete')setTimeout(pruef,50);else addEventListener('load',function(){setTimeout(pruef,50)});var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(pruef,200)});var t2;addEventListener('scroll',function(){if(window.scrollY>300)return;clearTimeout(t2);t2=setTimeout(pruef,250)},{passive:true});})();
+ /* v1.1: nur beim Laden und bei echter Breitenänderung prüfen – nie beim Scrollen oder Pinch-Zoomen,
+    sonst verschiebt sich das Layout und die gezoomte Ansicht springt zurück */
+ var breite=innerWidth;function ungezoomt(){return !window.visualViewport||visualViewport.scale<1.05}
+ if(document.readyState==='complete')setTimeout(pruef,50);else addEventListener('load',function(){setTimeout(pruef,50)});
+ var t;addEventListener('resize',function(){if(Math.abs(innerWidth-breite)<2||!ungezoomt())return;clearTimeout(t);t=setTimeout(function(){breite=innerWidth;if(ungezoomt())pruef()},300)});})();
 </script>
 <!-- ===== Ende QR-Icon v1 ===== -->
 </body></html>

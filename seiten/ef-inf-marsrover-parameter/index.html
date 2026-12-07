@@ -2329,6 +2329,52 @@ footer { margin-top: 36px; color: var(--muted); font-size: 13px; max-width: 70ch
 </script>
 
 
+<!-- ===== Stunden-Navigation v1 ===== -->
+<nav class="sn-nav noprint gn-noexport" aria-label="Stunden-Navigation">
+<p class="sn-t">Alle Stunden</p>
+<ol class="sn-liste"><li><a href="#s1">Stunde 1<small>Parameter</small></a></li><li><a href="#s2">Stunde 2<small>Mehrere Parameter</small></a></li><li><a href="#s3">Stunde 3<small>Anfragen</small></a></li><li><a href="#s4">Stunde 4<small>Zahlen zurück</small></a></li><li><a href="#s5">Stunde 5<small>Mission</small></a></li></ol>
+<p class="sn-t2">Weitere Seiten im Kurs „EF Informatik“</p>
+<ul class="sn-liste"><li><a href="../ef-inf-autovermietung/">Palm Bay Rentals – Autovermietung in Java</a></li></ul>
+<a class="sn-hoch" href="#">↑ nach oben</a>
+</nav>
+<style>
+.sn-nav{margin:3rem auto 1.5rem;max-width:48rem;padding:1.2rem 1rem 1rem;border-top:3px solid var(--fa,#5B6B8C);font-family:Assistant,Arial,sans-serif;font-size:1rem;line-height:1.4;clear:both}
+.sn-t{margin:0 0 .6rem;font-weight:700;font-size:1.2rem;color:var(--fa,#3d4a66)}
+.sn-t2{margin:1.2rem 0 .5rem;font-weight:700;font-size:1rem;color:var(--fa,#3d4a66)}
+.sn-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.45rem}
+.sn-liste a{display:block;padding:.55rem .8rem;background:var(--fa-hell,#EEF1F7);color:var(--fa,#3d4a66);text-decoration:none;font-weight:700;border-left:4px solid transparent}
+.sn-liste a:hover,.sn-liste a:focus-visible{border-left-color:var(--fa,#3d4a66)}
+.sn-liste a[aria-current]{background:var(--fa,#3d4a66);color:#fff}
+.sn-liste small{display:block;font-weight:400;font-size:.9rem;opacity:.85}
+.sn-hoch{display:inline-block;margin-top:1rem;color:var(--fa,#3d4a66);font-weight:700;text-decoration:none}
+@media print{.sn-nav{display:none!important}}
+</style>
+<script>
+(function(){var N=document.querySelector('.sn-nav');if(!N)return;
+ function markiere(id){[].forEach.call(N.querySelectorAll('[data-sn-tab]'),function(a){if(a.getAttribute('data-sn-tab')===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+ var tabs=document.querySelector('nav.tabs');
+ if(tabs){tabs.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)markiere(b.getAttribute('data-go'))});
+  var akt=tabs.querySelector('[data-go][aria-selected="true"],[data-go].on,[data-go].aktiv,[data-go].active');markiere(akt?akt.getAttribute('data-go'):(tabs.querySelector('[data-go]')||{getAttribute:function(){return''}}).getAttribute('data-go'))}
+ N.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;
+  if(a.hasAttribute('data-sn-tab')){var t=tabs&&tabs.querySelector('[data-go="'+a.getAttribute('data-sn-tab')+'"]');if(!t)return;e.preventDefault();t.click();markiere(a.getAttribute('data-sn-tab'));
+   var ziel=document.getElementById(a.getAttribute('data-sn-tab'));var y=ziel&&!ziel.hidden&&ziel.offsetParent?ziel.getBoundingClientRect().top+pageYOffset-tabs.offsetHeight-8:0;window.scrollTo(0,Math.max(0,y))}
+  else if(a.classList.contains('sn-hoch')){e.preventDefault();window.scrollTo(0,0)}});
+})();
+/* Breiten-Schutz v1: nichts darf breiter als der Bildschirm sein, sonst springt die gezoomte Ansicht beim Verschieben.
+   Läuft nur beim Laden und bei echter Breitenänderung (nie beim Scrollen oder Pinch-Zoomen). */
+(function(){var R=document.documentElement,breite=0;
+ function ungezoomt(){return !window.visualViewport||visualViewport.scale<1.05}
+ function pass(){var W=R.clientWidth;if(R.scrollWidth<=W+1)return;
+  [].forEach.call(document.body.querySelectorAll('*'),function(e){if(e.closest('.qri-knopf,.qri-gross'))return;var b=e.getBoundingClientRect();if(b.right<=W+1||!b.width)return;
+   for(var x=e.parentElement;x&&x!==document.body;x=x.parentElement){var o=getComputedStyle(x).overflowX;if(o==='auto'||o==='scroll'||o==='hidden')return}
+   var p=e.parentElement&&getComputedStyle(e.parentElement).display;if(p&&/grid|flex/.test(p))e.style.minWidth='0';
+   if(/^(TABLE|PRE)$/.test(e.tagName)&&!e.parentElement.classList.contains('bs-rolle')){var w=document.createElement('div');w.className='bs-rolle';w.style.cssText='overflow-x:auto;max-width:100%';e.parentNode.insertBefore(w,e);w.appendChild(e)}
+   if(/^(IMG|SVG|VIDEO|CANVAS|IFRAME)$/i.test(e.tagName)){e.style.maxWidth='100%';e.style.height='auto'}})}
+ function los(){if(!ungezoomt())return;breite=innerWidth;pass();pass()}
+ if(document.readyState==='complete')setTimeout(los,60);else addEventListener('load',function(){setTimeout(los,60)});
+ var t;addEventListener('resize',function(){if(Math.abs(innerWidth-breite)<2||!ungezoomt())return;clearTimeout(t);t=setTimeout(los,300)})})();
+</script>
+<!-- ===== Ende Stunden-Navigation v1 ===== -->
 <!-- ===== QR-Icon v1 ===== -->
 <button type="button" class="qri-knopf gn-noexport" aria-label="QR-Code vergrößern" aria-expanded="false" aria-controls="qri-gross" style="--qri:#1F4E8C"><svg class="qri-mini" viewBox="0 0 39 39" shape-rendering="crispEdges" aria-hidden="true"><rect width="39" height="39" fill="#fff"/><path fill="#1F4E8C" d="M1 1h7v1h-7zM10 1h3v1h-3zM14 1h1v1h-1zM17 1h4v1h-4zM26 1h2v1h-2zM29 1h1v1h-1zM31 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM9 2h2v1h-2zM13 2h2v1h-2zM20 2h1v1h-1zM22 2h2v1h-2zM27 2h1v1h-1zM31 2h1v1h-1zM37 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM16 3h1v1h-1zM20 3h3v1h-3zM27 3h1v1h-1zM31 3h1v1h-1zM33 3h3v1h-3zM37 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM13 4h3v1h-3zM17 4h6v1h-6zM25 4h2v1h-2zM29 4h1v1h-1zM31 4h1v1h-1zM33 4h3v1h-3zM37 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h2v1h-2zM17 5h1v1h-1zM19 5h4v1h-4zM24 5h4v1h-4zM29 5h1v1h-1zM31 5h1v1h-1zM33 5h3v1h-3zM37 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM10 6h2v1h-2zM15 6h1v1h-1zM17 6h1v1h-1zM19 6h1v1h-1zM22 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM31 6h1v1h-1zM37 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h1v1h-1zM31 7h7v1h-7zM9 8h3v1h-3zM15 8h1v1h-1zM17 8h1v1h-1zM21 8h1v1h-1zM24 8h2v1h-2zM27 8h1v1h-1zM29 8h1v1h-1zM1 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h2v1h-2zM14 9h3v1h-3zM19 9h3v1h-3zM25 9h7v1h-7zM34 9h3v1h-3zM3 10h3v1h-3zM9 10h1v1h-1zM12 10h1v1h-1zM18 10h1v1h-1zM21 10h4v1h-4zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h3v1h-3zM36 10h1v1h-1zM2 11h1v1h-1zM5 11h3v1h-3zM9 11h3v1h-3zM15 11h1v1h-1zM18 11h1v1h-1zM21 11h2v1h-2zM25 11h2v1h-2zM28 11h2v1h-2zM31 11h2v1h-2zM36 11h2v1h-2zM1 12h2v1h-2zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h8v1h-8zM23 12h1v1h-1zM29 12h1v1h-1zM34 12h1v1h-1zM37 12h1v1h-1zM2 13h1v1h-1zM6 13h2v1h-2zM9 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM20 13h2v1h-2zM24 13h2v1h-2zM27 13h3v1h-3zM31 13h1v1h-1zM34 13h1v1h-1zM37 13h1v1h-1zM1 14h1v1h-1zM3 14h2v1h-2zM6 14h1v1h-1zM9 14h3v1h-3zM15 14h2v1h-2zM18 14h1v1h-1zM20 14h3v1h-3zM24 14h1v1h-1zM28 14h2v1h-2zM32 14h1v1h-1zM34 14h1v1h-1zM2 15h3v1h-3zM6 15h2v1h-2zM11 15h4v1h-4zM16 15h1v1h-1zM18 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM28 15h1v1h-1zM31 15h4v1h-4zM37 15h1v1h-1zM2 16h1v1h-1zM5 16h1v1h-1zM9 16h1v1h-1zM11 16h1v1h-1zM14 16h3v1h-3zM18 16h2v1h-2zM27 16h2v1h-2zM32 16h1v1h-1zM34 16h2v1h-2zM1 17h2v1h-2zM6 17h4v1h-4zM11 17h2v1h-2zM14 17h2v1h-2zM17 17h1v1h-1zM22 17h1v1h-1zM26 17h2v1h-2zM30 17h2v1h-2zM33 17h1v1h-1zM35 17h3v1h-3zM1 18h5v1h-5zM10 18h2v1h-2zM14 18h1v1h-1zM19 18h1v1h-1zM21 18h2v1h-2zM24 18h1v1h-1zM26 18h1v1h-1zM28 18h3v1h-3zM32 18h1v1h-1zM35 18h2v1h-2zM2 19h1v1h-1zM4 19h2v1h-2zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h2v1h-2zM14 19h3v1h-3zM19 19h1v1h-1zM21 19h1v1h-1zM24 19h1v1h-1zM28 19h4v1h-4zM33 19h1v1h-1zM35 19h1v1h-1zM37 19h1v1h-1zM1 20h3v1h-3zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h2v1h-2zM20 20h2v1h-2zM23 20h1v1h-1zM28 20h7v1h-7zM37 20h1v1h-1zM3 21h5v1h-5zM12 21h2v1h-2zM16 21h1v1h-1zM18 21h1v1h-1zM20 21h2v1h-2zM26 21h3v1h-3zM30 21h2v1h-2zM33 21h3v1h-3zM4 22h2v1h-2zM9 22h1v1h-1zM11 22h1v1h-1zM15 22h2v1h-2zM19 22h2v1h-2zM22 22h3v1h-3zM27 22h2v1h-2zM30 22h1v1h-1zM33 22h1v1h-1zM35 22h1v1h-1zM1 23h1v1h-1zM3 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM11 23h1v1h-1zM13 23h2v1h-2zM16 23h2v1h-2zM19 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM28 23h2v1h-2zM31 23h4v1h-4zM36 23h2v1h-2zM1 24h1v1h-1zM4 24h1v1h-1zM8 24h1v1h-1zM17 24h1v1h-1zM22 24h1v1h-1zM25 24h1v1h-1zM27 24h1v1h-1zM30 24h1v1h-1zM32 24h3v1h-3zM36 24h2v1h-2zM1 25h2v1h-2zM4 25h1v1h-1zM7 25h1v1h-1zM10 25h2v1h-2zM14 25h1v1h-1zM16 25h4v1h-4zM22 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM31 25h2v1h-2zM37 25h1v1h-1zM1 26h3v1h-3zM6 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM13 26h3v1h-3zM17 26h1v1h-1zM22 26h1v1h-1zM24 26h1v1h-1zM27 26h4v1h-4zM32 26h1v1h-1zM34 26h2v1h-2zM1 27h1v1h-1zM3 27h3v1h-3zM7 27h1v1h-1zM11 27h2v1h-2zM14 27h2v1h-2zM21 27h1v1h-1zM23 27h1v1h-1zM26 27h7v1h-7zM34 27h4v1h-4zM1 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM10 28h4v1h-4zM16 28h1v1h-1zM21 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h1v1h-1zM34 28h4v1h-4zM1 29h1v1h-1zM3 29h1v1h-1zM7 29h1v1h-1zM9 29h3v1h-3zM13 29h2v1h-2zM18 29h1v1h-1zM23 29h5v1h-5zM29 29h9v1h-9zM9 30h6v1h-6zM16 30h6v1h-6zM23 30h2v1h-2zM29 30h1v1h-1zM33 30h1v1h-1zM1 31h7v1h-7zM10 31h1v1h-1zM12 31h3v1h-3zM16 31h2v1h-2zM20 31h1v1h-1zM22 31h4v1h-4zM27 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM33 31h1v1h-1zM37 31h1v1h-1zM1 32h1v1h-1zM7 32h1v1h-1zM10 32h1v1h-1zM13 32h3v1h-3zM17 32h4v1h-4zM23 32h1v1h-1zM28 32h2v1h-2zM33 32h1v1h-1zM36 32h1v1h-1zM1 33h1v1h-1zM3 33h3v1h-3zM7 33h1v1h-1zM10 33h4v1h-4zM15 33h3v1h-3zM22 33h1v1h-1zM25 33h9v1h-9zM35 33h2v1h-2zM1 34h1v1h-1zM3 34h3v1h-3zM7 34h1v1h-1zM11 34h1v1h-1zM17 34h3v1h-3zM24 34h1v1h-1zM26 34h2v1h-2zM29 34h3v1h-3zM34 34h2v1h-2zM37 34h1v1h-1zM1 35h1v1h-1zM3 35h3v1h-3zM7 35h1v1h-1zM10 35h3v1h-3zM15 35h3v1h-3zM19 35h2v1h-2zM29 35h1v1h-1zM34 35h4v1h-4zM1 36h1v1h-1zM7 36h1v1h-1zM10 36h1v1h-1zM12 36h4v1h-4zM20 36h2v1h-2zM23 36h1v1h-1zM25 36h1v1h-1zM27 36h1v1h-1zM29 36h1v1h-1zM31 36h1v1h-1zM33 36h1v1h-1zM37 36h1v1h-1zM1 37h7v1h-7zM9 37h1v1h-1zM15 37h2v1h-2zM21 37h1v1h-1zM24 37h1v1h-1zM29 37h2v1h-2zM32 37h1v1h-1zM34 37h1v1h-1zM37 37h1v1h-1z"/></svg></button>
 <div class="qri-gross gn-noexport" id="qri-gross" role="dialog" aria-modal="true" aria-label="QR-Code" hidden style="--qri:#1F4E8C">
@@ -2375,7 +2421,11 @@ body.qri-rand{padding-right:64px;box-sizing:border-box}
    var r2=k.getBoundingClientRect(),unten=0;k.style.visibility='hidden';
    for(var x=r2.left-4;x<=r2.right;x+=6)for(var y=r2.top;y<=r2.bottom;y+=6){var el=document.elementFromPoint(x,y);if(el&&el!==B&&!el.closest('.qri-gross')&&inhalt(el)&&getComputedStyle(el).position!=='fixed')unten=Math.max(unten,el.getBoundingClientRect().bottom)}
    k.style.visibility='';if(unten)k.style.top=Math.min(unten+8,240)+'px'}}
- if(document.readyState==='complete')setTimeout(pruef,50);else addEventListener('load',function(){setTimeout(pruef,50)});var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(pruef,200)});var t2;addEventListener('scroll',function(){if(window.scrollY>300)return;clearTimeout(t2);t2=setTimeout(pruef,250)},{passive:true});})();
+ /* v1.1: nur beim Laden und bei echter Breitenänderung prüfen – nie beim Scrollen oder Pinch-Zoomen,
+    sonst verschiebt sich das Layout und die gezoomte Ansicht springt zurück */
+ var breite=innerWidth;function ungezoomt(){return !window.visualViewport||visualViewport.scale<1.05}
+ if(document.readyState==='complete')setTimeout(pruef,50);else addEventListener('load',function(){setTimeout(pruef,50)});
+ var t;addEventListener('resize',function(){if(Math.abs(innerWidth-breite)<2||!ungezoomt())return;clearTimeout(t);t=setTimeout(function(){breite=innerWidth;if(ungezoomt())pruef()},300)});})();
 </script>
 <!-- ===== Ende QR-Icon v1 ===== -->
 </body></html>
