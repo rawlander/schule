@@ -183,6 +183,58 @@
    "stufe": "Q1",
    "reihe": "Proefwerk-voorbereiding",
    "unterseiten": []
+  },
+  {
+   "ordner": "10-inf-calliope",
+   "titel": "Calliope mini 3",
+   "kurs": "Informatik 10 Diff",
+   "ablauf": "2027-02-28",
+   "pfad": "seiten/10-inf-calliope/",
+   "fach": "Informatik",
+   "stufe": "10",
+   "reihe": "Calliope mini 3 – Sensoren, Aktoren, Funk",
+   "unterseiten": [
+    {
+     "titel": "Stunde 1: Calliope mini 3 und MakeCode",
+     "pfad": "seiten/10-inf-calliope/Stunde01_Kennenlernen.html"
+    },
+    {
+     "titel": "Stunde 2: Mit Variablen zählen",
+     "pfad": "seiten/10-inf-calliope/Stunde02_Torzaehler.html"
+    },
+    {
+     "titel": "Stunde 3: Farben mischen mit Schleifen",
+     "pfad": "seiten/10-inf-calliope/Stunde03_Farbverlauf.html"
+    },
+    {
+     "titel": "Stunde 4: Der Calliope misst",
+     "pfad": "seiten/10-inf-calliope/Stunde04_Sensoren.html"
+    },
+    {
+     "titel": "Stunde 5: Wenn … dann … sonst",
+     "pfad": "seiten/10-inf-calliope/Stunde05_Wenn_dann.html"
+    },
+    {
+     "titel": "Stunde 6: Sensor-Aktor-Systeme",
+     "pfad": "seiten/10-inf-calliope/Stunde06_Sensor_Aktor.html"
+    },
+    {
+     "titel": "Stunde 7: Projekt Alarmanlage",
+     "pfad": "seiten/10-inf-calliope/Stunde07_Alarmanlage.html"
+    },
+    {
+     "titel": "Stunde 8: Calliope funkt",
+     "pfad": "seiten/10-inf-calliope/Stunde08_Funk.html"
+    },
+    {
+     "titel": "Stunde 9: Babyphon und Chat",
+     "pfad": "seiten/10-inf-calliope/Stunde09_Babyphon_Chat.html"
+    },
+    {
+     "titel": "Stunde 10: Plateau-Check",
+     "pfad": "seiten/10-inf-calliope/Stunde10_Plateau_Check.html"
+    }
+   ]
   }
  ]
 }

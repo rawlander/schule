@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="de" data-fach="inf"><head><meta charset="utf-8">
+<meta name="ablauf" content="2027-02-28">
+<meta name="kurs" content="Informatik 10 Diff">
+<meta name="reihe" content="Calliope mini 3 – Sensoren, Aktoren, Funk">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stunde 3: Farben mischen mit Schleifen</title>
+<!-- ===== Ablauf-Prüfung v1: Seite nach dem Ablaufdatum nicht mehr anzeigen ===== -->
+<script>
+(function(){
+ var m=document.querySelector('meta[name="ablauf"]');if(!m||!/^\d{4}-\d{2}-\d{2}$/.test(m.content))return;
+ var d=new Date(),p=function(n){return(n<10?'0':'')+n},heute=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+ var a=m.content.split('-'),txt=a[2]+'.'+a[1]+'.'+a[0];
+ if(heute>m.content){document.documentElement.className+=' ka-abgelaufen';
+  document.addEventListener('DOMContentLoaded',function(){var nl=(document.documentElement.lang||'').slice(0,2)==='nl';
+   document.body.innerHTML='<main class="ka-weg"><h1>'+(nl?'Deze pagina is verlopen':'Diese Seite ist abgelaufen')+'</h1><p>'+
+    (nl?'Ze was beschikbaar tot '+txt+'. Vraag je docent als je haar nog nodig hebt.':'Sie war bis zum '+txt+' verfügbar. Frag deine Lehrkraft, wenn du sie noch brauchst.')+'</p></main>';});}
+ else document.addEventListener('DOMContentLoaded',function(){[].forEach.call(document.querySelectorAll('[data-ablauf-text]'),function(e){e.textContent=txt})});
+})();
+</script>
+<style>
+html.ka-abgelaufen body>*:not(.ka-weg){display:none}
+.ka-weg{max-width:640px;margin:15vh auto;padding:0 20px;font-family:Assistant,Arial,Helvetica,sans-serif;color:#605f5f}
+.ka-weg h1{color:var(--fa,#5B6B8C);font-weight:400;font-size:30px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Kalam:wght@400;700&family=Nunito:wght@800&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--fa:#1F4E8C;--fa2:#2E7D4F;--fa-hell:#EAF3FA;--fa-hl:#4FD1C5;--fa-linie:#BFD6EA;--ink:#2B2F36;--papier:#fff;
+ --f-body:"Assistant","Segoe UI",system-ui,sans-serif;--f-hand:"Kalam","Assistant",cursive;--f-code:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+ --muted:#5f6b74;--linie:#d6e0e6;--bp:#1F4E8C;--bp-d:#173c6c;--bp-hell:#EAF3FA;--idee:#f6e79a;--ok:#1f7a45;--ok-hell:#e5f2e2;--fast:#B45309;--fast-hell:#fdf3e7}
+/* Layout: Lernpfad auf Millimeterpapier, Kopf als Blaupause; jede Aufgabe eine Karte, die beim Scrollen einblendet. Bausteine als MakeCode-Doodles. */
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:18px/1.55 var(--f-body);background-color:#fff;
+ background-image:linear-gradient(#9DC2DA33 1px,transparent 1px),linear-gradient(90deg,#9DC2DA33 1px,transparent 1px),linear-gradient(#E1EDF680 1px,transparent 1px),linear-gradient(90deg,#E1EDF680 1px,transparent 1px);
+ background-size:50px 50px,50px 50px,10px 10px,10px 10px}
+header.kopf{background:var(--bp);color:#fff;background-image:linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.kopf-in{max-width:900px;margin:0 auto;padding:22px 16px 24px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}
+.logo{background:#fff;border-radius:12px;padding:6px;width:72px;height:72px;display:grid;place-items:center}
+.logo img{width:100%;height:auto;display:block}
+.kopf small{font-family:var(--f-hand);font-size:19px;opacity:.92}.kopf small a{color:#fff}
+.kopf h1{margin:2px 0 4px;font-size:clamp(26px,5vw,40px);line-height:1.1;text-wrap:balance}
+.kopf p{margin:0;opacity:.92}
+.kopf-doodle{width:150px}
+@media(max-width:640px){.kopf-in{grid-template-columns:auto minmax(0,1fr)}.kopf-doodle{display:none}}
+.leiste{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);border-bottom:1px solid var(--linie)}
+.leiste-in{max-width:900px;margin:0 auto;padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.leiste a{color:var(--bp);font-weight:700;text-decoration:none;font-size:16px;padding:2px 8px;border-radius:6px}
+.leiste a:hover{background:var(--bp-hell)}.leiste .rechts{margin-left:auto}
+main{max-width:900px;margin:0 auto;padding:22px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.ziel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 18px;box-shadow:4px 4px 0 var(--bp)}
+.ziel .doodle{width:120px}.ziel b{font-family:var(--f-hand);font-size:21px;color:var(--bp)}.ziel ul{margin:4px 0 0;padding-left:1.1em}
+@media(max-width:560px){.ziel{grid-template-columns:1fr}.ziel .doodle{justify-self:center}}
+section.aufgabe{min-width:0;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:20px 22px;box-shadow:5px 5px 0 rgba(43,47,54,.85)}
+.aufgabe>.titel{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.nr{display:inline-grid;place-items:center;min-width:42px;height:42px;border-radius:50%;background:var(--bp);color:#fff;font-weight:700;font-size:21px}
+.aufgabe h2{margin:0;font-size:24px;line-height:1.2;flex:1 1 14em}
+.stufe{font-size:16px;color:var(--fa2);letter-spacing:2px}
+.lesen{background:var(--bp-hell);border-left:5px solid var(--bp);border-radius:0 12px 12px 0;padding:12px 16px;margin:8px 0 14px}
+.lesen p{margin:0 0 8px}.lesen p:last-child{margin:0}
+.mit-bild{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+.mit-bild>.doodle{width:min(260px,40vw);height:auto}
+@media(max-width:640px){.mit-bild{grid-template-columns:minmax(0,1fr)}.mit-bild>.doodle{justify-self:center}}
+.doodle{display:block;max-width:100%;height:auto}.doodle.board{width:min(420px,100%);margin:0 auto}
+.doodle.breit{width:100%;max-width:640px;margin:6px auto}
+.quelle{font-size:14px;color:var(--muted)}
+.platzhalter{margin:8px 0;border:2px dashed #9fb1bd;border-radius:12px;padding:18px;text-align:center;background:#f7f9fa;color:var(--muted)}
+.platzhalter figcaption{margin-top:6px}
+code{font-family:var(--f-code);font-size:.88em;background:#eef2f5;border-radius:5px;padding:1px 5px}
+.mk{overflow-x:auto;margin:10px 0;padding:4px 0}
+.mk svg{display:block}
+.zeilen{display:grid;gap:10px}
+.zeile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:#f7f9fa;border:1.5px solid transparent}
+@media(max-width:620px){.zeile{grid-template-columns:minmax(0,1fr)}}
+.zeile.ok{border-color:var(--ok);background:var(--ok-hell)}.zeile.nein{border-color:var(--fast);background:var(--fast-hell)}
+select,input[type=text],textarea{font:inherit;font-size:17px;color:var(--ink);background:#fff;border:2px solid #9fb1bd;border-radius:8px;padding:6px 10px;width:100%;min-width:0}
+textarea{min-height:5.6em;resize:vertical;line-height:1.9;background-image:linear-gradient(transparent calc(1.9em - 2px),#cbd5dd calc(1.9em - 2px),#cbd5dd 1.9em,transparent 1.9em);background-size:100% 1.9em;background-attachment:local}
+select:focus,input:focus,textarea:focus{outline:3px solid var(--fa-hl);border-color:var(--bp)}
+select.ok,input.ok,textarea.ok{border-color:var(--ok);background:var(--ok-hell)}select.nein,input.nein,textarea.nein{border-color:var(--fast);background:var(--fast-hell)}
+.aktion{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;font-weight:700;font-size:17px;border-radius:10px;border:2px solid var(--ink);padding:8px 16px;cursor:pointer;background:#fff;color:var(--ink);min-height:44px}
+button.pruefen{background:var(--bp);color:#fff;border-color:var(--bp-d)}button.loes-btn{background:var(--idee)}
+.feedback{font-weight:700}.feedback.ok{color:var(--ok)}.feedback.nein{color:var(--fast)}
+.loesung{margin-top:12px;border:2px dashed var(--ok);border-radius:12px;padding:12px 16px;background:#f6fbf5}
+.loesung::before{content:"Lösung";display:block;font-family:var(--f-hand);font-weight:700;color:var(--ok);font-size:20px}
+details.tipp{margin:8px 0;border:1.5px solid var(--linie);border-radius:10px;background:#fffdf3;padding:6px 12px}
+details.tipp summary{cursor:pointer;font-weight:700;color:var(--fast)}
+ol.ordnen{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:o}
+ol.ordnen li{counter-increment:o;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:#f7f9fa;border:1.5px solid var(--linie);border-radius:10px;padding:8px 10px}
+ol.ordnen li::before{content:counter(o);font-weight:700;color:var(--bp);width:1.6em;text-align:center}
+ol.ordnen li.ok{border-color:var(--ok);background:var(--ok-hell)}ol.ordnen li.nein{border-color:var(--fast);background:var(--fast-hell)}
+ol.ordnen .pf{display:flex;gap:4px}ol.ordnen .pf button{padding:2px 12px;font-size:16px;min-height:36px}
+.merke{border:2.5px solid var(--bp);border-radius:14px;background:#fff;padding:14px 18px;position:relative;margin-top:6px}
+.merke::before{content:"Merke";position:absolute;top:-14px;left:14px;background:var(--bp);color:#fff;font-family:var(--f-hand);font-weight:700;padding:0 10px;border-radius:6px;font-size:17px}
+table.wb{border-collapse:collapse;width:100%;font-size:17px;background:#fff}
+table.wb th,table.wb td{border:1.5px solid #b9c6cf;padding:6px 10px;text-align:left;vertical-align:middle}
+table.wb th{background:var(--bp-hell)}table.wb td input{border:0;border-bottom:2px solid var(--ink);border-radius:0;min-height:2.2em}
+.tabelle-scroll{overflow-x:auto}
+.karten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.karte{min-width:0;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:#fff;text-decoration:none;color:inherit;display:block;box-shadow:3px 3px 0 var(--bp)}
+a.karte:hover{background:var(--bp-hell)}.karte h3{margin:0 0 4px;font-size:19px;color:var(--bp)}.karte p{margin:0;font-size:16px}
+.karte .nr{min-width:34px;height:34px;font-size:17px;float:right}
+.strukto{border:2px solid var(--ink);font-size:17px;line-height:1.35;background:#fff;max-width:560px}
+.strukto>div{border-bottom:1.5px solid var(--ink);padding:6px 10px}.strukto>div:last-child{border-bottom:0}
+.strukto .s-k{font-weight:700;background:var(--bp-hell)}.strukto .s-in{margin-left:28px;border-left:1.5px solid var(--ink);padding:0}
+.strukto .s-in>div{border-bottom:1.5px solid var(--ink);padding:6px 10px}.strukto .s-in>div:last-child{border-bottom:0}
+.strukto .s-v{display:grid;grid-template-columns:1fr 1fr;padding:0}.strukto .s-v>div{padding:6px 10px}.strukto .s-v>div+div{border-left:1.5px solid var(--ink)}
+.strukto .s-f{text-align:center;font-weight:700;background:linear-gradient(to bottom right,transparent 49.5%,var(--ink) 50%,transparent 50.5%),linear-gradient(to bottom left,transparent 49.5%,var(--ink) 50%,transparent 50.5%);background-size:50% 100%;background-position:left,right;background-repeat:no-repeat;padding:6px 10px 20px}
+.weiter{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.weiter>a:not(.gross){color:var(--bp);font-weight:700}
+.weiter a.gross{display:inline-flex;align-items:center;gap:10px;background:var(--bp);color:#fff;text-decoration:none;font-weight:700;font-size:20px;padding:14px 22px;border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
+footer{max-width:900px;margin:0 auto;padding:0 16px 40px;font-size:14px;color:var(--muted)}
+.einblenden{opacity:0;transform:translateY(18px);transition:opacity .4s ease,transform .4s ease}
+.einblenden.sichtbar{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.einblenden{opacity:1;transform:none;transition:none}}
+@media print{body{background:#fff;font-size:12pt}.leiste,.aktion button,.weiter,details.tipp:not([open]),.gn-noexport{display:none!important}
+ .einblenden{opacity:1!important;transform:none!important}section.aufgabe,.ziel{box-shadow:none;break-inside:avoid-page}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}textarea{overflow:visible}}
+</style></head>
+<body data-seite="s3">
+<header class="kopf"><div class="kopf-in">
+ <div class="logo"><img src="../../assets/kapu-bildmarke.png" alt="Kapu" onerror="this.remove()"></div>
+ <div><small><a href="./">Calliope mini 3 – Sensoren, Aktoren, Funk</a> · Stunde 3 von 10</small><h1>Farben mischen mit Schleifen</h1><p>RGB-Werte und ein sanfter Farbverlauf</p></div>
+ <svg class="doodle kopf-doodle" viewBox="0 20 240 100" aria-hidden="true" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 70 l35 -25 h70 l35 25 l-35 25 h-70 z" fill="rgba(255,255,255,.15)" stroke="#fff"/><rect x="64" y="58" width="6" height="24" rx="2" fill="#FDE68A" stroke="none"/><rect x="75" y="58" width="6" height="24" rx="2" fill="#FDE68A" stroke="none"/><rect x="86" y="58" width="6" height="24" rx="2" fill="#FDE68A" stroke="none"/><rect x="97" y="58" width="6" height="24" rx="2" fill="#FDE68A" stroke="none"/><rect x="108" y="58" width="6" height="24" rx="2" fill="#FDE68A" stroke="none"/><path d="M170 50 q12 10 0 22 M182 42 q24 18 0 38 M194 34 q36 26 0 54" stroke="#fff" stroke-width="2.6"/></svg>
+</div></header>
+<nav class="leiste gn-noexport"><div class="leiste-in"><a href="#a1">1 Mischen</a><a href="#a2">2 Verlauf</a><a href="#a3">3 Verändern</a><a href="#a4">4 Nuss</a><a class="rechts pdf" href="#">Als PDF sichern (GoodNotes)</a></div></nav>
+<main>
+<div class="ziel einblenden"><div><b>Darum geht es heute</b><ul><li>Du mischst Farben aus Rot, Grün und Blau.</li><li>Du verwendest eine Schleife mit einer Variablen.</li><li>Du sagst voraus, was ein Programm am Ende anzeigt.</li></ul></div></div>
+
+<section class="aufgabe einblenden " id="a1"><div class="titel"><span class="nr">1</span><h2>Licht mischen</h2><span class="stufe" title="Niveau 1 von 3">●○○</span></div><div class="mit-bild"><div><div class="lesen"><p>Die RGB-LEDs mischen ihre Farbe aus drei Lichtern: <b>R</b>ot, <b>G</b>rün und <b>B</b>lau. Jeder Anteil hat einen Wert von <b>0</b> (aus) bis <b>255</b> (volle Helligkeit). Licht mischt sich anders als Farbe im Malkasten: Rot und Grün ergeben <b>Gelb</b>.</p></div></div><svg class="doodle" viewBox="20 0 220 190" role="img" aria-label="Additive Farbmischung mit rotem, grünem und blauem Licht" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="0" width="220" height="190" fill="#1E293B" stroke="none" rx="16"/><circle cx="95" cy="70" r="52" fill="#ff6b6b" style="mix-blend-mode:screen" stroke-width="2.4"/><circle cx="155" cy="70" r="52" fill="#6bdc7b" style="mix-blend-mode:screen" stroke-width="2.4"/><circle cx="125" cy="120" r="52" fill="#6b9dff" style="mix-blend-mode:screen" stroke-width="2.4"/><text x="70" y="55" font-size="20" font-weight="800" fill="#fff" stroke="none" font-family="Assistant">R</text><text x="172" y="55" font-size="20" font-weight="800" fill="#fff" stroke="none" font-family="Assistant">G</text><text x="120" y="160" font-size="20" font-weight="800" fill="#fff" stroke="none" font-family="Assistant">B</text></svg></div>
+<div class="zeilen"><div class="zeile"><span><code>R 255 · G 255 · B 0</code></span><select id="s3m0" data-a="gelb"><option value="">– wählen –</option><option>weiß</option><option>gelb</option><option>lila (magenta)</option><option>türkis (cyan)</option><option>aus (schwarz)</option><option>rot</option><option>grün</option><option>blau</option></select></div><div class="zeile"><span><code>R 255 · G 0 · B 255</code></span><select id="s3m1" data-a="lila (magenta)"><option value="">– wählen –</option><option>weiß</option><option>gelb</option><option>lila (magenta)</option><option>türkis (cyan)</option><option>aus (schwarz)</option><option>rot</option><option>grün</option><option>blau</option></select></div><div class="zeile"><span><code>R 0 · G 255 · B 255</code></span><select id="s3m2" data-a="türkis (cyan)"><option value="">– wählen –</option><option>weiß</option><option>gelb</option><option>lila (magenta)</option><option>türkis (cyan)</option><option>aus (schwarz)</option><option>rot</option><option>grün</option><option>blau</option></select></div><div class="zeile"><span><code>R 255 · G 255 · B 255</code></span><select id="s3m3" data-a="weiß"><option value="">– wählen –</option><option>weiß</option><option>gelb</option><option>lila (magenta)</option><option>türkis (cyan)</option><option>aus (schwarz)</option><option>rot</option><option>grün</option><option>blau</option></select></div><div class="zeile"><span><code>R 0 · G 0 · B 0</code></span><select id="s3m4" data-a="aus (schwarz)"><option value="">– wählen –</option><option>weiß</option><option>gelb</option><option>lila (magenta)</option><option>türkis (cyan)</option><option>aus (schwarz)</option><option>rot</option><option>grün</option><option>blau</option></select></div></div><div class="aktion"><button class="pruefen" type="button">Prüfen</button><span class="feedback" aria-live="polite"></span></div></section>
+<section class="aufgabe einblenden " id="a2"><div class="titel"><span class="nr">2</span><h2>Ein Farbverlauf</h2><span class="stufe" title="Niveau 1 von 3">●○○</span></div><p>Lies das Programm. Die drei Variablen <code>rot</code>, <code>grün</code> und <code>blau</code> speichern die Farbanteile.</p><div class="mk" data-mk='[["grund", "beim Start", 0, "hat"], ["var", "setze {d|rot} auf {v|255}", 1], ["var", "setze {d|grün} auf {v|255}", 1], ["var", "setze {d|blau} auf {v|255}", 1], ["grund", "setze LED-Farbe auf {g|rot {$|rot} grün {$|grün} blau {$|blau}}", 1], ["schl", "wiederhole {v|255} mal", 1], ["var", "ändere {d|blau} um {v|-1}", 2], ["grund", "setze LED-Farbe auf {g|rot {$|rot} grün {$|grün} blau {$|blau}}", 2], ["grund", "pausiere (ms) {v|20}", 2]]' aria-label="MakeCode-Programm: beim Start; setze rot auf 255; setze grün auf 255; setze blau auf 255; setze LED-Farbe auf rot rot grün grün blau blau; wiederhole 255 mal; ändere blau um -1; setze LED-Farbe auf rot rot grün grün blau blau; pausiere (ms) 20"></div>
+<div class="zeilen"><div class="zeile"><span>Mit welcher Farbe startet die LED?</span><select id="s3v0" data-a="weiß"><option value="">– wählen –</option><option>weiß</option><option>gelb</option><option>lila (magenta)</option><option>türkis (cyan)</option><option>aus (schwarz)</option><option>rot</option><option>grün</option><option>blau</option></select></div>
+<div class="zeile"><span>Welche Farbe hat sie am Ende?</span><select id="s3v1" data-a="gelb"><option value="">– wählen –</option><option>weiß</option><option>gelb</option><option>lila (magenta)</option><option>türkis (cyan)</option><option>aus (schwarz)</option><option>rot</option><option>grün</option><option>blau</option></select></div>
+<div class="zeile"><span>Wie lange dauert der Übergang ungefähr? (255 × 20 ms)</span><select id="s3v2" data-a="etwa 5 Sekunden"><option value="">– wählen –</option><option>etwa 0,5 Sekunden</option><option>etwa 5 Sekunden</option><option>etwa 50 Sekunden</option></select></div>
+<div class="zeile"><span>Wozu dient „pausiere (ms) 20“?</span><select id="s3v3" data-a="Damit man den Übergang überhaupt sieht"><option value="">– wählen –</option><option>Damit man den Übergang überhaupt sieht</option><option>Damit die LED nicht kaputtgeht</option><option>Damit die Variable gespeichert wird</option></select></div></div><div class="aktion"><button class="pruefen" type="button">Prüfen</button><span class="feedback" aria-live="polite"></span></div></section>
+<section class="aufgabe einblenden " id="a3"><div class="titel"><span class="nr">3</span><h2>Verändere den Verlauf</h2><span class="stufe" title="Niveau 2 von 3">●●○</span></div><p>Baue das Programm aus Aufgabe 2 nach. Ändere es dann so, dass statt Blau zuerst <b>Grün</b> und danach (in einer zweiten Version) <b>Rot</b> abnimmt. Welche Farbe entsteht jeweils am Ende?</p>
+<div class="zeilen"><div class="zeile"><span>Grün nimmt ab → Endfarbe</span><select id="s3x0" data-a="lila (magenta)"><option value="">– wählen –</option><option>weiß</option><option>gelb</option><option>lila (magenta)</option><option>türkis (cyan)</option><option>aus (schwarz)</option><option>rot</option><option>grün</option><option>blau</option></select></div><div class="zeile"><span>Rot nimmt ab → Endfarbe</span><select id="s3x1" data-a="türkis (cyan)"><option value="">– wählen –</option><option>weiß</option><option>gelb</option><option>lila (magenta)</option><option>türkis (cyan)</option><option>aus (schwarz)</option><option>rot</option><option>grün</option><option>blau</option></select></div></div><div class="aktion"><button class="pruefen" type="button">Prüfen</button><span class="feedback" aria-live="polite"></span><button class="loes-btn gn-noexport" type="button" hidden>Lösung zeigen</button></div><div class="loesung" hidden><p>Nur die Schleife ändert sich – statt <code>blau</code> wird <code>grün</code> verringert:</p><div class="mk" data-mk='[["schl", "wiederhole {v|255} mal", 0], ["var", "ändere {d|grün} um {v|-1}", 1], ["grund", "setze LED-Farbe auf {g|rot {$|rot} grün {$|grün} blau {$|blau}}", 1], ["grund", "pausiere (ms) {v|20}", 1]]' aria-label="MakeCode-Programm: wiederhole 255 mal; ändere grün um -1; setze LED-Farbe auf rot rot grün grün blau blau; pausiere (ms) 20"></div></div></section>
+<section class="aufgabe einblenden " id="a4"><div class="titel"><span class="nr">4</span><h2>Knack die Nuss: Von Gelb nach Blau</h2><span class="stufe" title="Niveau 3 von 3">●●●</span></div><p>Programmiere einen Verlauf in zwei Schritten: Die LED startet <b>gelb</b> (R 255, G 255, B 0). Zuerst nimmt Rot ab, danach nimmt Blau zu. Welche Farben siehst du nacheinander?</p><textarea id="s3n" rows="3" placeholder="gelb → … → …"></textarea><div class="aktion"><button class="loes-btn gn-noexport" type="button" hidden>Lösung zeigen</button></div><div class="loesung" hidden><div class="mk" data-mk='[["grund", "beim Start", 0, "hat"], ["var", "setze {d|rot} auf {v|255}", 1], ["var", "setze {d|grün} auf {v|255}", 1], ["var", "setze {d|blau} auf {v|0}", 1], ["schl", "wiederhole {v|255} mal", 1], ["var", "ändere {d|rot} um {v|-1}", 2], ["grund", "setze LED-Farbe auf {g|rot {$|rot} grün {$|grün} blau {$|blau}}", 2], ["grund", "pausiere (ms) {v|20}", 2], ["schl", "wiederhole {v|255} mal", 1], ["var", "ändere {d|blau} um {v|1}", 2], ["grund", "setze LED-Farbe auf {g|rot {$|rot} grün {$|grün} blau {$|blau}}", 2], ["grund", "pausiere (ms) {v|20}", 2]]' aria-label="MakeCode-Programm: beim Start; setze rot auf 255; setze grün auf 255; setze blau auf 0; wiederhole 255 mal; ändere rot um -1; setze LED-Farbe auf rot rot grün grün blau blau; pausiere (ms) 20; wiederhole 255 mal; ändere blau um 1; setze LED-Farbe auf rot rot grün grün blau blau; pausiere (ms) 20"></div><p>Farbfolge: gelb → grün → türkis.</p></div></section>
+<div class="merke einblenden">RGB-Farben: drei Anteile von <b>0 bis 255</b>. Eine <b>Schleife</b> (<code>wiederhole … mal</code>) führt Bausteine mehrfach aus. Mit einer <b>Variablen</b> in der Schleife ändert sich bei jedem Durchlauf etwas – hier die Farbe.</div>
+
+<div class="weiter"><a href="Stunde02_Torzaehler.html">← Stunde 2</a><a class="gross" href="Stunde04_Sensoren.html">Weiter zu Stunde 4: Der Calliope misst →</a></div>
+</main>
+<!-- ===== Stunden-Navigation v1 ===== -->
+<nav class="sn-nav noprint gn-noexport" aria-label="Stunden-Navigation">
+<p class="sn-t">Alle Stunden</p>
+<ol class="sn-liste"><li><a href="./">Übersicht der Reihe</a></li><li><a href="Stunde01_Kennenlernen.html">Stunde 1: Calliope mini 3 und MakeCode</a></li><li><a href="Stunde02_Torzaehler.html">Stunde 2: Mit Variablen zählen</a></li><li><a href="Stunde03_Farbverlauf.html" aria-current="page">Stunde 3: Farben mischen mit Schleifen</a></li><li><a href="Stunde04_Sensoren.html">Stunde 4: Der Calliope misst</a></li><li><a href="Stunde05_Wenn_dann.html">Stunde 5: Wenn … dann … sonst</a></li><li><a href="Stunde06_Sensor_Aktor.html">Stunde 6: Sensor-Aktor-Systeme</a></li><li><a href="Stunde07_Alarmanlage.html">Stunde 7: Projekt Alarmanlage</a></li><li><a href="Stunde08_Funk.html">Stunde 8: Calliope funkt</a></li><li><a href="Stunde09_Babyphon_Chat.html">Stunde 9: Babyphon und Chat</a></li><li><a href="Stunde10_Plateau_Check.html">Stunde 10: Plateau-Check</a></li></ol>
+<p class="sn-t2">Weitere Seiten im Kurs „Informatik 10 Diff“</p>
+<ul class="sn-liste"><li><a href="../10-inf-java-python/">Eine Idee – zwei Sprachen (Informatik 10 Diff)</a></li></ul>
+<a class="sn-hoch" href="#">↑ nach oben</a>
+</nav>
+<style>
+.sn-nav{margin:3rem auto 1.5rem;max-width:48rem;padding:1.2rem 1rem 1rem;border-top:3px solid var(--fa,#5B6B8C);font-family:Assistant,Arial,sans-serif;font-size:1rem;line-height:1.4;clear:both}
+.sn-t{margin:0 0 .6rem;font-weight:700;font-size:1.2rem;color:var(--fa,#3d4a66)}
+.sn-t2{margin:1.2rem 0 .5rem;font-weight:700;font-size:1rem;color:var(--fa,#3d4a66)}
+.sn-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.45rem}
+.sn-liste a{display:block;padding:.55rem .8rem;background:var(--fa-hell,#EEF1F7);color:var(--fa,#3d4a66);text-decoration:none;font-weight:700;border-left:4px solid transparent}
+.sn-liste a:hover,.sn-liste a:focus-visible{border-left-color:var(--fa,#3d4a66)}
+.sn-liste a[aria-current]{background:var(--fa,#3d4a66);color:#fff}
+.sn-liste small{display:block;font-weight:400;font-size:.9rem;opacity:.85}
+.sn-hoch{display:inline-block;margin-top:1rem;color:var(--fa,#3d4a66);font-weight:700;text-decoration:none}
+@media print{.sn-nav{display:none!important}}
+</style>
+<script>
+(function(){var N=document.querySelector('.sn-nav');if(!N)return;
+ function markiere(id){[].forEach.call(N.querySelectorAll('[data-sn-tab]'),function(a){if(a.getAttribute('data-sn-tab')===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+ var tabs=document.querySelector('nav.tabs');
+ if(tabs){tabs.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)markiere(b.getAttribute('data-go'))});
+  var akt=tabs.querySelector('[data-go][aria-selected="true"],[data-go].on,[data-go].aktiv,[data-go].active');markiere(akt?akt.getAttribute('data-go'):(tabs.querySelector('[data-go]')||{getAttribute:function(){return''}}).getAttribute('data-go'))}
+ N.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;
+  if(a.hasAttribute('data-sn-tab')){var t=tabs&&tabs.querySelector('[data-go="'+a.getAttribute('data-sn-tab')+'"]');if(!t)return;e.preventDefault();t.click();markiere(a.getAttribute('data-sn-tab'));
+   var ziel=document.getElementById(a.getAttribute('data-sn-tab'));var y=ziel&&!ziel.hidden&&ziel.offsetParent?ziel.getBoundingClientRect().top+pageYOffset-tabs.offsetHeight-8:0;window.scrollTo(0,Math.max(0,y))}
+  else if(a.classList.contains('sn-hoch')){e.preventDefault();window.scrollTo(0,0)}});
+})();
+/* Breiten-Schutz v1: nichts darf breiter als der Bildschirm sein, sonst springt die gezoomte Ansicht beim Verschieben.
+   Läuft nur beim Laden und bei echter Breitenänderung (nie beim Scrollen oder Pinch-Zoomen). */
+(function(){var R=document.documentElement,breite=0;
+ function ungezoomt(){return !window.visualViewport||visualViewport.scale<1.05}
+ function pass(){var W=R.clientWidth;if(R.scrollWidth<=W+1)return;
+  [].forEach.call(document.body.querySelectorAll('*'),function(e){if(e.closest('.qri-knopf,.qri-gross'))return;var b=e.getBoundingClientRect();if(b.right<=W+1||!b.width)return;
+   for(var x=e.parentElement;x&&x!==document.body;x=x.parentElement){var o=getComputedStyle(x).overflowX;if(o==='auto'||o==='scroll'||o==='hidden')return}
+   var p=e.parentElement&&getComputedStyle(e.parentElement).display;if(p&&/grid|flex/.test(p))e.style.minWidth='0';
+   if(/^(TABLE|PRE)$/.test(e.tagName)&&!e.parentElement.classList.contains('bs-rolle')){var w=document.createElement('div');w.className='bs-rolle';w.style.cssText='overflow-x:auto;max-width:100%';e.parentNode.insertBefore(w,e);w.appendChild(e)}
+   if(/^(IMG|SVG|VIDEO|CANVAS|IFRAME)$/i.test(e.tagName)){e.style.maxWidth='100%';e.style.height='auto'}})}
+ function los(){if(!ungezoomt())return;breite=innerWidth;pass();pass()}
+ if(document.readyState==='complete')setTimeout(los,60);else addEventListener('load',function(){setTimeout(los,60)});
+ var t;addEventListener('resize',function(){if(Math.abs(innerWidth-breite)<2||!ungezoomt())return;clearTimeout(t);t=setTimeout(los,300)})})();
+</script>
+<!-- ===== Ende Stunden-Navigation v1 ===== -->
+<footer>Online bis <span data-ablauf-text></span>. Deine Eingaben werden nur in diesem Browser gespeichert. Für die Mappe: „Als PDF sichern“ → Teilen → GoodNotes. · Grundlage: Westermann Informatik, Kapitel „Einen Mikrocontroller programmieren“ (S. 130–145), hier für Calliope mini 3 und MakeCode umgesetzt. · Bausteine und Doodles: eigene Zeichnungen nach MakeCode (makecode.calliope.cc); Beschriftungen können je nach Version leicht abweichen.</footer>
+<script>/* ===== MakeCode-Block-Doodles v1 (Calliope mini) =====
+   Zeichnet MakeCode-Bausteine im Sketchnote-Stil als SVG: Kategoriefarbe, dunkle Tintenkontur, versetzter Schatten.
+   Programm als Liste [kategorie, text, einrückung, art?]; art: 'hat' (Ereignis-Klammer), 'else' (sonst-Arm), 'c' (Klammer).
+   Slots im Text: {v|10} Zahl · {s|Hallo} Text · {d|A} Auswahl · {k|rot} Farbfeld · {$|Tore} Variable
+   {e|Lichtstärke} Eingabe-Wert · {eb|Knopf {d|A} ist gedrückt} Eingabe-Bedingung · {b|… > …} Logik-Bedingung
+   {m|… + …} Mathematik · {g|…} Grundlagen-Wert.  Einbinden: <div data-mk='[…]' aria-label="…"></div>, dann MK.alle(). */
+var MK=(function(){
+ var C={grund:'#1E90FF',ein:'#D400D4',musik:'#E30FC0',led:'#5C2D91',funk:'#E3008C',schl:'#00AA00',logik:'#00A4A6',
+  var:'#DC143C',mathe:'#9400D3',text:'#B8860B',pins:'#B22222'};
+ var NAME={grund:'Grundlagen',ein:'Eingabe',musik:'Musik',led:'LED',funk:'Funk',schl:'Schleifen',logik:'Logik',var:'Variablen',mathe:'Mathematik',text:'Text',pins:'Pins'};
+ var SLOT={'$':'var',e:'ein',eb:'ein',b:'logik',m:'mathe',g:'grund',f:'funk',t:'text'};
+ var FARBE={rot:'#ff0000',grün:'#00ff00',blau:'#0000ff',gelb:'#ffff00',weiß:'#ffffff',lila:'#a020f0',orange:'#ff8800',türkis:'#00ffff',aus:'#000000'};
+ var INK='#1E293B',FS=18,PAD=11,GAP=7,FONT='Nunito,"Assistant","Segoe UI",sans-serif';
+ var ctx=null;
+ function tw(t){if(!ctx){ctx=document.createElement('canvas').getContext('2d')}ctx.font='800 '+FS+'px '+FONT;return ctx.measureText(t).width}
+ function dunkel(h,f){f=f||.72;var n=parseInt(h.slice(1),16);function c(s){return Math.round(((n>>s)&255)*f)}return 'rgb('+c(16)+','+c(8)+','+c(0)+')'}
+ function x(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+ function parse(s){var out=[],i=0,buf='';
+  while(i<s.length){if(s[i]==='{'){if(buf.trim())out.push({t:'txt',v:buf.trim()});buf='';var d=1,j=i+1;while(j<s.length&&d){if(s[j]==='{')d++;else if(s[j]==='}')d--;j++}
+    var inn=s.slice(i+1,j-1),k=inn.indexOf('|');out.push({t:inn.slice(0,k),raw:inn.slice(k+1)});i=j}
+   else buf+=s[i++]}
+  if(buf.trim())out.push({t:'txt',v:buf.trim()});return out}
+ function klar(s){return s.replace(/\{[a-z$]+\|/g,'').replace(/\}/g,'').replace(/\{/g,'')}
+ function txt(t,px,cy,fill){return '<text x="'+px.toFixed(1)+'" y="'+(cy+6).toFixed(1)+'" fill="'+fill+'" font-family=\''+FONT+'\' font-weight="800" font-size="'+FS+'">'+x(t)+'</text>'}
+ function item(tok,col){var t=tok.t;
+  if(t==='txt'){var w=tw(tok.v);return {w:w,h:FS,d:function(px,cy){return txt(tok.v,px,cy,'#fff')}}}
+  if(t==='v'||t==='s'){var s=t==='s'?'„'+tok.raw+'“':tok.raw,w2=Math.max(tw(s)+20,36);
+   return {w:w2,h:30,d:function(px,cy){return '<rect x="'+px+'" y="'+(cy-15)+'" width="'+w2+'" height="30" rx="15" fill="#fff" stroke="'+INK+'" stroke-width="1.4"/>'+txt(s,px+(w2-tw(s))/2,cy,INK)}}}
+  if(t==='d'){var s3=tok.raw+' ▾',w3=tw(s3)+18;
+   return {w:w3,h:30,d:function(px,cy){return '<rect x="'+px+'" y="'+(cy-15)+'" width="'+w3+'" height="30" rx="7" fill="'+dunkel(col,.8)+'" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/>'+txt(s3,px+9,cy,'#fff')}}}
+  if(t==='k'){var f=FARBE[tok.raw]||tok.raw;
+   return {w:46,h:30,d:function(px,cy){return '<rect x="'+px+'" y="'+(cy-15)+'" width="46" height="30" rx="8" fill="'+f+'" stroke="#fff" stroke-width="2.5"/><title>'+x(tok.raw)+'</title>'}}}
+  var kat=SLOT[t]||'grund',kc=C[kat],r=reihe(parse(tok.raw),kc),hex=(t==='b'||t==='eb');
+  var ph=Math.max(32,r.h+8),pw=r.w+(hex?34:24);
+  return {w:pw,h:ph,d:function(px,cy){var y0=cy-ph/2,sh;
+   if(hex)sh='<path d="M'+px+','+cy+' L'+(px+14)+','+y0+' H'+(px+pw-14)+' L'+(px+pw)+','+cy+' L'+(px+pw-14)+','+(y0+ph)+' H'+(px+14)+' Z" fill="'+kc+'" stroke="'+dunkel(kc,.6)+'" stroke-width="1.6" stroke-linejoin="round"/>';
+   else sh='<rect x="'+px+'" y="'+y0+'" width="'+pw+'" height="'+ph+'" rx="'+(ph/2)+'" fill="'+kc+'" stroke="'+dunkel(kc,.6)+'" stroke-width="1.6"/>';
+   return sh+r.d(px+(hex?17:12),cy)}}}
+ function reihe(toks,col){var its=toks.map(function(t){return item(t,col)}),w=0,h=FS;
+  its.forEach(function(i,n){w+=i.w+(n?GAP:0);h=Math.max(h,i.h)});
+  return {w:w,h:h,d:function(px,cy){var o='',xx=px;its.forEach(function(i){o+=i.d(xx,cy);xx+=i.w+GAP});return o}}}
+ function rund(p,r){var o='',n=p.length;
+  for(var i=0;i<n;i++){var a=p[(i-1+n)%n],b=p[i],c=p[(i+1)%n];
+   var l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]),rr=Math.min(b[2]!=null?b[2]:r,l1/2,l2/2);
+   var s=[b[0]+(a[0]-b[0])/l1*rr,b[1]+(a[1]-b[1])/l1*rr],e=[b[0]+(c[0]-b[0])/l2*rr,b[1]+(c[1]-b[1])/l2*rr];
+   o+=(i?'L':'M')+s[0].toFixed(1)+','+s[1].toFixed(1)+' Q'+b[0]+','+b[1]+' '+e[0].toFixed(1)+','+e[1].toFixed(1)+' '}
+  return o+'Z'}
+ function form(pts,col,dx,dy){var d=rund(pts.map(function(q){return [q[0]+dx,q[1]+dy,q[2]]}),6);
+  return '<path d="'+d+'" transform="translate(3.5,3.5)" fill="'+dunkel(col,.55)+'" opacity=".5"/>'+
+   '<path d="'+d+'" fill="'+col+'" stroke="'+INK+'" stroke-width="2.6" stroke-linejoin="round"/>'}
+ function kerbe(x0,y,unten){return unten?[[x0+32,y,0],[x0+28,y+5,1],[x0+16,y+5,1],[x0+12,y,0]]:[[x0+12,y,0],[x0+16,y+5,1],[x0+28,y+5,1],[x0+32,y,0]]}
+ function baum(liste){var root=[],box={0:root},last={};
+  liste.forEach(function(z){var kat=z[0],t=z[1],ein=z[2]||0,art=z[3]||'';
+   if(art==='else'){var n=last[ein];if(!n)return;var sec={t:t,kids:[]};n.secs.push(sec);box[ein+1]=sec.kids;return}
+   var node={kat:kat,t:t,art:art,kids:[],secs:[]};(box[ein]||root).push(node);last[ein]=node;box[ein+1]=node.kids});
+  return root}
+ function block(n,px,py){var col=C[n.kat]||n.kat,r=reihe(parse(n.t),col),A=20;
+  var H1=Math.max(46,r.h+16),W=r.w+2*PAD+4,klammer=n.kids.length||n.secs.length||n.art==='hat'||n.art==='c';
+  if(!klammer){var H=H1,pts=[[0,0]].concat(kerbe(0,0),[[W,0],[W,H]],kerbe(0,H,true),[[0,H]]);
+   return {w:W,h:H,svg:form(pts,col,px,py)+r.d(px+PAD+2,py+H/2)}}
+  var y=H1,inner='',mw=W,pts=[[0,0,n.art==='hat'?14:6],[W,0,n.art==='hat'?14:6],[W,H1],[A+32,H1],[A+28,H1+5,1],[A+16,H1+5,1],[A+12,H1],[A,H1]],labels='';
+  function teil(kids){var h=0;kids.forEach(function(k){var b=block(k,px+A,py+y+h);inner+=b.svg;h+=b.h;mw=Math.max(mw,A+b.w)});return Math.max(h,28)}
+  y+=teil(n.kids);
+  n.secs.forEach(function(s){var rs=reihe(parse(s.t),col),H2=Math.max(40,rs.h+12),Wm=Math.max(rs.w+2*PAD,96),y0=y;
+   pts.push([A,y],[Wm,y],[Wm,y+H2],[A,y+H2]);labels+=rs.d(px+A+PAD,py+y0+H2/2);y+=H2;y+=teil(s.kids)});
+  var HB=24,Wb=Math.min(W,Math.max(110,W*.45));
+  pts.push([A,y],[Wb,y],[Wb,y+HB]);if(n.art!=='hat')pts=pts.concat(kerbe(0,y+HB,true));pts.push([0,y+HB]);
+  if(n.art!=='hat')pts.splice(1,0,[12,0,0],[16,5,1],[28,5,1],[32,0,0]);
+  return {w:mw,h:y+HB,svg:form(pts,col,px,py)+r.d(px+PAD+2,py+H1/2)+labels+inner}}
+ function program(liste,opt){opt=opt||{};var root=baum(liste),y=4,w=0,o='';
+  root.forEach(function(n,i){var b=block(n,4,y);o+=b.svg;w=Math.max(w,b.w);y+=b.h+(i<root.length-1?20:0)});
+  var W=Math.ceil(w+12),H=Math.ceil(y+12),lab=opt.label||liste.map(function(z){return klar(z[1])}).join('; ');
+  return '<svg class="mk-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="'+x(lab)+'" style="max-width:100%;height:auto">'+o+'</svg>'}
+ function one(kat,t,art){return program([[kat,t,0,art]])}
+ function alle(root){[].forEach.call((root||document).querySelectorAll('[data-mk]'),function(el){
+   try{el.innerHTML=program(JSON.parse(el.getAttribute('data-mk')),{label:el.getAttribute('aria-label')})}catch(e){el.textContent='(Baustein-Grafik fehlt)'}})}
+ function start(){alle();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){ctx=null;alle()})}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ return {program:program,one:one,alle:alle,farbe:C,name:NAME}})();
+/* ===== Ende MakeCode-Block-Doodles v1 ===== */
+</script>
+
+<script>
+(function(){
+const SEITE=document.body.dataset.seite,$$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const KEY='cal3-'+SEITE;let sp={};try{sp=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function sichern(){try{localStorage.setItem(KEY,JSON.stringify(sp))}catch(e){}}
+function wachsen(t){t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px'}
+$$('select,input[type=text],textarea').forEach((el,i)=>{const id=el.id||('f'+i);if(sp[id]!=null)el.value=sp[id];
+ el.addEventListener('input',()=>{sp[id]=el.value;sichern();if(el.tagName==='TEXTAREA')wachsen(el)});if(el.tagName==='TEXTAREA')wachsen(el)});
+// Einblenden + Lösungsknopf erscheint 1 Minute nach dem ersten Sichtbarwerden der Aufgabe
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('sichtbar');io.unobserve(e.target);
+ const b=e.target.querySelector('.loes-btn');if(b){const k='los-'+e.target.id;if(sp[k])b.hidden=false;else setTimeout(()=>{b.hidden=false;sp[k]=1;sichern()},60000)}}),{threshold:.12});
+$$('.einblenden').forEach(el=>io.observe(el));
+$$('.loes-btn').forEach(b=>b.addEventListener('click',()=>{const l=b.closest('section').querySelector('.loesung');l.hidden=!l.hidden;b.textContent=l.hidden?'Lösung zeigen':'Lösung ausblenden';if(!l.hidden&&window.MK)MK.alle(l)}));
+// Schlüsselwörter in der richtigen Reihenfolge (andere Formulierungen sind ok)
+function norm(s){return s.toLowerCase().replace(/[„“”"']/g,'').replace(/\s+/g,' ').trim()}
+function kw(t,gr){t=norm(t);let pos=0;for(const g of gr){let best=-1,len=0;for(const a of g){const n=norm(a),p=t.indexOf(n,pos);if(p>=0&&(best<0||p<best)){best=p;len=n.length}}if(best<0)return false;pos=best+len}return true}
+$$('ol.ordnen').forEach(ol=>{const key='ord-'+ol.id;if(sp[key]){const m={};$$('li',ol).forEach(li=>m[li.dataset.pos]=li);sp[key].forEach(p=>m[p]&&ol.appendChild(m[p]))}
+ ol.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const li=b.closest('li');
+  if(b.dataset.r==='hoch'&&li.previousElementSibling)ol.insertBefore(li,li.previousElementSibling);
+  if(b.dataset.r==='runter'&&li.nextElementSibling)ol.insertBefore(li.nextElementSibling,li);
+  $$('li',ol).forEach(x=>x.classList.remove('ok','nein'));sp[key]=$$('li',ol).map(x=>x.dataset.pos);sichern()})});
+$$('button.pruefen').forEach(btn=>btn.addEventListener('click',()=>{const sec=btn.closest('section');let ok=0,alle=0;
+ $$('select[data-a]',sec).forEach(s=>{alle++;const r=s.value===s.dataset.a;ok+=r;s.classList.toggle('ok',r);s.classList.toggle('nein',!r);const z=s.closest('.zeile');if(z){z.classList.toggle('ok',r);z.classList.toggle('nein',!r)}});
+ $$('[data-kw]',sec).forEach(f=>{alle++;const r=kw(f.value,JSON.parse(f.dataset.kw));ok+=r;f.classList.toggle('ok',r);f.classList.toggle('nein',!r)});
+ $$('ol.ordnen',sec).forEach(ol=>$$('li',ol).forEach((li,i)=>{alle++;const r=+li.dataset.pos===i+1;ok+=r;li.classList.toggle('ok',r);li.classList.toggle('nein',!r)}));
+ const fb=sec.querySelector('.feedback');if(!alle)return;
+ if(ok===alle){fb.textContent='Alles richtig – stark!';fb.className='feedback ok'}else{fb.textContent=ok+' von '+alle+' passen. Schau dir die markierten Stellen noch einmal an.';fb.className='feedback nein'}}));
+// Als PDF sichern (GoodNotes): alles einblenden, Eingaben bleiben erhalten, Druckdialog öffnen
+$$('.pdf').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();$$('.einblenden').forEach(x=>x.classList.add('sichtbar'));$$('textarea').forEach(wachsen);setTimeout(()=>window.print(),200)}));
+})();
+</script>
+<!-- ===== QR-Icon v1 ===== -->
+<button type="button" class="qri-knopf gn-noexport" aria-label="QR-Code vergrößern" aria-expanded="false" aria-controls="qri-gross" style="--qri:#1F4E8C"><svg class="qri-mini" viewBox="0 0 39 39" shape-rendering="crispEdges" aria-hidden="true"><rect width="39" height="39" fill="#fff"/><path fill="#1F4E8C" d="M1 1h7v1h-7zM10 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM20 1h2v1h-2zM27 1h3v1h-3zM31 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM12 2h2v1h-2zM15 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM27 2h3v1h-3zM31 2h1v1h-1zM37 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h1v1h-1zM11 3h2v1h-2zM16 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM27 3h1v1h-1zM29 3h1v1h-1zM31 3h1v1h-1zM33 3h3v1h-3zM37 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h3v1h-3zM13 4h3v1h-3zM17 4h3v1h-3zM23 4h5v1h-5zM31 4h1v1h-1zM33 4h3v1h-3zM37 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM17 5h1v1h-1zM19 5h4v1h-4zM24 5h2v1h-2zM27 5h1v1h-1zM29 5h1v1h-1zM31 5h1v1h-1zM33 5h3v1h-3zM37 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h4v1h-4zM14 6h2v1h-2zM17 6h1v1h-1zM23 6h1v1h-1zM25 6h2v1h-2zM28 6h1v1h-1zM31 6h1v1h-1zM37 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h1v1h-1zM31 7h7v1h-7zM9 8h3v1h-3zM16 8h2v1h-2zM21 8h2v1h-2zM24 8h2v1h-2zM27 8h3v1h-3zM1 9h1v1h-1zM3 9h5v1h-5zM11 9h2v1h-2zM14 9h3v1h-3zM18 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM26 9h3v1h-3zM31 9h5v1h-5zM1 10h4v1h-4zM8 10h2v1h-2zM11 10h1v1h-1zM14 10h8v1h-8zM27 10h1v1h-1zM32 10h1v1h-1zM35 10h2v1h-2zM1 11h3v1h-3zM5 11h1v1h-1zM7 11h2v1h-2zM10 11h1v1h-1zM18 11h1v1h-1zM22 11h1v1h-1zM26 11h1v1h-1zM28 11h2v1h-2zM31 11h2v1h-2zM36 11h2v1h-2zM4 12h1v1h-1zM8 12h1v1h-1zM10 12h2v1h-2zM13 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM21 12h5v1h-5zM28 12h2v1h-2zM37 12h1v1h-1zM3 13h1v1h-1zM6 13h2v1h-2zM11 13h3v1h-3zM18 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM25 13h2v1h-2zM28 13h1v1h-1zM30 13h8v1h-8zM1 14h2v1h-2zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h2v1h-2zM12 14h4v1h-4zM20 14h3v1h-3zM24 14h1v1h-1zM29 14h1v1h-1zM32 14h1v1h-1zM3 15h1v1h-1zM5 15h4v1h-4zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM21 15h2v1h-2zM27 15h2v1h-2zM30 15h1v1h-1zM32 15h3v1h-3zM37 15h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM8 16h2v1h-2zM11 16h1v1h-1zM14 16h2v1h-2zM17 16h1v1h-1zM19 16h1v1h-1zM21 16h3v1h-3zM29 16h1v1h-1zM31 16h3v1h-3zM37 16h1v1h-1zM1 17h1v1h-1zM3 17h2v1h-2zM6 17h2v1h-2zM10 17h6v1h-6zM18 17h2v1h-2zM23 17h1v1h-1zM26 17h2v1h-2zM30 17h2v1h-2zM33 17h1v1h-1zM35 17h1v1h-1zM37 17h1v1h-1zM2 18h3v1h-3zM6 18h1v1h-1zM8 18h5v1h-5zM16 18h1v1h-1zM19 18h3v1h-3zM23 18h5v1h-5zM29 18h1v1h-1zM32 18h1v1h-1zM34 18h3v1h-3zM2 19h1v1h-1zM4 19h2v1h-2zM7 19h2v1h-2zM10 19h2v1h-2zM14 19h3v1h-3zM18 19h2v1h-2zM23 19h1v1h-1zM25 19h4v1h-4zM31 19h3v1h-3zM36 19h2v1h-2zM3 20h1v1h-1zM6 20h1v1h-1zM8 20h2v1h-2zM12 20h2v1h-2zM16 20h2v1h-2zM20 20h1v1h-1zM22 20h2v1h-2zM25 20h1v1h-1zM28 20h1v1h-1zM30 20h2v1h-2zM37 20h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM12 21h2v1h-2zM15 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM26 21h3v1h-3zM30 21h2v1h-2zM33 21h3v1h-3zM1 22h1v1h-1zM3 22h1v1h-1zM9 22h3v1h-3zM17 22h6v1h-6zM24 22h1v1h-1zM29 22h2v1h-2zM34 22h1v1h-1zM36 22h1v1h-1zM5 23h1v1h-1zM7 23h3v1h-3zM11 23h1v1h-1zM15 23h4v1h-4zM25 23h1v1h-1zM27 23h4v1h-4zM32 23h3v1h-3zM37 23h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM16 24h2v1h-2zM19 24h1v1h-1zM22 24h1v1h-1zM25 24h1v1h-1zM27 24h2v1h-2zM31 24h3v1h-3zM36 24h2v1h-2zM1 25h4v1h-4zM7 25h4v1h-4zM12 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM20 25h2v1h-2zM23 25h2v1h-2zM26 25h6v1h-6zM33 25h1v1h-1zM35 25h1v1h-1zM37 25h1v1h-1zM1 26h1v1h-1zM5 26h1v1h-1zM9 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM19 26h3v1h-3zM24 26h2v1h-2zM29 26h1v1h-1zM32 26h1v1h-1zM35 26h1v1h-1zM1 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM12 27h2v1h-2zM16 27h2v1h-2zM21 27h1v1h-1zM23 27h1v1h-1zM26 27h7v1h-7zM34 27h4v1h-4zM1 28h1v1h-1zM5 28h2v1h-2zM8 28h2v1h-2zM15 28h3v1h-3zM21 28h3v1h-3zM27 28h1v1h-1zM29 28h2v1h-2zM32 28h2v1h-2zM36 28h1v1h-1zM1 29h1v1h-1zM3 29h5v1h-5zM10 29h2v1h-2zM14 29h2v1h-2zM18 29h1v1h-1zM23 29h1v1h-1zM25 29h3v1h-3zM29 29h7v1h-7zM37 29h1v1h-1zM9 30h1v1h-1zM11 30h5v1h-5zM17 30h8v1h-8zM26 30h1v1h-1zM28 30h2v1h-2zM33 30h2v1h-2zM36 30h1v1h-1zM1 31h7v1h-7zM10 31h5v1h-5zM16 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM25 31h3v1h-3zM29 31h1v1h-1zM31 31h1v1h-1zM33 31h1v1h-1zM35 31h1v1h-1zM37 31h1v1h-1zM1 32h1v1h-1zM7 32h1v1h-1zM9 32h1v1h-1zM12 32h2v1h-2zM16 32h2v1h-2zM19 32h2v1h-2zM22 32h1v1h-1zM29 32h1v1h-1zM33 32h2v1h-2zM36 32h1v1h-1zM1 33h1v1h-1zM3 33h3v1h-3zM7 33h1v1h-1zM9 33h4v1h-4zM16 33h1v1h-1zM18 33h1v1h-1zM23 33h1v1h-1zM25 33h9v1h-9zM35 33h2v1h-2zM1 34h1v1h-1zM3 34h3v1h-3zM7 34h1v1h-1zM9 34h1v1h-1zM12 34h2v1h-2zM17 34h2v1h-2zM20 34h5v1h-5zM26 34h1v1h-1zM28 34h1v1h-1zM30 34h2v1h-2zM33 34h1v1h-1zM36 34h2v1h-2zM1 35h1v1h-1zM3 35h3v1h-3zM7 35h1v1h-1zM9 35h1v1h-1zM11 35h2v1h-2zM15 35h2v1h-2zM19 35h1v1h-1zM25 35h1v1h-1zM29 35h1v1h-1zM34 35h4v1h-4zM1 36h1v1h-1zM7 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM16 36h2v1h-2zM20 36h4v1h-4zM27 36h3v1h-3zM33 36h2v1h-2zM37 36h1v1h-1zM1 37h7v1h-7zM9 37h1v1h-1zM11 37h1v1h-1zM15 37h4v1h-4zM23 37h1v1h-1zM26 37h2v1h-2zM30 37h2v1h-2zM33 37h5v1h-5z"/></svg></button>
+<div class="qri-gross gn-noexport" id="qri-gross" role="dialog" aria-modal="true" aria-label="QR-Code" hidden style="--qri:#1F4E8C">
+ <div class="qri-karte"><svg class="qri-big" viewBox="0 0 39 39" shape-rendering="crispEdges" aria-hidden="true"><rect width="39" height="39" fill="#fff"/><path fill="#1F4E8C" d="M1 1h7v1h-7zM10 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM20 1h2v1h-2zM27 1h3v1h-3zM31 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM12 2h2v1h-2zM15 2h1v1h-1zM21 2h1v1h-1zM23 2h1v1h-1zM27 2h3v1h-3zM31 2h1v1h-1zM37 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h1v1h-1zM11 3h2v1h-2zM16 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM27 3h1v1h-1zM29 3h1v1h-1zM31 3h1v1h-1zM33 3h3v1h-3zM37 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h3v1h-3zM13 4h3v1h-3zM17 4h3v1h-3zM23 4h5v1h-5zM31 4h1v1h-1zM33 4h3v1h-3zM37 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h1v1h-1zM12 5h1v1h-1zM17 5h1v1h-1zM19 5h4v1h-4zM24 5h2v1h-2zM27 5h1v1h-1zM29 5h1v1h-1zM31 5h1v1h-1zM33 5h3v1h-3zM37 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h4v1h-4zM14 6h2v1h-2zM17 6h1v1h-1zM23 6h1v1h-1zM25 6h2v1h-2zM28 6h1v1h-1zM31 6h1v1h-1zM37 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h1v1h-1zM31 7h7v1h-7zM9 8h3v1h-3zM16 8h2v1h-2zM21 8h2v1h-2zM24 8h2v1h-2zM27 8h3v1h-3zM1 9h1v1h-1zM3 9h5v1h-5zM11 9h2v1h-2zM14 9h3v1h-3zM18 9h1v1h-1zM20 9h1v1h-1zM23 9h1v1h-1zM26 9h3v1h-3zM31 9h5v1h-5zM1 10h4v1h-4zM8 10h2v1h-2zM11 10h1v1h-1zM14 10h8v1h-8zM27 10h1v1h-1zM32 10h1v1h-1zM35 10h2v1h-2zM1 11h3v1h-3zM5 11h1v1h-1zM7 11h2v1h-2zM10 11h1v1h-1zM18 11h1v1h-1zM22 11h1v1h-1zM26 11h1v1h-1zM28 11h2v1h-2zM31 11h2v1h-2zM36 11h2v1h-2zM4 12h1v1h-1zM8 12h1v1h-1zM10 12h2v1h-2zM13 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM21 12h5v1h-5zM28 12h2v1h-2zM37 12h1v1h-1zM3 13h1v1h-1zM6 13h2v1h-2zM11 13h3v1h-3zM18 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM25 13h2v1h-2zM28 13h1v1h-1zM30 13h8v1h-8zM1 14h2v1h-2zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h2v1h-2zM12 14h4v1h-4zM20 14h3v1h-3zM24 14h1v1h-1zM29 14h1v1h-1zM32 14h1v1h-1zM3 15h1v1h-1zM5 15h4v1h-4zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM21 15h2v1h-2zM27 15h2v1h-2zM30 15h1v1h-1zM32 15h3v1h-3zM37 15h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM8 16h2v1h-2zM11 16h1v1h-1zM14 16h2v1h-2zM17 16h1v1h-1zM19 16h1v1h-1zM21 16h3v1h-3zM29 16h1v1h-1zM31 16h3v1h-3zM37 16h1v1h-1zM1 17h1v1h-1zM3 17h2v1h-2zM6 17h2v1h-2zM10 17h6v1h-6zM18 17h2v1h-2zM23 17h1v1h-1zM26 17h2v1h-2zM30 17h2v1h-2zM33 17h1v1h-1zM35 17h1v1h-1zM37 17h1v1h-1zM2 18h3v1h-3zM6 18h1v1h-1zM8 18h5v1h-5zM16 18h1v1h-1zM19 18h3v1h-3zM23 18h5v1h-5zM29 18h1v1h-1zM32 18h1v1h-1zM34 18h3v1h-3zM2 19h1v1h-1zM4 19h2v1h-2zM7 19h2v1h-2zM10 19h2v1h-2zM14 19h3v1h-3zM18 19h2v1h-2zM23 19h1v1h-1zM25 19h4v1h-4zM31 19h3v1h-3zM36 19h2v1h-2zM3 20h1v1h-1zM6 20h1v1h-1zM8 20h2v1h-2zM12 20h2v1h-2zM16 20h2v1h-2zM20 20h1v1h-1zM22 20h2v1h-2zM25 20h1v1h-1zM28 20h1v1h-1zM30 20h2v1h-2zM37 20h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM7 21h1v1h-1zM9 21h1v1h-1zM12 21h2v1h-2zM15 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM26 21h3v1h-3zM30 21h2v1h-2zM33 21h3v1h-3zM1 22h1v1h-1zM3 22h1v1h-1zM9 22h3v1h-3zM17 22h6v1h-6zM24 22h1v1h-1zM29 22h2v1h-2zM34 22h1v1h-1zM36 22h1v1h-1zM5 23h1v1h-1zM7 23h3v1h-3zM11 23h1v1h-1zM15 23h4v1h-4zM25 23h1v1h-1zM27 23h4v1h-4zM32 23h3v1h-3zM37 23h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM16 24h2v1h-2zM19 24h1v1h-1zM22 24h1v1h-1zM25 24h1v1h-1zM27 24h2v1h-2zM31 24h3v1h-3zM36 24h2v1h-2zM1 25h4v1h-4zM7 25h4v1h-4zM12 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM20 25h2v1h-2zM23 25h2v1h-2zM26 25h6v1h-6zM33 25h1v1h-1zM35 25h1v1h-1zM37 25h1v1h-1zM1 26h1v1h-1zM5 26h1v1h-1zM9 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM19 26h3v1h-3zM24 26h2v1h-2zM29 26h1v1h-1zM32 26h1v1h-1zM35 26h1v1h-1zM1 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM9 27h1v1h-1zM12 27h2v1h-2zM16 27h2v1h-2zM21 27h1v1h-1zM23 27h1v1h-1zM26 27h7v1h-7zM34 27h4v1h-4zM1 28h1v1h-1zM5 28h2v1h-2zM8 28h2v1h-2zM15 28h3v1h-3zM21 28h3v1h-3zM27 28h1v1h-1zM29 28h2v1h-2zM32 28h2v1h-2zM36 28h1v1h-1zM1 29h1v1h-1zM3 29h5v1h-5zM10 29h2v1h-2zM14 29h2v1h-2zM18 29h1v1h-1zM23 29h1v1h-1zM25 29h3v1h-3zM29 29h7v1h-7zM37 29h1v1h-1zM9 30h1v1h-1zM11 30h5v1h-5zM17 30h8v1h-8zM26 30h1v1h-1zM28 30h2v1h-2zM33 30h2v1h-2zM36 30h1v1h-1zM1 31h7v1h-7zM10 31h5v1h-5zM16 31h1v1h-1zM19 31h1v1h-1zM21 31h1v1h-1zM25 31h3v1h-3zM29 31h1v1h-1zM31 31h1v1h-1zM33 31h1v1h-1zM35 31h1v1h-1zM37 31h1v1h-1zM1 32h1v1h-1zM7 32h1v1h-1zM9 32h1v1h-1zM12 32h2v1h-2zM16 32h2v1h-2zM19 32h2v1h-2zM22 32h1v1h-1zM29 32h1v1h-1zM33 32h2v1h-2zM36 32h1v1h-1zM1 33h1v1h-1zM3 33h3v1h-3zM7 33h1v1h-1zM9 33h4v1h-4zM16 33h1v1h-1zM18 33h1v1h-1zM23 33h1v1h-1zM25 33h9v1h-9zM35 33h2v1h-2zM1 34h1v1h-1zM3 34h3v1h-3zM7 34h1v1h-1zM9 34h1v1h-1zM12 34h2v1h-2zM17 34h2v1h-2zM20 34h5v1h-5zM26 34h1v1h-1zM28 34h1v1h-1zM30 34h2v1h-2zM33 34h1v1h-1zM36 34h2v1h-2zM1 35h1v1h-1zM3 35h3v1h-3zM7 35h1v1h-1zM9 35h1v1h-1zM11 35h2v1h-2zM15 35h2v1h-2zM19 35h1v1h-1zM25 35h1v1h-1zM29 35h1v1h-1zM34 35h4v1h-4zM1 36h1v1h-1zM7 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM16 36h2v1h-2zM20 36h4v1h-4zM27 36h3v1h-3zM33 36h2v1h-2zM37 36h1v1h-1zM1 37h7v1h-7zM9 37h1v1h-1zM11 37h1v1h-1zM15 37h4v1h-4zM23 37h1v1h-1zM26 37h2v1h-2zM30 37h2v1h-2zM33 37h5v1h-5z"/></svg><p class="qri-t">Stunde 3: Farben mischen mit Schleifen</p><p class="qri-s">Mit Tablet oder Handy scannen · online bis 28.02.2027</p><p class="qri-u">rawlander.github.io/schule/seiten/10-inf-calliope/Stunde03_Farbverlauf.html</p>
+ <button type="button" class="qri-zu">Schließen</button></div>
+</div>
+<style>
+.qri-knopf{position:fixed;top:10px;right:10px;z-index:70;width:48px;height:48px;padding:4px;border:1.5px solid var(--qri);background:#fff;cursor:zoom-in;box-shadow:0 1px 4px rgba(0,0,0,.12);transition:transform .2s}
+.qri-knopf:hover,.qri-knopf:focus-visible{transform:scale(1.08)}.qri-knopf:focus-visible{outline:3px solid var(--qri);outline-offset:2px}
+.qri-mini{display:block;width:100%;height:100%}
+.qri-gross{position:fixed;inset:0;z-index:80;background:rgba(20,24,30,.62);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.qri-gross[hidden]{display:none}
+.qri-karte{background:#fff;padding:22px 22px 16px;text-align:center;max-width:min(92vw,560px);cursor:default;font-family:Assistant,Arial,sans-serif;animation:qriAuf .25s ease}
+.qri-big{display:block;width:min(78vw,68vh,480px);height:auto;margin:0 auto}
+.qri-t{margin:12px 0 2px;font-weight:700;font-size:20px;color:var(--qri)}.qri-s,.qri-u{margin:2px 0;color:#605f5f;font-size:15px}.qri-u{font-size:13px}
+.qri-zu{margin-top:12px;font:700 15px Assistant,Arial,sans-serif;border:0;background:var(--qri);color:#fff;padding:10px 22px;cursor:pointer}
+@keyframes qriAuf{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+html.still .qri-karte{animation:none}@media (prefers-reduced-motion:reduce){.qri-karte{animation:none}}
+body.qri-rand{padding-right:64px;box-sizing:border-box}
+@media print{.qri-knopf,.qri-gross{display:none!important}body.qri-rand{padding-right:0}}
+</style>
+<script>
+(function(){var k=document.querySelector('.qri-knopf'),g=document.getElementById('qri-gross');if(!k||!g)return;
+ function auf(){g.hidden=false;k.setAttribute('aria-expanded','true');g.querySelector('.qri-zu').focus()}
+ function zu(){g.hidden=true;k.setAttribute('aria-expanded','false');k.focus()}
+ k.addEventListener('click',auf);g.addEventListener('click',function(e){if(e.target===g||e.target.closest('.qri-zu'))zu()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!g.hidden)zu()});
+ /* Platz schaffen, wenn das Symbol Text, Knöpfe oder Bilder verdeckt:
+    normale Inhalte oben auf der Seite -> body.qri-rand; feste/klebende Leisten -> eigener Innenabstand rechts */
+ var gepolstert=[];
+ function inhalt(el){if(/^(A|BUTTON|IMG|INPUT|SELECT|TEXTAREA|LABEL)$/.test(el.tagName))return true;if(el.namespaceURI==='http://www.w3.org/2000/svg')return el.tagName==='svg';
+  for(var n=el.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.textContent.trim())return true;return false}
+ function fest(el,cache){for(var e=el;e&&e!==document.body;e=e.parentElement){if(cache.has(e))return cache.get(e);var p=getComputedStyle(e).position;
+  if(p==='fixed'||p==='sticky'){cache.set(e,e);return e}}return null}
+ function pruef(){var B=document.body;B.classList.remove('qri-rand');k.style.top='';gepolstert.forEach(function(x){x[0].style.paddingRight=x[1]});gepolstert=[];
+  var r=k.getBoundingClientRect(),L=r.left-6,sy=window.scrollY,hit=false,leisten=new Set(),cache=new Map();
+  [].forEach.call(B.querySelectorAll('*'),function(el){if(el.closest('.qri-knopf,.qri-gross')||!inhalt(el))return;var e=el.getBoundingClientRect();if(!e.width||!e.height||e.left>=r.right||e.right<=L)return;
+   var f=fest(el,cache);if(f){var cs=getComputedStyle(f),oben=cs.position==='sticky'?parseFloat(cs.top)||0:e.top-f.getBoundingClientRect().top+f.getBoundingClientRect().top;
+     var h=e.bottom-e.top,ot=cs.position==='sticky'?oben+(e.top-f.getBoundingClientRect().top):e.top;if(ot<r.bottom&&ot+h>r.top)leisten.add(f)}
+   else if((e.top+sy<r.bottom&&e.bottom+sy>r.top)||(e.top+sy<220&&e.top<r.bottom&&e.bottom>r.top))hit=true});
+  leisten.forEach(function(f){gepolstert.push([f,f.style.paddingRight]);f.style.paddingRight=(parseFloat(getComputedStyle(f).paddingRight)+58)+'px'});
+  if(hit){B.classList.add('qri-rand');
+   /* Notfall: Inhalt ignoriert den Rand (absolut positioniert o. Ä.) -> Symbol unter diesen Inhalt schieben */
+   var r2=k.getBoundingClientRect(),unten=0;k.style.visibility='hidden';
+   for(var x=r2.left-4;x<=r2.right;x+=6)for(var y=r2.top;y<=r2.bottom;y+=6){var el=document.elementFromPoint(x,y);if(el&&el!==B&&!el.closest('.qri-gross')&&inhalt(el)&&getComputedStyle(el).position!=='fixed')unten=Math.max(unten,el.getBoundingClientRect().bottom)}
+   k.style.visibility='';if(unten)k.style.top=Math.min(unten+8,240)+'px'}}
+ /* v1.1: nur beim Laden und bei echter Breitenänderung prüfen – nie beim Scrollen oder Pinch-Zoomen,
+    sonst verschiebt sich das Layout und die gezoomte Ansicht springt zurück */
+ var breite=innerWidth;function ungezoomt(){return !window.visualViewport||visualViewport.scale<1.05}
+ if(document.readyState==='complete')setTimeout(pruef,50);else addEventListener('load',function(){setTimeout(pruef,50)});
+ var t;addEventListener('resize',function(){if(Math.abs(innerWidth-breite)<2||!ungezoomt())return;clearTimeout(t);t=setTimeout(function(){breite=innerWidth;if(ungezoomt())pruef()},300)});})();
+</script>
+<!-- ===== Ende QR-Icon v1 ===== -->
+</body></html>
