@@ -185,6 +185,17 @@
    "unterseiten": []
   },
   {
+   "ordner": "q1-nl-koloniaal-verleden",
+   "titel": "Koloniaal verleden · Q1 Nederlands",
+   "kurs": "Q1 Niederländisch",
+   "ablauf": "2027-02-12",
+   "pfad": "seiten/q1-nl-koloniaal-verleden/",
+   "fach": "Niederländisch",
+   "stufe": "Q1",
+   "reihe": "Koloniaal verleden",
+   "unterseiten": []
+  },
+  {
    "ordner": "10-inf-calliope",
    "titel": "Calliope mini 3",
    "kurs": "Informatik 10 Diff",
