@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta name="ablauf" content="2099-12-31">
+<meta name="uebersicht" content="nein">
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilt 'n' Shout · Kategorien-Ziehung</title>
+<!-- ===== Ablauf-Prüfung v1: Seite nach dem Ablaufdatum nicht mehr anzeigen ===== -->
+<script>
+(function(){
+ var m=document.querySelector('meta[name="ablauf"]');if(!m||!/^\d{4}-\d{2}-\d{2}$/.test(m.content))return;
+ var d=new Date(),p=function(n){return(n<10?'0':'')+n},heute=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+ var a=m.content.split('-'),txt=a[2]+'.'+a[1]+'.'+a[0];
+ if(heute>m.content){document.documentElement.className+=' ka-abgelaufen';
+  document.addEventListener('DOMContentLoaded',function(){var nl=(document.documentElement.lang||'').slice(0,2)==='nl';
+   document.body.innerHTML='<main class="ka-weg"><h1>'+(nl?'Deze pagina is verlopen':'Diese Seite ist abgelaufen')+'</h1><p>'+
+    (nl?'Ze was beschikbaar tot '+txt+'. Vraag je docent als je haar nog nodig hebt.':'Sie war bis zum '+txt+' verfügbar. Frag deine Lehrkraft, wenn du sie noch brauchst.')+'</p></main>';});}
+ else document.addEventListener('DOMContentLoaded',function(){[].forEach.call(document.querySelectorAll('[data-ablauf-text]'),function(e){e.textContent=txt})});
+})();
+</script>
+<style>
+html.ka-abgelaufen body>*:not(.ka-weg){display:none}
+.ka-weg{max-width:640px;margin:15vh auto;padding:0 20px;font-family:Assistant,Arial,Helvetica,sans-serif;color:#605f5f}
+.ka-weg h1{color:var(--fa,#5B6B8C);font-weight:400;font-size:30px}
+</style>
+<style>
+  :root{
+    --papier:#FFFBF2; --tinte:#2B2A33; --grau:#6B6A75;
+    --gelb:#FFE066; --mint:#9BE7C4; --blau:#8EC5FF; --lila:#C9A7FF; --orange:#FFB570; --pink:#FF9EC7;
+  }
+  *{box-sizing:border-box}
+  html{font-size:16px}
+  body{margin:0;background:var(--papier);color:var(--tinte);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.45;
+    background-image:radial-gradient(#e9e2cf 1px,transparent 1.2px);background-size:22px 22px}
+  .wrap{max-width:980px;margin:0 auto;padding:20px 18px 60px}
+  header{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  header svg{width:min(320px,100%);height:auto;flex:0 0 auto}
+  h1{font-size:clamp(2rem,5vw,3.2rem);margin:0;line-height:1.05;transform:rotate(-2deg)}
+  h1 .hl{background:linear-gradient(transparent 55%,var(--gelb) 55%);padding:0 .15em}
+  .sub{font-size:1.1rem;color:var(--grau);margin:.4rem 0 0}
+  .panel{background:#fff;border:2.5px solid var(--tinte);border-radius:18px;box-shadow:5px 6px 0 var(--tinte);padding:18px;margin-top:22px}
+  .filter{display:flex;flex-wrap:wrap;gap:10px}
+  .filter label{display:flex;align-items:center;gap:8px;border:2px solid var(--tinte);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;user-select:none;font-size:1rem}
+  .filter input{width:20px;height:20px;accent-color:var(--tinte)}
+  .knoepfe{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+  button{font:inherit;font-weight:800;font-size:1.15rem;border:2.5px solid var(--tinte);border-radius:14px;padding:12px 20px;cursor:pointer;background:var(--gelb);box-shadow:3px 4px 0 var(--tinte);color:var(--tinte)}
+  button:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--tinte)}
+  button.sek{background:#fff}
+  .rest{margin-top:10px;color:var(--grau);font-size:1rem}
+  .buehne{margin-top:24px;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .karte{position:relative;border:3px solid var(--tinte);border-radius:20px;padding:26px 22px 22px;min-height:210px;display:flex;flex-direction:column;justify-content:center;
+    box-shadow:6px 7px 0 var(--tinte);background:#fff;cursor:default}
+  .karte.wahl{cursor:pointer}
+  .karte.wahl:hover{transform:rotate(-1deg) scale(1.02)}
+  .karte .stufe{position:absolute;top:-14px;left:16px;font-size:.95rem;font-weight:800;border:2px solid var(--tinte);border-radius:999px;padding:2px 12px;background:#fff}
+  .karte .txt{font-size:clamp(1.5rem,3.6vw,2.3rem);font-weight:900;line-height:1.15}
+  .karte .nr{position:absolute;bottom:10px;right:16px;font-size:.9rem;color:var(--grau)}
+  .karte .ico{position:absolute;top:12px;right:14px;width:46px;height:46px}
+  .s-leicht{background:var(--mint)} .s-mittel{background:var(--blau)} .s-schwer{background:var(--lila)}
+  .s-albern{background:var(--pink)} .s-spicy{background:#FF6F61;color:#2B2A33} .s-familie{background:var(--orange)}
+  .leer{color:var(--grau);font-size:1.15rem;text-align:center;padding:30px}
+  .rein{animation:rein .55s cubic-bezier(.2,.9,.25,1.2) both}
+  @keyframes rein{from{transform:translateY(40px) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+  /* Wippe-Animation im Kopf-Doodle */
+  #wippe{transform-origin:160px 132px;transition:transform .5s ease}
+  #kugel{transition:transform .9s cubic-bezier(.45,.05,.4,1)}
+  .verlauf{margin-top:26px}
+  .verlauf h2{font-size:1.3rem;margin:0 0 8px}
+  .verlauf ol{margin:0;padding-left:1.4em;columns:2;column-gap:28px;font-size:1rem}
+  footer{margin-top:30px;color:var(--grau);font-size:.95rem}
+  @media (max-width:560px){.verlauf ol{columns:1}}
+  @media (prefers-reduced-motion:reduce){.rein{animation:none}#wippe,#kugel{transition:none}}
+
+  /* Druck: alle gewählten Kategorien als Karten zum Ausschneiden */
+  #druck{display:none}
+  @media print{
+    @page{size:A4;margin:10mm}
+    body{background:#fff}
+    .wrap{display:none}
+    #druck{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+    .pk{height:62mm;border:0.4mm dashed #999;padding:5mm;display:flex;flex-direction:column;justify-content:center;position:relative;break-inside:avoid;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .pk .st{position:absolute;top:4mm;left:5mm;font-size:9pt;font-weight:800;border:0.4mm solid #2B2A33;border-radius:10mm;padding:0.3mm 2.5mm;background:#fff}
+    .pk .t{font-size:17pt;font-weight:900;line-height:1.15;color:#2B2A33}
+    .pk svg{position:absolute;right:4mm;bottom:4mm;width:12mm;height:12mm}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <!-- Doodle: Wippe mit Kugel, Rufe-Blasen -->
+  <svg viewBox="0 0 320 190" role="img" aria-label="Doodle: Wippe mit Kugel und Rufen">
+    <defs>
+      <filter id="wobbel"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+    </defs>
+    <g filter="url(#wobbel)" stroke="#2B2A33" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <!-- Ruf-Blasen -->
+      <path d="M30 30 h70 q10 0 10 10 v24 q0 10 -10 10 h-46 l-14 14 l2 -14 h-12 q-10 0 -10 -10 v-24 q0 -10 10 -10 z" fill="#9BE7C4"/>
+      <path d="M220 18 h72 q10 0 10 10 v24 q0 10 -10 10 h-12 l2 14 l-14 -14 h-48 q-10 0 -10 -10 v-24 q0 -10 10 -10 z" fill="#FF9EC7"/>
+      <!-- Ständer -->
+      <path d="M160 134 l-24 40 h48 z" fill="#FFE066"/>
+      <path d="M118 176 h84"/>
+      <!-- Wippe -->
+      <g id="wippe">
+        <rect x="30" y="122" width="260" height="16" rx="8" fill="#8EC5FF"/>
+        <path d="M36 122 v-14 M284 122 v-14"/>
+        <path d="M70 130 h40 M210 130 h40" stroke-width="2" stroke-dasharray="4 7"/>
+        <g id="kugel"><circle cx="160" cy="111" r="11" fill="#C9A7FF"/><path d="M155 106 q3 -3 7 -2" stroke-width="2.2"/></g>
+      </g>
+      <!-- Bewegungsstriche -->
+      <path d="M118 60 l-10 -10 M128 54 l-4 -14 M200 60 l10 -10 M192 54 l4 -14" stroke-width="2.6"/>
+    </g>
+    <g font-family="Trebuchet MS, sans-serif" font-weight="900" fill="#2B2A33" text-anchor="middle">
+      <text x="70" y="62" font-size="22">Käse!</text>
+      <text x="256" y="50" font-size="22">Brie!!</text>
+    </g>
+  </svg>
+  <div>
+    <h1>Tilt 'n' <span class="hl">Shout</span></h1>
+    <p class="sub">Kategorie ziehen, Wippe kippen, Antwort rufen!</p>
+  </div>
+</header>
+
+<section class="panel">
+  <div class="filter" id="filter"></div>
+  <div class="knoepfe">
+    <button id="zieh">🎲 Kategorie ziehen</button>
+    <button id="drei" class="sek">3 zur Auswahl</button>
+    <button id="neu" class="sek">↺ Stapel neu mischen</button>
+    <button id="druckbtn" class="sek">🖨 Karten drucken</button>
+  </div>
+  <div class="rest" id="rest"></div>
+</section>
+
+<section class="buehne" id="buehne" aria-live="polite">
+  <div class="leer">Drück auf „Kategorie ziehen“. Jede Karte kommt nur einmal, bis der Stapel leer ist.</div>
+</section>
+
+<section class="verlauf panel" id="verlaufbox" hidden>
+  <h2>Schon gespielt</h2>
+  <ol id="verlauf"></ol>
+</section>
+
+<footer>Eigene Kategorien für das Partyspiel Tilt 'n' Shout (über 290 Karten) · Druck: Es werden alle Karten der angehakten Gruppen gedruckt, 12 pro A4-Seite, an den gestrichelten Linien schneiden.</footer>
+</div>
+
+<div id="druck"></div>
+
+<script>
+const GRUPPEN = {
+  leicht:  {name:"Leicht", kl:"s-leicht", liste:["Tiere auf dem Bauernhof","Obstsorten","Gemüsesorten","Dinge, die man im Kinderzimmer findet","Farben","Spielzeug","Dinge, die fliegen können","Tiere mit vier Beinen","Süßigkeiten","Dinge im Badezimmer","Sportarten","Musikinstrumente","Dinge, die rund sind","Kleidungsstücke","Dinge im Kühlschrank","Tiere im Meer","Berufe","Fahrzeuge","Dinge, die man im Supermarkt kauft","Körperteile","Dinge, die gelb sind","Tiere im Wald","Dinge auf dem Spielplatz","Eissorten","Dinge, die man am Strand findet","Vögel","Dinge in der Küche","Dinge, die warm sind","Insekten","Dinge im Schulranzen","Tiere im Zoo","Dinge, die man auf ein Brot legt","Dinge, die man im Winter anzieht","Dinge, die schwimmen","Dinge im Garten","Dinge mit Knöpfen","Sachen zum Frühstück","Dinge, die man an Geburtstagen hat","Tiere mit Flügeln","Dinge, die man zum Basteln braucht","Hüte und Mützen","Müslisorten","Dinge im Weltall","Dinge im Rucksack","Dinge, die grün sind","Schuharten","Dinge, die sich drehen","Dinge, die leuchten","Dinge, die hüpfen","Suppen","Dinge, die man im Winter sieht","Schulfächer","Kalte Dinge","Weiche Dinge","Was man im Urlaub macht","Dinge, die man zusammenklappen kann","Dinge am Himmel","Gründe zum Feiern","Dinge, die glücklich machen","Dinge, die schmelzen","Rote Dinge","Dinge, auf die man klettern kann","Spitze Dinge","Dinge, die kaputtgehen können","Heiße Dinge","Gestreifte Dinge","Dinge unter der Erde","Flauschige Dinge","Dinge, die man werfen kann","Dinge, die wachsen","Schnelle Dinge","Dinge, die man öffnen kann","Tiere mit Schwanz","Dinge im Park","Eis-Toppings","Tiere, die springen","Dinge, die man draußen macht","Dinge im Klassenzimmer","Orte zum Schwimmen","Dinge, die schweben","Kekssorten","Baumarten","Dinge, auf die man schreiben kann","Gründe zu lachen","Dinge, die man recyceln kann","Zeichen- und Malsachen","Dinge für einen Roadtrip"]},
+  mittel:  {name:"Mittel", kl:"s-mittel", liste:["Städte in Deutschland","Länder in Europa","Dinge, die man auf einen Campingurlaub mitnimmt","Pizzabeläge","Dinge mit Rädern","Werkzeuge","Brettspiele und Kartenspiele","Dinge, die man in der Schule braucht","Hunderassen","Dinge, die Krach machen","Wörter, die mit „Schnee“ anfangen","Märchenfiguren","Dinge, die man bei Regen braucht","Dinge auf dem Weihnachtsmarkt","Getränke","Dinge, die kleben","Dinge in einer Werkstatt","Automarken","Dinge, die man verlieren kann","Tiere, die kleiner als eine Hand sind","Dinge auf einem Bauernhof (keine Tiere)","Kuchen und Torten","Dinge, die man auf einem Festival braucht","Wörter, die mit „Wasser“ anfangen","Dinge im Auto","Superhelden","Comic- und Zeichentrickfiguren","Dinge, die man in der Apotheke kauft","Nudelsorten","Dinge, die Batterien brauchen","Fernsehsendungen","Dinge in einer Arztpraxis","Länder außerhalb Europas","Dinge, die man im Baumarkt kauft","Disney-Filme","Dinge, die man stapeln kann","Fußballvereine","Weihnachtslieder","Dinge, die man im Flugzeug sieht","Sportgeräte","Berühmte Autorinnen und Autoren","Buchgenres","Berühmte Sportlerinnen und Sportler","Hochzeitsgeschenke","Animationsfilme","Berühmte Malerinnen und Maler","Tanzarten","Apps auf dem Handy","Teile eines Computers","Sternzeichen","Videospiel-Genres","Musikrichtungen","Was man im Stadion ruft","Dinge aus dem 1-Euro-Laden","Sprachen in Europa","Was man in einer Großstadt macht","Horrorfilme","Limonaden und Softdrinks","Filmbösewichte","Dinge in einer Bibliothek","Comedians","Würfelspiele","Filmgenres","Fast-Food-Ketten","Videospielfiguren","Feiertage","Spielzeug aus den 2000ern","Dinge im Chemie- oder Physikraum","Elektrogeräte","Ballsportarten","Fernsehsender","Dinge im Werkzeugkasten","Berufe, in denen man rechnen muss","Teile in einer Spieleschachtel","Länder in Asien","Andere Wörter für „groß“","Begriffe aus dem Matheunterricht","Bekannte YouTuber","Wege, jemandem etwas mitzuteilen","Bekannte Songs","Instrumente einer Blaskapelle","Was man in der Schule macht","Arten, Hallo zu sagen","Wörter, die mit „M“ anfangen","Pokémon","Teesorten","Wetterphänomene","Fabelwesen und Sagengestalten","Dinge im Meer"]},
+  schwer:  {name:"Schwer", kl:"s-schwer", liste:["Hauptstädte der Welt","Flüsse","Wörter mit „ü“","Dinge, die in eine Hosentasche passen","Inseln","Wörter, die mit „Z“ anfangen","Dinge, die man nur einmal benutzt","Gewürze und Kräuter","Nachnamen von Fußballspielern","Sportarten ohne Ball","Wörter, die sich auf „Haus“ reimen","Erfindungen","Dinge in einem Hotelzimmer","Blumen und Pflanzen","Chemische Elemente","Dinge aus Holz","Wörter, die mit „Q“ oder „X“ anfangen","Bundesländer und ihre Hauptstädte","Berühmte Bauwerke","Komponisten und Bands","Wörter mit doppeltem Vokal (aa, ee, oo)","Gebirge und Berge","Verben, die mit „ver-“ anfangen","Brettspiele vor 1980","Wörter, die mit „-ung“ enden","Programmiersprachen und Computerbegriffe","Sternbilder und Planeten","Olympische Disziplinen","Käsesorten","Romanfiguren","Dinge aus Metall","Wörter, die rückwärts auch ein Wort sind","Filmtitel mit einer Zahl","Länder in Afrika","Zaubersprüche aus Harry Potter","Wörter, die sich auf „Katze“ reimen","Länder, die mit „S“ anfangen","Wörter, die mit „Vor“ anfangen","Berühmte Wissenschaftlerinnen und Wissenschaftler","Fluggesellschaften","Berühmte Entdecker","Planeten aus Büchern und Filmen","Begriffe aus der Musik","Berühmte Könige und Königinnen","Epochen der Geschichte","Wesen aus der nordischen Mythologie","Länder, die mit einem Vokal anfangen","Wörter für „schnell“","Berühmte Erfinderinnen und Erfinder","Wörter, die Verb und Nomen sind (essen – das Essen)","Städte mit über 5 Millionen Einwohnern","Theaterstücke von Shakespeare","Berühmte Schiffe","Berühmte Filmzitate","Sehenswürdigkeiten in den USA","Wörter mit „ck“","Wörter, die sich auf „Licht“ reimen"]},
+  albern:  {name:"Albern", kl:"s-albern", liste:["Ausreden fürs Zuspätkommen","Dinge, die nicht in die Waschmaschine gehören","Schlechte Namen für ein Haustier","Dinge, die man nie zum Chef sagen sollte","Dinge, die man nicht im Kino machen sollte","Schlechte Geschenkideen","Dinge, die man um 3 Uhr nachts googelt","Schlechte Namen für eine Band","Dinge, die man nicht auf Instagram posten sollte","Ausreden, warum man nicht aufgeräumt hat","Dinge, die Opa sagen würde","Was man im Fahrstuhl lieber nicht macht","Dinge, die man einem Außerirdischen erklären müsste","Schlechte Superkräfte","Dinge, die nach Füßen riechen","Unpassende Klingeltöne","Dinge, die man nicht im Bewerbungsgespräch sagt","Gründe, eine Party früh zu verlassen","Schlechte Ideen für ein Tattoo","Dinge, die man nicht laut im Zug sagt","Komische Pizzabeläge","Dinge, die man nicht in eine Kaffeemaschine füllt","Schlechte Werbeslogans"]},
+  familie: {name:"Familie", kl:"s-familie", liste:["Teile an einem Auto","BMW-Modelle","Dinge in einer Schrauberhalle","Tiere in Australien","Plattdeutsche Wörter","Kaffeespezialitäten","Übungen im Fitnessstudio","Dinge im Reitstall","Pferderassen","Dinge, die ein Dackel klauen würde","Gerichte auf einer Speisekarte","Cocktails und Aperitifs","Figuren aus Star Wars","Raumschiffe und Fahrzeuge aus Star Wars","Zutaten für Schleim","Schminksachen","Begriffe aus dem Handball","Sehenswürdigkeiten in Paris","Tiere in der Tierarztpraxis","Teile einer Murmelbahn","Teile am Mountainbike","Niederländische Wörter","Dinge, die ein Lehrer ständig sagt","Dinge, die man 3D-drucken kann","Dinge, die man ins Ferienhaus mitnimmt","Dinge, die beim Familienessen immer passieren","Gerichte, die Papa kochen kann","Dinge, die im Familienauto liegen","Dinge, die man in Dänemark sieht","Werkzeug, das ständig verschwindet","Dinge am Roller","Sachen, die Kinder im Haushalt erledigen sollen","Dinge in einer Kletterhalle","Schlagzeug-Teile","Dinge, die eine Kellnerin auf dem Tablett hat","Wörter aus Pretty Little Liars","Figuren aus Miraculous","Dinge an einem Pferd (Ausrüstung)","Dinge, die man in Münster sieht","Dinge in Bocholt","Spiele für lange Autofahrten","Lieblingsessen in unserer Familie"]},
+  spicy:   {name:"Spicy 🌶 Ü18", kl:"s-spicy", geheim:true, liste:["Orte, an denen man schon mal geknutscht hat","Dinge, die man nach einer Partynacht bereut","Ausreden nach einem Kater","Trinkspiele","Cocktails mit zweideutigem Namen","Schlechte Anmachsprüche","Dinge, die man beim ersten Date nicht sagt","Dinge im Nachttisch","Kosenamen für den Partner","Romantische Filme","Dinge, die man in Las Vegas macht","Was man nach dem dritten Glas Wein sagt","Dinge, die man in einer WG-Party findet","Peinliche Momente beim Date","Gründe, warum man noch Single ist","Dinge, die im Junggesellenabschied passieren","Was man in einer Dating-App ins Profil schreibt","Dinge, die man nur betrunken lustig findet","Sexy Berufe-Kostüme","Dinge, die man im Whirlpool macht","Was man morgens nach der Party sucht","Dinge, die man nicht vor den Schwiegereltern sagt","Alkoholische Getränke","Dinge, die man im Club erlebt","Liebeslieder","Geheimnisse, die man bei „Ich hab noch nie …“ verrät","Dinge, die in einem Hotel passieren können","Spitznamen für Körperteile","Dinge, die nach Mitternacht passieren","Ausreden fürs Nicht-nach-Hause-Kommen","Was man beim Flaschendrehen fragt","Dinge, die man nicht in den Familienchat schickt","Orte für ein heimliches Date","Dinge, die man nur im Urlaub macht","Schlechte Ideen nach dem vierten Schnaps"]}
+};
+const ICON = {
+  spicy:'<path d="M18 12 q5 -6 9 -2 M22 12 C34 12 38 26 30 36 C26 41 14 40 12 32 C10 24 14 16 22 12 Z" fill="#fff" stroke="#2B2A33" stroke-width="3" stroke-linejoin="round"/>',
+  leicht:'<circle cx="23" cy="23" r="15" fill="#fff" stroke="#2B2A33" stroke-width="3"/><path d="M16 22 l5 5 l9 -11" fill="none" stroke="#2B2A33" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  mittel:'<path d="M23 6 l5 11 l12 1 l-9 8 l3 12 l-11 -6 l-11 6 l3 -12 l-9 -8 l12 -1 z" fill="#fff" stroke="#2B2A33" stroke-width="3" stroke-linejoin="round"/>',
+  schwer:'<path d="M14 36 l9 -28 l9 28 z" fill="#fff" stroke="#2B2A33" stroke-width="3" stroke-linejoin="round"/><path d="M23 18 v8 M23 31 v1" stroke="#2B2A33" stroke-width="3.2" stroke-linecap="round"/>',
+  albern:'<circle cx="23" cy="23" r="15" fill="#fff" stroke="#2B2A33" stroke-width="3"/><path d="M15 25 q8 9 16 0" fill="none" stroke="#2B2A33" stroke-width="3" stroke-linecap="round"/><path d="M17 18 l3 -2 M26 16 l3 2" stroke="#2B2A33" stroke-width="3" stroke-linecap="round"/>',
+  familie:'<path d="M23 36 C8 26 8 12 16 10 C20 9 23 13 23 15 C23 13 26 9 30 10 C38 12 38 26 23 36 Z" fill="#fff" stroke="#2B2A33" stroke-width="3" stroke-linejoin="round"/>'
+};
+const svgIco = k => `<svg viewBox="0 0 46 46" aria-hidden="true">${ICON[k]}</svg>`;
+
+const filterEl = document.getElementById('filter');
+function chip(k){
+  const g = GRUPPEN[k];
+  return `<label class="${g.kl}" data-k="${k}"><input type="checkbox" value="${k}" checked> ${g.name} (${g.liste.length})</label>`;
+}
+for (const k in GRUPPEN){
+  const g = GRUPPEN[k]; if (g.geheim) continue;
+  filterEl.insertAdjacentHTML('beforeend', chip(k));
+}
+const aktiv = () => [...filterEl.querySelectorAll('input:checked')].map(i => i.value);
+
+let stapel = [], gespielt = [];
+function mischen(){
+  stapel = [];
+  for (const k of aktiv()) GRUPPEN[k].liste.forEach((t,i) => stapel.push({k, t, nr:i+1}));
+  for (let i = stapel.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [stapel[i],stapel[j]] = [stapel[j],stapel[i]]; }
+  rest();
+}
+function rest(){
+  document.getElementById('rest').textContent = stapel.length
+    ? `Noch ${stapel.length} Karten im Stapel.` : 'Stapel leer: „Stapel neu mischen“ drücken.';
+}
+function karteHTML(c, wahl){
+  const g = GRUPPEN[c.k];
+  return `<div class="karte ${g.kl} rein${wahl?' wahl':''}" ${wahl?'role="button" tabindex="0"':''} data-t="${c.t.replace(/"/g,'&quot;')}">
+    <span class="stufe">${g.name}</span><span class="ico">${svgIco(c.k)}</span>
+    <div class="txt">${c.t}</div><span class="nr">${g.name[0]}${c.nr}</span></div>`;
+}
+let seite = 1;
+function wippen(){
+  seite = -seite;
+  document.getElementById('wippe').style.transform = `rotate(${seite*7}deg)`;
+  document.getElementById('kugel').style.transform = `translateX(${seite*-95}px)`;
+}
+function merken(t){
+  gespielt.push(t);
+  const box = document.getElementById('verlaufbox'); box.hidden = false;
+  document.getElementById('verlauf').insertAdjacentHTML('beforeend', `<li>${t}</li>`);
+}
+const buehne = document.getElementById('buehne');
+function ziehen(n){
+  if (!stapel.length) mischen();
+  if (!stapel.length){ buehne.innerHTML = '<div class="leer">Bitte mindestens eine Gruppe anhaken.</div>'; return; }
+  const karten = stapel.splice(0, Math.min(n, stapel.length));
+  wippen();
+  if (n === 1){
+    buehne.innerHTML = karteHTML(karten[0], false);
+    merken(karten[0].t);
+  } else {
+    buehne.innerHTML = karten.map(c => karteHTML(c, true)).join('');
+    buehne.querySelectorAll('.wahl').forEach((el, i) => {
+      const nimm = () => {
+        // nicht gewählte Karten kommen zurück ans Ende des Stapels
+        karten.forEach((c, j) => { if (j !== i) stapel.push(c); });
+        buehne.innerHTML = karteHTML(karten[i], false);
+        merken(karten[i].t); rest();
+      };
+      el.addEventListener('click', nimm);
+      el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); nimm(); } });
+    });
+  }
+  rest();
+}
+document.getElementById('zieh').onclick = () => ziehen(1);
+document.getElementById('drei').onclick = () => ziehen(3);
+document.getElementById('neu').onclick = () => {
+  mischen(); gespielt = [];
+  document.getElementById('verlauf').innerHTML = ''; document.getElementById('verlaufbox').hidden = true;
+  buehne.innerHTML = '<div class="leer">Neu gemischt. Los geht’s!</div>';
+};
+filterEl.addEventListener('change', mischen);
+document.getElementById('druckbtn').onclick = () => {
+  if (window.self !== window.top){ buehne.innerHTML = '<div class="leer">Drucken geht hier im Browser-Fenster nicht. Zum Drucken die HTML-Datei aus dem Chat öffnen.</div>'; return; }
+  const d = document.getElementById('druck');
+  const farbe = {spicy:'#FF6F61', leicht:'#9BE7C4', mittel:'#8EC5FF', schwer:'#C9A7FF', albern:'#FF9EC7', familie:'#FFB570'};
+  d.innerHTML = aktiv().flatMap(k => GRUPPEN[k].liste.map(t =>
+    `<div class="pk" style="background:${farbe[k]}"><span class="st">${GRUPPEN[k].name}</span><div class="t">${t}</div>${svgIco(k)}</div>`)).join('');
+  window.print();
+};
+// Versteckte Ü18-Gruppe: Strg + Shift + S (Mac: ctrl + Shift + S) oder „spicy“ tippen – nochmal zum Ausblenden
+let spicyAn = false, tipp = '';
+function spicyUmschalten(){
+  spicyAn = !spicyAn;
+  if (spicyAn){
+    filterEl.insertAdjacentHTML('beforeend', chip('spicy'));
+    buehne.innerHTML = '<div class="leer">🌶 Spicy-Modus an (Ü18). Nochmal Strg + Shift + S zum Ausblenden.</div>';
+  } else {
+    const c = filterEl.querySelector('[data-k="spicy"]'); if (c) c.remove();
+    buehne.innerHTML = '<div class="leer">Spicy-Modus aus.</div>';
+  }
+  mischen();
+}
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey && e.shiftKey && (e.key === 'S' || e.key === 's')){ e.preventDefault(); spicyUmschalten(); return; }
+  if (e.key.length === 1){ tipp = (tipp + e.key.toLowerCase()).slice(-5); if (tipp === 'spicy'){ tipp = ''; spicyUmschalten(); } }
+});
+// Auf Handy/Tablet: 2 Sekunden auf die Überschrift drücken schaltet Spicy um
+(() => {
+  const h = document.querySelector('h1'); let t;
+  h.style.userSelect = 'none'; h.style.webkitUserSelect = 'none'; h.style.webkitTouchCallout = 'none';
+  const start = () => { t = setTimeout(spicyUmschalten, 2000); };
+  const stop = () => clearTimeout(t);
+  h.addEventListener('pointerdown', start);
+  ['pointerup','pointerleave','pointercancel'].forEach(ev => h.addEventListener(ev, stop));
+  h.addEventListener('contextmenu', e => e.preventDefault());
+})();
+mischen();
+</script>
+<!-- ===== QR-Icon v1 ===== -->
+<button type="button" class="qri-knopf gn-noexport" aria-label="QR-Code vergrößern" aria-expanded="false" aria-controls="qri-gross" style="--qri:#5B6B8C"><svg class="qri-mini" viewBox="0 0 39 39" shape-rendering="crispEdges" aria-hidden="true"><rect width="39" height="39" fill="#fff"/><path fill="#5B6B8C" d="M1 1h7v1h-7zM9 1h2v1h-2zM12 1h2v1h-2zM16 1h1v1h-1zM19 1h1v1h-1zM21 1h1v1h-1zM23 1h1v1h-1zM25 1h1v1h-1zM27 1h1v1h-1zM31 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM11 2h2v1h-2zM14 2h2v1h-2zM17 2h9v1h-9zM31 2h1v1h-1zM37 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM10 3h1v1h-1zM13 3h3v1h-3zM17 3h1v1h-1zM19 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM26 3h4v1h-4zM31 3h1v1h-1zM33 3h3v1h-3zM37 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h1v1h-1zM17 4h4v1h-4zM23 4h1v1h-1zM25 4h4v1h-4zM31 4h1v1h-1zM33 4h3v1h-3zM37 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM10 5h2v1h-2zM16 5h3v1h-3zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h2v1h-2zM31 5h1v1h-1zM33 5h3v1h-3zM37 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM10 6h2v1h-2zM13 6h1v1h-1zM15 6h3v1h-3zM20 6h1v1h-1zM22 6h1v1h-1zM26 6h2v1h-2zM29 6h1v1h-1zM31 6h1v1h-1zM37 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h1v1h-1zM31 7h7v1h-7zM9 8h3v1h-3zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h2v1h-2zM22 8h1v1h-1zM29 8h1v1h-1zM1 9h1v1h-1zM3 9h2v1h-2zM6 9h3v1h-3zM10 9h2v1h-2zM15 9h1v1h-1zM17 9h1v1h-1zM21 9h1v1h-1zM27 9h1v1h-1zM31 9h1v1h-1zM34 9h1v1h-1zM36 9h2v1h-2zM2 10h3v1h-3zM10 10h2v1h-2zM13 10h1v1h-1zM15 10h4v1h-4zM32 10h1v1h-1zM34 10h3v1h-3zM7 11h2v1h-2zM10 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM26 11h2v1h-2zM29 11h2v1h-2zM32 11h3v1h-3zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM11 12h2v1h-2zM16 12h1v1h-1zM19 12h2v1h-2zM24 12h3v1h-3zM28 12h2v1h-2zM31 12h5v1h-5zM1 13h4v1h-4zM6 13h4v1h-4zM14 13h2v1h-2zM18 13h1v1h-1zM23 13h4v1h-4zM28 13h1v1h-1zM30 13h4v1h-4zM35 13h3v1h-3zM1 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM14 14h3v1h-3zM19 14h2v1h-2zM25 14h1v1h-1zM27 14h8v1h-8zM36 14h2v1h-2zM1 15h1v1h-1zM3 15h1v1h-1zM7 15h1v1h-1zM9 15h2v1h-2zM13 15h2v1h-2zM17 15h5v1h-5zM23 15h1v1h-1zM25 15h3v1h-3zM29 15h3v1h-3zM33 15h1v1h-1zM35 15h2v1h-2zM2 16h2v1h-2zM5 16h1v1h-1zM8 16h1v1h-1zM11 16h5v1h-5zM17 16h3v1h-3zM21 16h3v1h-3zM27 16h1v1h-1zM29 16h1v1h-1zM31 16h3v1h-3zM2 17h1v1h-1zM5 17h3v1h-3zM9 17h2v1h-2zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h4v1h-4zM21 17h1v1h-1zM24 17h6v1h-6zM34 17h3v1h-3zM3 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM12 18h4v1h-4zM17 18h1v1h-1zM20 18h3v1h-3zM27 18h5v1h-5zM34 18h4v1h-4zM2 19h4v1h-4zM7 19h3v1h-3zM11 19h2v1h-2zM14 19h1v1h-1zM16 19h5v1h-5zM23 19h1v1h-1zM26 19h3v1h-3zM31 19h1v1h-1zM34 19h4v1h-4zM1 20h3v1h-3zM6 20h1v1h-1zM10 20h3v1h-3zM14 20h1v1h-1zM18 20h3v1h-3zM23 20h2v1h-2zM27 20h2v1h-2zM32 20h3v1h-3zM36 20h1v1h-1zM1 21h1v1h-1zM4 21h4v1h-4zM10 21h1v1h-1zM13 21h2v1h-2zM17 21h3v1h-3zM21 21h3v1h-3zM25 21h1v1h-1zM27 21h1v1h-1zM29 21h2v1h-2zM32 21h2v1h-2zM37 21h1v1h-1zM8 22h1v1h-1zM12 22h2v1h-2zM17 22h1v1h-1zM19 22h3v1h-3zM24 22h1v1h-1zM29 22h2v1h-2zM34 22h1v1h-1zM36 22h1v1h-1zM1 23h3v1h-3zM5 23h3v1h-3zM9 23h1v1h-1zM12 23h2v1h-2zM15 23h1v1h-1zM17 23h2v1h-2zM21 23h4v1h-4zM29 23h1v1h-1zM32 23h1v1h-1zM1 24h1v1h-1zM4 24h2v1h-2zM8 24h1v1h-1zM10 24h2v1h-2zM13 24h1v1h-1zM19 24h2v1h-2zM22 24h2v1h-2zM26 24h2v1h-2zM29 24h1v1h-1zM33 24h3v1h-3zM1 25h1v1h-1zM3 25h3v1h-3zM7 25h2v1h-2zM14 25h1v1h-1zM16 25h1v1h-1zM19 25h8v1h-8zM28 25h1v1h-1zM31 25h3v1h-3zM35 25h1v1h-1zM37 25h1v1h-1zM2 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM15 26h1v1h-1zM17 26h3v1h-3zM21 26h2v1h-2zM24 26h2v1h-2zM28 26h6v1h-6zM36 26h2v1h-2zM2 27h1v1h-1zM4 27h9v1h-9zM15 27h3v1h-3zM19 27h4v1h-4zM24 27h1v1h-1zM27 27h1v1h-1zM30 27h1v1h-1zM34 27h3v1h-3zM1 28h1v1h-1zM3 28h4v1h-4zM13 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM22 28h3v1h-3zM27 28h1v1h-1zM30 28h1v1h-1zM32 28h2v1h-2zM36 28h1v1h-1zM5 29h1v1h-1zM7 29h1v1h-1zM10 29h2v1h-2zM16 29h1v1h-1zM19 29h1v1h-1zM21 29h3v1h-3zM26 29h1v1h-1zM29 29h7v1h-7zM37 29h1v1h-1zM9 30h2v1h-2zM12 30h2v1h-2zM15 30h2v1h-2zM18 30h1v1h-1zM21 30h1v1h-1zM24 30h3v1h-3zM29 30h1v1h-1zM33 30h1v1h-1zM35 30h3v1h-3zM1 31h7v1h-7zM9 31h3v1h-3zM15 31h2v1h-2zM18 31h1v1h-1zM21 31h2v1h-2zM25 31h1v1h-1zM27 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM33 31h1v1h-1zM35 31h3v1h-3zM1 32h1v1h-1zM7 32h1v1h-1zM9 32h2v1h-2zM12 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM20 32h2v1h-2zM23 32h3v1h-3zM27 32h3v1h-3zM33 32h1v1h-1zM37 32h1v1h-1zM1 33h1v1h-1zM3 33h3v1h-3zM7 33h1v1h-1zM10 33h1v1h-1zM13 33h1v1h-1zM15 33h1v1h-1zM19 33h2v1h-2zM23 33h1v1h-1zM29 33h6v1h-6zM36 33h2v1h-2zM1 34h1v1h-1zM3 34h3v1h-3zM7 34h1v1h-1zM9 34h2v1h-2zM13 34h1v1h-1zM16 34h1v1h-1zM18 34h2v1h-2zM21 34h3v1h-3zM25 34h2v1h-2zM28 34h1v1h-1zM30 34h2v1h-2zM33 34h1v1h-1zM36 34h1v1h-1zM1 35h1v1h-1zM3 35h3v1h-3zM7 35h1v1h-1zM9 35h2v1h-2zM14 35h1v1h-1zM17 35h2v1h-2zM20 35h3v1h-3zM24 35h2v1h-2zM27 35h5v1h-5zM33 35h1v1h-1zM36 35h1v1h-1zM1 36h1v1h-1zM7 36h1v1h-1zM10 36h1v1h-1zM12 36h4v1h-4zM17 36h1v1h-1zM19 36h1v1h-1zM21 36h1v1h-1zM24 36h5v1h-5zM30 36h4v1h-4zM35 36h1v1h-1zM1 37h7v1h-7zM9 37h2v1h-2zM13 37h1v1h-1zM15 37h4v1h-4zM20 37h1v1h-1zM23 37h2v1h-2zM26 37h3v1h-3zM30 37h2v1h-2zM33 37h5v1h-5z"/></svg></button>
+<div class="qri-gross gn-noexport" id="qri-gross" role="dialog" aria-modal="true" aria-label="QR-Code" hidden style="--qri:#5B6B8C">
+ <div class="qri-karte"><svg class="qri-big" viewBox="0 0 39 39" shape-rendering="crispEdges" aria-hidden="true"><rect width="39" height="39" fill="#fff"/><path fill="#5B6B8C" d="M1 1h7v1h-7zM9 1h2v1h-2zM12 1h2v1h-2zM16 1h1v1h-1zM19 1h1v1h-1zM21 1h1v1h-1zM23 1h1v1h-1zM25 1h1v1h-1zM27 1h1v1h-1zM31 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM11 2h2v1h-2zM14 2h2v1h-2zM17 2h9v1h-9zM31 2h1v1h-1zM37 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM10 3h1v1h-1zM13 3h3v1h-3zM17 3h1v1h-1zM19 3h1v1h-1zM21 3h1v1h-1zM23 3h1v1h-1zM26 3h4v1h-4zM31 3h1v1h-1zM33 3h3v1h-3zM37 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h1v1h-1zM17 4h4v1h-4zM23 4h1v1h-1zM25 4h4v1h-4zM31 4h1v1h-1zM33 4h3v1h-3zM37 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM10 5h2v1h-2zM16 5h3v1h-3zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h2v1h-2zM31 5h1v1h-1zM33 5h3v1h-3zM37 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM10 6h2v1h-2zM13 6h1v1h-1zM15 6h3v1h-3zM20 6h1v1h-1zM22 6h1v1h-1zM26 6h2v1h-2zM29 6h1v1h-1zM31 6h1v1h-1zM37 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h1v1h-1zM31 7h7v1h-7zM9 8h3v1h-3zM13 8h1v1h-1zM16 8h1v1h-1zM18 8h2v1h-2zM22 8h1v1h-1zM29 8h1v1h-1zM1 9h1v1h-1zM3 9h2v1h-2zM6 9h3v1h-3zM10 9h2v1h-2zM15 9h1v1h-1zM17 9h1v1h-1zM21 9h1v1h-1zM27 9h1v1h-1zM31 9h1v1h-1zM34 9h1v1h-1zM36 9h2v1h-2zM2 10h3v1h-3zM10 10h2v1h-2zM13 10h1v1h-1zM15 10h4v1h-4zM32 10h1v1h-1zM34 10h3v1h-3zM7 11h2v1h-2zM10 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM26 11h2v1h-2zM29 11h2v1h-2zM32 11h3v1h-3zM2 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM11 12h2v1h-2zM16 12h1v1h-1zM19 12h2v1h-2zM24 12h3v1h-3zM28 12h2v1h-2zM31 12h5v1h-5zM1 13h4v1h-4zM6 13h4v1h-4zM14 13h2v1h-2zM18 13h1v1h-1zM23 13h4v1h-4zM28 13h1v1h-1zM30 13h4v1h-4zM35 13h3v1h-3zM1 14h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM14 14h3v1h-3zM19 14h2v1h-2zM25 14h1v1h-1zM27 14h8v1h-8zM36 14h2v1h-2zM1 15h1v1h-1zM3 15h1v1h-1zM7 15h1v1h-1zM9 15h2v1h-2zM13 15h2v1h-2zM17 15h5v1h-5zM23 15h1v1h-1zM25 15h3v1h-3zM29 15h3v1h-3zM33 15h1v1h-1zM35 15h2v1h-2zM2 16h2v1h-2zM5 16h1v1h-1zM8 16h1v1h-1zM11 16h5v1h-5zM17 16h3v1h-3zM21 16h3v1h-3zM27 16h1v1h-1zM29 16h1v1h-1zM31 16h3v1h-3zM2 17h1v1h-1zM5 17h3v1h-3zM9 17h2v1h-2zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h4v1h-4zM21 17h1v1h-1zM24 17h6v1h-6zM34 17h3v1h-3zM3 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM12 18h4v1h-4zM17 18h1v1h-1zM20 18h3v1h-3zM27 18h5v1h-5zM34 18h4v1h-4zM2 19h4v1h-4zM7 19h3v1h-3zM11 19h2v1h-2zM14 19h1v1h-1zM16 19h5v1h-5zM23 19h1v1h-1zM26 19h3v1h-3zM31 19h1v1h-1zM34 19h4v1h-4zM1 20h3v1h-3zM6 20h1v1h-1zM10 20h3v1h-3zM14 20h1v1h-1zM18 20h3v1h-3zM23 20h2v1h-2zM27 20h2v1h-2zM32 20h3v1h-3zM36 20h1v1h-1zM1 21h1v1h-1zM4 21h4v1h-4zM10 21h1v1h-1zM13 21h2v1h-2zM17 21h3v1h-3zM21 21h3v1h-3zM25 21h1v1h-1zM27 21h1v1h-1zM29 21h2v1h-2zM32 21h2v1h-2zM37 21h1v1h-1zM8 22h1v1h-1zM12 22h2v1h-2zM17 22h1v1h-1zM19 22h3v1h-3zM24 22h1v1h-1zM29 22h2v1h-2zM34 22h1v1h-1zM36 22h1v1h-1zM1 23h3v1h-3zM5 23h3v1h-3zM9 23h1v1h-1zM12 23h2v1h-2zM15 23h1v1h-1zM17 23h2v1h-2zM21 23h4v1h-4zM29 23h1v1h-1zM32 23h1v1h-1zM1 24h1v1h-1zM4 24h2v1h-2zM8 24h1v1h-1zM10 24h2v1h-2zM13 24h1v1h-1zM19 24h2v1h-2zM22 24h2v1h-2zM26 24h2v1h-2zM29 24h1v1h-1zM33 24h3v1h-3zM1 25h1v1h-1zM3 25h3v1h-3zM7 25h2v1h-2zM14 25h1v1h-1zM16 25h1v1h-1zM19 25h8v1h-8zM28 25h1v1h-1zM31 25h3v1h-3zM35 25h1v1h-1zM37 25h1v1h-1zM2 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM15 26h1v1h-1zM17 26h3v1h-3zM21 26h2v1h-2zM24 26h2v1h-2zM28 26h6v1h-6zM36 26h2v1h-2zM2 27h1v1h-1zM4 27h9v1h-9zM15 27h3v1h-3zM19 27h4v1h-4zM24 27h1v1h-1zM27 27h1v1h-1zM30 27h1v1h-1zM34 27h3v1h-3zM1 28h1v1h-1zM3 28h4v1h-4zM13 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM22 28h3v1h-3zM27 28h1v1h-1zM30 28h1v1h-1zM32 28h2v1h-2zM36 28h1v1h-1zM5 29h1v1h-1zM7 29h1v1h-1zM10 29h2v1h-2zM16 29h1v1h-1zM19 29h1v1h-1zM21 29h3v1h-3zM26 29h1v1h-1zM29 29h7v1h-7zM37 29h1v1h-1zM9 30h2v1h-2zM12 30h2v1h-2zM15 30h2v1h-2zM18 30h1v1h-1zM21 30h1v1h-1zM24 30h3v1h-3zM29 30h1v1h-1zM33 30h1v1h-1zM35 30h3v1h-3zM1 31h7v1h-7zM9 31h3v1h-3zM15 31h2v1h-2zM18 31h1v1h-1zM21 31h2v1h-2zM25 31h1v1h-1zM27 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM33 31h1v1h-1zM35 31h3v1h-3zM1 32h1v1h-1zM7 32h1v1h-1zM9 32h2v1h-2zM12 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM20 32h2v1h-2zM23 32h3v1h-3zM27 32h3v1h-3zM33 32h1v1h-1zM37 32h1v1h-1zM1 33h1v1h-1zM3 33h3v1h-3zM7 33h1v1h-1zM10 33h1v1h-1zM13 33h1v1h-1zM15 33h1v1h-1zM19 33h2v1h-2zM23 33h1v1h-1zM29 33h6v1h-6zM36 33h2v1h-2zM1 34h1v1h-1zM3 34h3v1h-3zM7 34h1v1h-1zM9 34h2v1h-2zM13 34h1v1h-1zM16 34h1v1h-1zM18 34h2v1h-2zM21 34h3v1h-3zM25 34h2v1h-2zM28 34h1v1h-1zM30 34h2v1h-2zM33 34h1v1h-1zM36 34h1v1h-1zM1 35h1v1h-1zM3 35h3v1h-3zM7 35h1v1h-1zM9 35h2v1h-2zM14 35h1v1h-1zM17 35h2v1h-2zM20 35h3v1h-3zM24 35h2v1h-2zM27 35h5v1h-5zM33 35h1v1h-1zM36 35h1v1h-1zM1 36h1v1h-1zM7 36h1v1h-1zM10 36h1v1h-1zM12 36h4v1h-4zM17 36h1v1h-1zM19 36h1v1h-1zM21 36h1v1h-1zM24 36h5v1h-5zM30 36h4v1h-4zM35 36h1v1h-1zM1 37h7v1h-7zM9 37h2v1h-2zM13 37h1v1h-1zM15 37h4v1h-4zM20 37h1v1h-1zM23 37h2v1h-2zM26 37h3v1h-3zM30 37h2v1h-2zM33 37h5v1h-5z"/></svg><p class="qri-t">Tilt &#x27;n&#x27; Shout · Kategorien-Ziehung</p><p class="qri-s">Mit Tablet oder Handy scannen · online bis 31.12.2099</p><p class="qri-u">rawlander.github.io/schule/seiten/privat-tilt-3b325e54/</p>
+ <button type="button" class="qri-zu">Schließen</button></div>
+</div>
+<style>
+.qri-knopf{position:fixed;top:10px;right:10px;z-index:70;width:48px;height:48px;padding:4px;border:1.5px solid var(--qri);background:#fff;cursor:zoom-in;box-shadow:0 1px 4px rgba(0,0,0,.12);transition:transform .2s}
+.qri-knopf:hover,.qri-knopf:focus-visible{transform:scale(1.08)}.qri-knopf:focus-visible{outline:3px solid var(--qri);outline-offset:2px}
+.qri-mini{display:block;width:100%;height:100%}
+.qri-gross{position:fixed;inset:0;z-index:80;background:rgba(20,24,30,.62);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.qri-gross[hidden]{display:none}
+.qri-karte{background:#fff;padding:22px 22px 16px;text-align:center;max-width:min(92vw,560px);cursor:default;font-family:Assistant,Arial,sans-serif;animation:qriAuf .25s ease}
+.qri-big{display:block;width:min(78vw,68vh,480px);height:auto;margin:0 auto}
+.qri-t{margin:12px 0 2px;font-weight:700;font-size:20px;color:var(--qri)}.qri-s,.qri-u{margin:2px 0;color:#605f5f;font-size:15px}.qri-u{font-size:13px}
+.qri-zu{margin-top:12px;font:700 15px Assistant,Arial,sans-serif;border:0;background:var(--qri);color:#fff;padding:10px 22px;cursor:pointer}
+@keyframes qriAuf{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+html.still .qri-karte{animation:none}@media (prefers-reduced-motion:reduce){.qri-karte{animation:none}}
+body.qri-rand{padding-right:64px;box-sizing:border-box}
+@media print{.qri-knopf,.qri-gross{display:none!important}body.qri-rand{padding-right:0}}
+</style>
+<script>
+(function(){var k=document.querySelector('.qri-knopf'),g=document.getElementById('qri-gross');if(!k||!g)return;
+ function auf(){g.hidden=false;k.setAttribute('aria-expanded','true');g.querySelector('.qri-zu').focus()}
+ function zu(){g.hidden=true;k.setAttribute('aria-expanded','false');k.focus()}
+ k.addEventListener('click',auf);g.addEventListener('click',function(e){if(e.target===g||e.target.closest('.qri-zu'))zu()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!g.hidden)zu()});
+ /* Platz schaffen, wenn das Symbol Text, Knöpfe oder Bilder verdeckt:
+    normale Inhalte oben auf der Seite -> body.qri-rand; feste/klebende Leisten -> eigener Innenabstand rechts */
+ var gepolstert=[];
+ function inhalt(el){if(/^(A|BUTTON|IMG|INPUT|SELECT|TEXTAREA|LABEL)$/.test(el.tagName))return true;if(el.namespaceURI==='http://www.w3.org/2000/svg')return el.tagName==='svg';
+  for(var n=el.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.textContent.trim())return true;return false}
+ function fest(el,cache){for(var e=el;e&&e!==document.body;e=e.parentElement){if(cache.has(e))return cache.get(e);var p=getComputedStyle(e).position;
+  if(p==='fixed'||p==='sticky'){cache.set(e,e);return e}}return null}
+ function pruef(){var B=document.body;B.classList.remove('qri-rand');k.style.top='';gepolstert.forEach(function(x){x[0].style.paddingRight=x[1]});gepolstert=[];
+  var r=k.getBoundingClientRect(),L=r.left-6,sy=window.scrollY,hit=false,leisten=new Set(),cache=new Map();
+  [].forEach.call(B.querySelectorAll('*'),function(el){if(el.closest('.qri-knopf,.qri-gross')||!inhalt(el))return;var e=el.getBoundingClientRect();if(!e.width||!e.height||e.left>=r.right||e.right<=L)return;
+   var f=fest(el,cache);if(f){var cs=getComputedStyle(f),oben=cs.position==='sticky'?parseFloat(cs.top)||0:e.top-f.getBoundingClientRect().top+f.getBoundingClientRect().top;
+     var h=e.bottom-e.top,ot=cs.position==='sticky'?oben+(e.top-f.getBoundingClientRect().top):e.top;if(ot<r.bottom&&ot+h>r.top)leisten.add(f)}
+   else if((e.top+sy<r.bottom&&e.bottom+sy>r.top)||(e.top+sy<220&&e.top<r.bottom&&e.bottom>r.top))hit=true});
+  leisten.forEach(function(f){gepolstert.push([f,f.style.paddingRight]);f.style.paddingRight=(parseFloat(getComputedStyle(f).paddingRight)+58)+'px'});
+  if(hit){B.classList.add('qri-rand');
+   /* Notfall: Inhalt ignoriert den Rand (absolut positioniert o. Ä.) -> Symbol unter diesen Inhalt schieben */
+   var r2=k.getBoundingClientRect(),unten=0;k.style.visibility='hidden';
+   for(var x=r2.left-4;x<=r2.right;x+=6)for(var y=r2.top;y<=r2.bottom;y+=6){var el=document.elementFromPoint(x,y);if(el&&el!==B&&!el.closest('.qri-gross')&&inhalt(el)&&getComputedStyle(el).position!=='fixed')unten=Math.max(unten,el.getBoundingClientRect().bottom)}
+   k.style.visibility='';if(unten)k.style.top=Math.min(unten+8,240)+'px'}}
+ /* v1.1: nur beim Laden und bei echter Breitenänderung prüfen – nie beim Scrollen oder Pinch-Zoomen,
+    sonst verschiebt sich das Layout und die gezoomte Ansicht springt zurück */
+ var breite=innerWidth;function ungezoomt(){return !window.visualViewport||visualViewport.scale<1.05}
+ if(document.readyState==='complete')setTimeout(pruef,50);else addEventListener('load',function(){setTimeout(pruef,50)});
+ var t;addEventListener('resize',function(){if(Math.abs(innerWidth-breite)<2||!ungezoomt())return;clearTimeout(t);t=setTimeout(function(){breite=innerWidth;if(ungezoomt())pruef()},300)});})();
+</script>
+<!-- ===== Ende QR-Icon v1 ===== -->
+</body>
+</html>
