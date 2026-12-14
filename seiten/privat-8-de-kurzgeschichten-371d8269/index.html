@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="de" data-fach="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="ablauf" content="2027-01-11">
+<meta name="kurs" content="Deutsch Klasse 8">
+<meta name="uebersicht" content="nein">
+<meta name="robots" content="noindex, nofollow">
+<title>Kurzgeschichten Klasse 8</title>
+<!-- ===== Ablauf-Prüfung v1: Seite nach dem Ablaufdatum nicht mehr anzeigen ===== -->
+<script>
+(function(){
+ var m=document.querySelector('meta[name="ablauf"]');if(!m||!/^\d{4}-\d{2}-\d{2}$/.test(m.content))return;
+ var d=new Date(),p=function(n){return(n<10?'0':'')+n},heute=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+ var a=m.content.split('-'),txt=a[2]+'.'+a[1]+'.'+a[0];
+ if(heute>m.content){document.documentElement.className+=' ka-abgelaufen';
+  document.addEventListener('DOMContentLoaded',function(){var nl=(document.documentElement.lang||'').slice(0,2)==='nl';
+   document.body.innerHTML='<main class="ka-weg"><h1>'+(nl?'Deze pagina is verlopen':'Diese Seite ist abgelaufen')+'</h1><p>'+
+    (nl?'Ze was beschikbaar tot '+txt+'. Vraag je docent als je haar nog nodig hebt.':'Sie war bis zum '+txt+' verfügbar. Frag deine Lehrkraft, wenn du sie noch brauchst.')+'</p></main>';});}
+ else document.addEventListener('DOMContentLoaded',function(){[].forEach.call(document.querySelectorAll('[data-ablauf-text]'),function(e){e.textContent=txt})});
+})();
+</script>
+<style>
+html.ka-abgelaufen body>*:not(.ka-weg){display:none}
+.ka-weg{max-width:640px;margin:15vh auto;padding:0 20px;font-family:Assistant,Arial,Helvetica,sans-serif;color:#605f5f}
+.ka-weg h1{color:var(--fa,#5B6B8C);font-weight:400;font-size:30px}
+</style>
+
+<!-- ===== Zoom-Schutz v1: zoomen ohne Umblättern (im <head>, vor allen Navigationsskripten) ===== -->
+<style>
+html{font-size:16pt;-webkit-text-size-adjust:100%;touch-action:pan-x pan-y pinch-zoom;scroll-snap-type:none!important}
+body{font-size:1rem;line-height:1.5}
+img,svg,video,canvas{max-width:100%;height:auto}
+</style>
+<script>
+window.ZOOM=(function(){var dpr0=window.devicePixelRatio||1;
+ function faktor(){return (window.devicePixelRatio||1)/dpr0}
+ function gezoomt(){return (window.visualViewport&&visualViewport.scale>1.05)||faktor()>1.05}
+ function darf(e){if(gezoomt())return false;if(!e)return true;
+  if(e.ctrlKey||e.metaKey||e.altKey)return false;
+  if(e.touches&&e.touches.length>1)return false;
+  if(e.type==='wheel'&&(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)))return false;
+  if(window.getSelection&&String(getSelection()).length)return false;
+  return true}
+ return {darf:darf,gezoomt:gezoomt,faktor:faktor}})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700&display=swap" rel="stylesheet">
+<style>/* Fachfarben v1 – Kapu-CI (ersetzen Kapu-Blau #193b8f in allem, was neu entsteht) */
+:root,[data-fach=allg]{--fa:#5B6B8C;--fa2:#8E7CC3;--fa-hell:#EEF1F7;--fa-hl:#F6C9A8;--fa-linie:#C9CFDA;--ink:#33373D;--papier:#fff}
+[data-fach=nl]{--fa:#1F4E9C;--fa2:#E05A00;--fa-hell:#FFF1E3;--fa-hl:#FF7A00;--fa-linie:#9CA3AF;--ink:#3F4652;--papier:#fff}
+[data-fach=de]{--fa:#7A5236;--fa2:#C8714E;--fa-hell:#F3EADB;--fa-hl:#E2B65A;--fa-linie:#CBB89A;--ink:#4A3F35;--papier:#FCF9F3}
+[data-fach=inf]{--fa:#1F4E8C;--fa2:#2E7D4F;--fa-hell:#EAF3FA;--fa-hl:#4FD1C5;--fa-linie:#BFD6EA;--ink:#2B2F36;--papier:#fff}
+@media (prefers-color-scheme:dark){[data-fach]{--papier:#151A22;--ink:#DDE3EC;--fa-hell:#1E2633}[data-fach=nl]{--fa:#8FB0E8}[data-fach=de]{--fa:#E0B48E;--papier:#1C1814;--fa-hell:#2A231C}[data-fach=inf]{--fa:#8DB8F0}[data-fach=allg]{--fa:#A9B6D3}}
+/* Informatik-Flächen */
+.mm{background-color:#fff;background-image:linear-gradient(#9DC2DA 1px,transparent 1px),linear-gradient(90deg,#9DC2DA 1px,transparent 1px),linear-gradient(#E1EDF6 1px,transparent 1px),linear-gradient(90deg,#E1EDF6 1px,transparent 1px);background-size:50px 50px,50px 50px,10px 10px,10px 10px} /* Millimeterpapier */
+.blueprint{background-color:#1F4E8C;color:#fff;background-image:linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px} /* Blaupause: weiß auf Blau */
+.techzeichnung{background:#fff;color:#2B2F36;border:1.5px solid #2B2F36} /* anthrazit auf weiß, Bemaßungspfeile, Strichpunkt-Mittellinien */
+.platine{background:#E6F2EA;background-image:radial-gradient(#C98A3D 2.5px,transparent 3px);background-size:28px 28px} /* Leiterbahnen #2E7D4F, Lötpunkte Kupfer #C98A3D */
+</style>
+<style>/* Doodle-Animation – nur in SVG verwenden (Selektoren ggf. mit "svg " davor), abschaltbar per html.still */
+.eye{transform-box:fill-box;transform-origin:50% 50%;animation:fxBlink 5.5s infinite;animation-delay:var(--fxd,0s)}
+.eye-r{animation-name:fxWink;animation-duration:11s}
+@keyframes fxBlink{0%,91%{transform:scaleY(1)}92.5%,93.5%{transform:scaleY(.08)}95.5%,100%{transform:scaleY(1)}}
+@keyframes fxWink{0%,19%{transform:scaleY(1)}20.5%,25%{transform:scaleY(.08)}27%,45%{transform:scaleY(1)}46.5%,47.5%{transform:scaleY(.08)}49%,95%{transform:scaleY(1)}96.5%,97.5%{transform:scaleY(.08)}99%,100%{transform:scaleY(1)}}
+.tw{animation:fxTwinkle 2.6s ease-in-out infinite;animation-delay:var(--fxd,0s)}
+@keyframes fxTwinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.28) rotate(16deg)}}
+.bub{animation:fxBubble 3.6s ease-in infinite;animation-delay:var(--fxd,0s)}
+@keyframes fxBubble{0%{transform:translateY(4px) scale(.85);opacity:0}15%{opacity:1}100%{transform:translateY(-18px) scale(1);opacity:0}}
+.fx-weed{transform-box:fill-box;transform-origin:50% 100%;animation:fxWeed 4.2s ease-in-out infinite alternate;animation-delay:var(--fxd,0s)}
+@keyframes fxWeed{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.fx-bob{animation:fxBob 4.6s ease-in-out infinite alternate;animation-delay:var(--fxd,0s)}
+@keyframes fxBob{from{transform:translateY(1.5px) rotate(-1.6deg)}to{transform:translateY(-3px) rotate(1.6deg)}}
+.fx-sway{transform-box:fill-box;transform-origin:50% 100%;animation:fxSway 5.2s ease-in-out infinite alternate;animation-delay:var(--fxd,0s)}
+.fx-sway.s2{animation-duration:6.4s}
+@keyframes fxSway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+.fx-swim{animation:fxSwim 3.6s ease-in-out infinite alternate;animation-delay:var(--fxd,0s)}
+.fx-swim.s2{animation-duration:4.4s}.fx-swim.s3{animation-duration:5.1s}
+@keyframes fxSwim{from{transform:translateX(-6px) rotate(-2deg)}to{transform:translateX(6px) rotate(2deg)}}
+.fx-scuttle{animation:fxScuttle 7s ease-in-out infinite;animation-delay:var(--fxd,0s)}
+@keyframes fxScuttle{0%,100%{transform:translateX(0)}22%,42%{transform:translateX(-7px)}58%,78%{transform:translateX(7px)}}
+.fx-claw{transform-box:fill-box;transform-origin:85% 85%;animation:fxClaw 2.8s ease-in-out infinite alternate;animation-delay:var(--fxd,0s)}
+@keyframes fxClaw{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.fx-wave{animation:fxWave 9s linear infinite}.fx-wave.w1{animation-duration:13s;animation-direction:reverse}
+@keyframes fxWave{from{transform:translateX(0)}to{transform:translateX(100px)}}  /* Wellenpfad mit Periode 100 zeichnen */
+.fx-ray{transform-box:fill-box;transform-origin:50% 0;animation:fxRay 9s ease-in-out infinite alternate;animation-delay:var(--fxd,0s)}
+@keyframes fxRay{from{transform:rotate(-3deg);opacity:.7}to{transform:rotate(3deg);opacity:1}}
+.px{transform:translate(calc(var(--mx,0)*var(--k,1)*1px),calc(var(--my,0)*var(--k,1)*.3px));transition:transform .3s ease-out}
+.drift{animation:fxDrift var(--t,9s) ease-in-out infinite alternate;animation-delay:var(--fxd,0s)}
+@keyframes fxDrift{from{transform:translateX(calc(var(--a,6px)*-1))}to{transform:translateX(var(--a,6px))}}
+html.still :is(.eye,.tw,.bub,.fx-weed,.fx-bob,.fx-sway,.fx-swim,.fx-scuttle,.fx-claw,.fx-wave,.fx-ray,.drift){animation:none!important}
+html.still .px{transform:none!important;transition:none!important}
+/* Standard-Dauerbewegung, Karten, Wasser */
+svg .fx-route{animation:fxRoute 1.6s linear infinite}@keyframes fxRoute{to{stroke-dashoffset:-36}}
+svg .fx-naald{transform-box:view-box;transform-origin:0 0;animation:fxNaald 6s ease-in-out infinite alternate}@keyframes fxNaald{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+svg .fx-pop{transform-box:fill-box;transform-origin:50% 50%;animation:fxPop 3.2s ease-in-out infinite}@keyframes fxPop{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+svg .fx-bob.b2{animation-duration:5.6s;animation-direction:alternate-reverse}
+html.still svg :is(.fx-route,.fx-wave,.fx-naald,.fx-pop){animation:none!important}
+@media print{svg *{animation:none!important;transition:none!important}}
+</style>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--ink);font-family:Assistant,Arial,Helvetica,sans-serif;line-height:1.5;
+ background-image:radial-gradient(#E7DCC7 1px,transparent 1.3px);background-size:22px 22px}
+.kopf{background:var(--papier);border-bottom:2px solid var(--fa-linie)}
+.kopf .in{max-width:48rem;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.kopf-doodle{width:4.2rem;height:auto;flex:none}
+.kopf-txt{font-size:.9rem;line-height:1.3;min-width:0}.kopf-txt b{display:block;color:var(--fa)}
+.kopf-rechts{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:.8rem}
+.fx-knopf{font:inherit;font-weight:700;border:2px solid var(--fa);color:var(--fa);background:transparent;border-radius:999px;padding:4px 12px;min-height:40px;cursor:pointer}
+.fx-knopf[aria-pressed=false]{opacity:.6}
+nav.tabs{position:sticky;top:0;z-index:20;background:var(--papier);border-bottom:1px solid var(--fa-linie)}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px max(12px,calc((100vw - 48rem)/2))}
+nav.tabs button{flex:none;font:inherit;font-size:.8rem;font-weight:700;min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--fa-linie);background:var(--papier);color:var(--ink);cursor:pointer}
+nav.tabs button[aria-selected=true]{background:var(--fa);border-color:var(--fa);color:#fff}
+main{max-width:48rem;margin:0 auto;padding:20px 18px 40px}
+h1{color:var(--fa);font-size:2rem;line-height:1.1;margin:.4em 0 .6em;text-wrap:balance}
+h2{color:var(--fa);font-size:1.5rem;line-height:1.15;margin:.6em 0 .5em;text-wrap:balance}
+h2 small{display:block;font-size:.7em;color:var(--fa2);font-weight:400;margin-top:.2em}
+h3{color:var(--fa);font-size:1.15rem;margin:0 0 .4em}
+.meta{display:flex;flex-wrap:wrap;gap:12px 24px;margin:0 0 10px}
+.meta label{display:flex;flex-direction:column;font-size:.85rem;flex:1;min-width:12rem}
+input[type=text],input[type=date],textarea,select{font:inherit;color:inherit;background:transparent}
+input[type=text],input[type=date]{border:0;border-bottom:1.5px solid var(--ink);padding:4px 2px}
+select{border:1.5px solid var(--fa-linie);border-radius:8px;padding:6px 8px;max-width:100%;background:var(--papier);min-height:44px}
+.karte{position:relative;background:var(--papier);border:2px solid #3E2F25;border-radius:14px;box-shadow:5px 6px 0 var(--fa-hl);padding:1rem 1.1rem;margin:0}
+.karte.buch{box-shadow:5px 6px 0 #A9B98F}
+.karte.buch h3::before{content:"📖 ";content:"Buch · ";color:var(--fa2);font-size:.8em}
+.merke{background:var(--fa-hell);border-left:6px solid var(--fa2);border-radius:6px;padding:.8rem 1rem}
+.mit-doodle,.geschichte{padding-right:6.5rem}
+.doodle-r{position:absolute;right:10px;top:10px;width:5.5rem;height:auto}
+@media(max-width:600px){.mit-doodle,.geschichte{padding-right:1.1rem;padding-top:5.5rem}.doodle-r{width:4.4rem}}
+.klein{font-size:.85rem;color:var(--ink);opacity:.85}
+.weg,.zeitbild,.kurve{width:100%;height:auto;display:block;margin:.4rem 0}
+.bildscroll{overflow-x:auto;margin:0 -.4rem}
+@media(max-width:600px){.bildscroll svg{min-width:620px}.bildscroll::after{content:'← wischen →';display:block;text-align:center;font-size:.8rem;opacity:.7}.tab tr{display:grid;grid-template-columns:minmax(0,1fr)}.tab td{border-bottom:0;padding:4px 2px}.tab tr{border-bottom:1px solid var(--fa-linie);padding:6px 0}.tab td:last-child select{width:100%}}
+@media print{.bildscroll::after{display:none}}
+blockquote{margin:.3em 0 .5em;padding:.5em .8em;background:var(--fa-hell);border-radius:8px;font-style:italic}
+ol.tt>li{margin-bottom:1em}
+.tab{width:100%;border-collapse:collapse;margin:.5em 0}
+.tab td,.tab th{border-bottom:1px solid var(--fa-linie);padding:8px 6px;text-align:left;vertical-align:top}
+.tab th{color:var(--fa)}
+.tab td:last-child select{min-width:8em}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:.6em}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--fa);background:var(--fa);color:#fff;cursor:pointer}
+.opl-knop{background:transparent;color:var(--fa)}
+.ok{outline:3px solid #1f7a45;outline-offset:2px}
+.fast{outline:3px solid #B45309;outline-offset:2px}
+.rq>li{margin-bottom:.8em}.rq label{display:flex;gap:8px;align-items:flex-start;margin:.3em 0;padding:4px 6px;border-radius:8px}
+.rq input{width:1.2em;height:1.2em;margin-top:.2em;flex:none}
+.fb{font-weight:700}.fb.gut{color:#1f7a45}.fb.amber{color:#B45309}
+.linien{width:100%;min-height:8em;resize:vertical;line-height:2.2em;border:0;padding:0 2px;
+ background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(2.2em - 1px),var(--fa-linie) calc(2.2em - 1px),var(--fa-linie) 2.2em);background-attachment:local}
+.zaehler{font-size:.85rem;margin:.2em 0}.zaehler.zuviel{color:#B45309;font-weight:700}
+.muster{margin-top:.6em}
+.muster .m-knopf{background:transparent;color:var(--fa)}
+.muster .m-text{margin-top:.6em;padding:.6em 1em;border-left:4px solid var(--fa2);background:var(--fa-hell);border-radius:4px}
+.muster .m-warte{font-size:.8rem;opacity:.8}
+.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+@media(max-width:600px){.zwei{grid-template-columns:minmax(0,1fr)}}
+.satz li{font-style:italic}
+.merkmale{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:10px}
+.merkmale>div{background:var(--fa-hell);border:2px solid var(--fa-linie);border-radius:10px;padding:.6em .7em;display:flex;flex-direction:column}
+.merkmale b{color:var(--fa)}.merkmale span{font-size:.85rem}
+ol.zeilen{counter-reset:z;list-style:none;padding:0;margin:.4em 0;font-family:Georgia,"Times New Roman",serif;line-height:1.75}
+ol.zeilen li{counter-increment:z;position:relative;padding-left:2.6em}
+ol.zeilen li::before{content:counter(z);position:absolute;left:0;width:2em;text-align:right;font-family:Assistant,Arial;font-size:.75rem;color:var(--fa2);opacity:.75;top:.25em}
+ol.zeilen li:nth-child(5n)::before{opacity:1;font-weight:700}
+@media print{nav.tabs,.kopf-rechts{display:none!important}section.les[hidden]{display:block!important}.karte{box-shadow:none;break-inside:avoid}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="kopf">
+ <div class="in">
+  <svg class="kopf-doodle" viewBox="0 0 120 90" aria-hidden="true">
+   <g class="fx-bob"><g transform="rotate(-6 60 50)">
+    <path d="M14 30 Q38 22 60 32 Q82 22 106 30 L106 78 Q82 70 60 80 Q38 70 14 78 Z" fill="#F3EADB" stroke="#3E2F25" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M60 32 L60 80" stroke="#3E2F25" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M22 40 Q38 35 52 41 M22 50 Q38 45 52 51 M68 41 Q82 35 98 40 M68 51 Q82 45 98 50" stroke="#CBB89A" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <rect x="66" y="56" width="30" height="8" rx="3" fill="#E2B65A" opacity=".7"/>
+   </g></g>
+   <g class="fx-sway"><path d="M92 4 Q112 14 98 44 L94 50 L90 44 Q80 16 92 4 Z" fill="#C8714E" opacity=".75" stroke="#3E2F25" stroke-width="2.6" stroke-linejoin="round"/><path d="M93 10 L94 48" stroke="#3E2F25" stroke-width="1.6"/></g>
+   <path class="tw" d="M10 10 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z" fill="#E2B65A" stroke="#3E2F25" stroke-width="1.4"/>
+  </svg>
+  <div class="kopf-txt"><b>Deutsch · Klasse 8</b><span>Kurzgeschichten · Deutschbuch 8, S. 126–138</span></div>
+  <div class="kopf-rechts gn-noexport">
+   <button type="button" class="fx-knopf" data-fx aria-pressed="true">Bewegung</button>
+   <span class="bis">online bis <span data-ablauf-text></span></span>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs gn-noexport" aria-label="Kapitel">
+ <button data-go="start" aria-selected="true">Start</button>
+ <button data-go="tiny">Tiny Tales</button>
+ <button data-go="figuren">Schauplatz &amp; Figuren</button>
+ <button data-go="zeit">Handlung &amp; Zeit</button>
+ <button data-go="gespraech">Literarisches Gespräch</button>
+ <button data-go="wende">Wendepunkt &amp; Leitmotiv</button>
+ <button data-go="merkmale">Merkmale</button>
+ <button data-go="test">Testet euch!</button>
+</nav>
+
+<main>
+ <h1>Begegnungen – Kurzgeschichten verstehen</h1>
+ <div class="meta">
+  <label>Name<input type="text" data-gn-name autocomplete="name"></label>
+  <label>Datum<input type="date" id="ka-datum"></label>
+ </div>
+
+<!-- ============ START ============ -->
+<section class="les" id="start">
+ <h2>Worum es geht</h2>
+ <div class="op-samen karte">
+  <p>Kurzgeschichten sind kurz – aber nicht einfach. Sie zeigen einen <b>kleinen Ausschnitt</b> aus dem Alltag von Menschen, oft einen Moment, in dem sich etwas für sie verändert. Viel wird nur <b>angedeutet</b>: Was die Figuren denken und fühlen, musst du oft selbst herauslesen.</p>
+  <p>Diese Seite folgt den Kapiteln im Deutschbuch. Die Geschichten aus dem Buch liest du <b>im Buch</b> – hier findest du dazu Werkzeuge, Leitfragen und Übungen mit eigenen Beispieltexten.</p>
+ </div>
+ <div class="karte op-samen">
+  <h3>Dein Weg durch die Seite</h3>
+  <div class="bildscroll"><svg class="weg" viewBox="0 0 760 170" role="img" aria-label="Lernweg in sieben Stationen von Tiny Tales bis Testet euch">
+   <path class="fx-route" d="M40 120 C140 40 220 150 320 90 S520 40 600 100 S700 140 730 70" fill="none" stroke="#C8714E" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+   <g font-family="Assistant,Arial" font-size="19" fill="#3E2F25" text-anchor="middle" font-weight="700">
+    <circle cx="40" cy="120" r="14" fill="#E2B65A" stroke="#3E2F25" stroke-width="2.5"/><text x="40" y="160">Tiny Tales</text>
+    <circle cx="160" cy="92" r="14" fill="#F3EADB" stroke="#3E2F25" stroke-width="2.5"/><text x="160" y="60">Figuren</text>
+    <circle cx="300" cy="96" r="14" fill="#F3EADB" stroke="#3E2F25" stroke-width="2.5"/><text x="300" y="140">Zeit</text>
+    <circle cx="420" cy="62" r="14" fill="#F3EADB" stroke="#3E2F25" stroke-width="2.5"/><text x="420" y="30">Gespräch</text>
+    <circle cx="560" cy="86" r="14" fill="#F3EADB" stroke="#3E2F25" stroke-width="2.5"/><text x="560" y="130">Wendepunkt</text>
+    <circle cx="670" cy="116" r="14" fill="#F3EADB" stroke="#3E2F25" stroke-width="2.5"/><text x="670" y="158">Merkmale</text>
+   </g>
+   <g transform="translate(730 70)"><g class="fx-sway"><path d="M0 0 L0 -48" stroke="#3E2F25" stroke-width="3" stroke-linecap="round"/><path d="M0 -48 L26 -40 L0 -30 Z" fill="#A9B98F" stroke="#3E2F25" stroke-width="2.4" stroke-linejoin="round"/></g></g>
+   <text x="730" y="104" font-family="Assistant,Arial" font-size="19" font-weight="700" fill="#7A5236" text-anchor="middle">Test</text>
+  </svg></div>
+  <p class="klein">Die Fahne am Ende ist dein Plateau: Wenn du den Test schaffst, kannst du jede Kurzgeschichte aus der Klassenarbeit anpacken.</p>
+ </div>
+ <div class="merke op-samen">
+  <h3>Dauerregel: Zitat mit Zeile</h3>
+  <p>Jede Behauptung über den Text braucht einen Beleg: <i>Jana ist neidisch („Seit Kim da ist.“, Z. 3).</i> Bei längeren Stellen genügt „vgl. Z. 12–14“.</p>
+ </div>
+</section>
+
+<!-- ============ TINY TALES ============ -->
+<section class="les" id="tiny" hidden>
+ <h2>Einfach anfangen! – Tiny Tales <small>(S. 126)</small></h2>
+ <div class="op-samen karte mit-doodle">
+  <svg class="doodle-r" viewBox="0 0 110 90" aria-hidden="true"><g class="fx-bob"><g transform="rotate(5 55 45)"><rect x="12" y="12" width="86" height="62" rx="8" fill="#FCF9F3" stroke="#3E2F25" stroke-width="3"/><path d="M24 30 H84 M24 42 H76 M24 54 H62" stroke="#CBB89A" stroke-width="3" stroke-linecap="round"/><path d="M30 74 L24 88 L44 74" fill="#FCF9F3" stroke="#3E2F25" stroke-width="3" stroke-linejoin="round"/><text x="70" y="68" font-family="Assistant" font-size="13" font-weight="700" fill="#C8714E">140</text></g></g></svg>
+  <p><b>Tiny Tales</b> sind Mini-Geschichten, die nicht länger als ein Tweet sind: höchstens <b>140 Zeichen</b> mit Leerzeichen. Florian Meimberg hat damit auf Twitter berühmt gewordene Kürzestgeschichten geschrieben.</p>
+  <p>Weil kaum Platz ist, funktionieren sie wie ein Trick: Die ersten Sätze bauen ein Bild im Kopf auf – der letzte Satz <b>kippt</b> es. Diese überraschende Wendung heißt <b>Pointe</b>. Den Rest denkst du dir selbst dazu.</p>
+ </div>
+
+ <div class="op-samen karte">
+  <h3>Übung 1 · Wo kippt die Geschichte?</h3>
+  <p>Drei eigene Tiny Tales (nicht aus dem Buch). Wähle jeweils den Satz, in dem die Pointe steckt.</p>
+  <ol class="tt">
+   <li><blockquote>Die Astronautin funkte: „Kein Leben auf diesem Planeten.“ Unter ihrem Stiefel zappelte etwas Winziges. Es hatte Familie.</blockquote>
+    <label>Pointe: <select id="tt0" data-sol="Es hatte Familie."><option value="">– wählen –</option><option>Die Astronautin funkte: „Kein Leben auf diesem Planeten.“</option><option>Unter ihrem Stiefel zappelte etwas Winziges.</option><option>Es hatte Familie.</option></select></label></li>
+   <li><blockquote>Endlich 100 Follower! Lea jubelte. Dann las sie die Namen: Mama, Papa, Oma – und 97 Werbe-Bots.</blockquote>
+    <label>Pointe: <select id="tt1" data-sol="Dann las sie die Namen: Mama, Papa, Oma – und 97 Werbe-Bots."><option value="">– wählen –</option><option>Endlich 100 Follower!</option><option>Lea jubelte.</option><option>Dann las sie die Namen: Mama, Papa, Oma – und 97 Werbe-Bots.</option></select></label></li>
+   <li><blockquote>Zehn Jahre wartete der Leuchtturmwärter auf ein Schiff. Heute Nacht kam endlich eins. Er hatte vergessen, das Licht anzumachen.</blockquote>
+    <label>Pointe: <select id="tt2" data-sol="Er hatte vergessen, das Licht anzumachen."><option value="">– wählen –</option><option>Zehn Jahre wartete der Leuchtturmwärter auf ein Schiff.</option><option>Heute Nacht kam endlich eins.</option><option>Er hatte vergessen, das Licht anzumachen.</option></select></label></li>
+  </ol>
+  <div class="row"><button type="button" class="btn" data-check="sel:tt">Prüfen</button></div>
+ </div>
+
+ <div class="op-samen karte">
+  <h3>Übung 2 · Was bleibt offen?</h3>
+  <p>Wähle eine der drei Tiny Tales. Schreib auf, was die Geschichte <b>nicht</b> erzählt, was du aber trotzdem „siehst“ oder vermutest.</p>
+  <textarea class="linien" rows="4" aria-label="Was bleibt offen?"></textarea>
+  <div class="muster" data-muster>
+   <p><b>Beispiel (Leuchtturm):</b> Nicht erzählt wird, was mit dem Schiff passiert. Man ahnt aber, dass es an den Felsen zerschellt – ausgerechnet wegen des Mannes, der so lange darauf gewartet hat. Offen bleibt auch, warum er es vergessen hat (eingeschlafen? zu alt? aufgegeben?).</p>
+  </div>
+ </div>
+
+ <div class="op-samen karte">
+  <h3>Übung 3 · Deine eigene Tiny Tale</h3>
+  <p>Schreib eine Geschichte mit höchstens 140 Zeichen. Bauplan: <b>1. Bild aufbauen – 2. Erwartung wecken – 3. kippen.</b> Ideen: Handballspiel, Kletterwand, Klassenchat, Schminktutorial.</p>
+  <textarea id="eigen" class="linien" rows="3" maxlength="400" aria-label="Eigene Tiny Tale"></textarea>
+  <p class="zaehler gn-noexport"><span id="zz">0</span> / 140 Zeichen</p>
+ </div>
+</section>
+
+<!-- ============ FIGUREN ============ -->
+<section class="les" id="figuren" hidden>
+ <h2>Den Schauplatz und die Figuren untersuchen <small>(S. 128 · Irmela Brender: „Eine“)</small></h2>
+ <div class="op-samen karte mit-doodle">
+  <svg class="doodle-r" viewBox="0 0 110 100" aria-hidden="true"><g class="fx-bob"><circle cx="46" cy="44" r="28" fill="#F3EADB" stroke="#3E2F25" stroke-width="3.2"/><circle cx="46" cy="44" r="20" fill="#E2B65A" opacity=".45"/><path d="M66 64 L94 92" stroke="#3E2F25" stroke-width="7" stroke-linecap="round"/><path d="M66 64 L94 92" stroke="#C8714E" stroke-width="3.4" stroke-linecap="round"/><g class="eye"><circle cx="38" cy="42" r="3.4" fill="#3E2F25"/></g><g class="eye eye-r"><circle cx="54" cy="42" r="3.4" fill="#3E2F25"/></g><path d="M38 54 Q46 60 54 54" stroke="#3E2F25" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></svg>
+  <h3>Werkzeug 1 · Der Schauplatz</h3>
+  <ul>
+   <li><b>Ort:</b> Wo spielt die Geschichte? (Klassenzimmer, Bus, Küche …)</li>
+   <li><b>Zeit:</b> Tageszeit, Jahreszeit, Epoche – oft nur angedeutet.</li>
+   <li><b>Atmosphäre:</b> Wie wirkt der Ort? (eng, laut, kalt, gemütlich …) Achte auf Adjektive, Geräusche, Licht, Gerüche.</li>
+   <li><b>Bedeutung:</b> Passt der Ort zur Stimmung der Figur? Oft spiegelt er ihr Inneres.</li>
+  </ul>
+ </div>
+ <div class="op-samen karte">
+  <h3>Werkzeug 2 · Die Figuren</h3>
+  <table class="tab">
+   <thead><tr><th>Worauf du achtest</th><th>Fragen</th></tr></thead>
+   <tbody>
+    <tr><td>Äußeres</td><td>Alter, Aussehen, Kleidung – was wird überhaupt beschrieben?</td></tr>
+    <tr><td>Verhalten</td><td>Was tut und sagt die Figur? Was tut sie <i>nicht</i>?</td></tr>
+    <tr><td>Innen</td><td>Gedanken, Gefühle, Wünsche, Ängste</td></tr>
+    <tr><td>Beziehungen</td><td>Wie steht sie zu den anderen Figuren? Wer hat Macht, wer ist allein?</td></tr>
+   </tbody>
+  </table>
+  <p><b>Direkte Charakterisierung:</b> Der Text sagt es ausdrücklich („Sie war schüchtern.“).<br><b>Indirekte Charakterisierung:</b> Du schließt es aus Verhalten, Sprache, Aussehen („Sie starrte auf ihre Schuhe, als der Lehrer sie aufrief.“ → schüchtern, unsicher).</p>
+ </div>
+ <div class="op-samen karte">
+  <h3>Übung 4 · Direkt oder indirekt?</h3>
+  <table class="tab">
+   <tbody>
+    <tr><td>„Jana war eifersüchtig, und sie wusste es.“</td><td><select id="ch0" data-sol="direkt"><option value="">–</option><option>direkt</option><option>indirekt</option></select></td></tr>
+    <tr><td>„Jana klatschte zweimal, leise.“</td><td><select id="ch1" data-sol="indirekt"><option value="">–</option><option>direkt</option><option>indirekt</option></select></td></tr>
+    <tr><td>„Kim lacht laut, und alle lachen mit.“</td><td><select id="ch2" data-sol="indirekt"><option value="">–</option><option>direkt</option><option>indirekt</option></select></td></tr>
+    <tr><td>„Die neue Spielerin galt als selbstbewusst.“</td><td><select id="ch3" data-sol="direkt"><option value="">–</option><option>direkt</option><option>indirekt</option></select></td></tr>
+   </tbody>
+  </table>
+  <div class="row"><button type="button" class="btn" data-check="sel:ch">Prüfen</button></div>
+ </div>
+ <div class="op-samen karte buch">
+  <h3>Leitfragen zum Buchtext „Eine“ (S. 128)</h3>
+  <ol>
+   <li>Wo und wann spielt die Geschichte? Markiere drei Wörter, die die Atmosphäre zeigen.</li>
+   <li>Wer ist die Hauptfigur? Sammle in einer Tabelle: Äußeres – Verhalten – Gedanken/Gefühle (jeweils mit Zeile).</li>
+   <li>Wie steht die Hauptfigur zu den anderen? Zeichne eine Figurenkonstellation (Namen + Pfeile + ein Wort pro Pfeil).</li>
+   <li>Der Titel heißt nur „Eine“. Was könnte er über die Figur aussagen?</li>
+  </ol>
+  <textarea class="linien" rows="6" aria-label="Notizen zu Eine"></textarea>
+ </div>
+</section>
+
+<!-- ============ ZEIT ============ -->
+<section class="les" id="zeit" hidden>
+ <h2>Die Handlung und die Zeitgestaltung untersuchen <small>(S. 130 · Oliver Schöffler: „Bernd“)</small></h2>
+ <div class="op-samen karte">
+  <h3>Werkzeug 3 · Handlungsschritte</h3>
+  <p>Teile die Geschichte in Abschnitte. Für jeden Abschnitt: <b>Zeilen · Wer? · Was passiert? · Was verändert sich?</b> Formuliere im Präsens und mit eigenen Worten.</p>
+ </div>
+ <div class="op-samen karte">
+  <h3>Werkzeug 4 · Erzählzeit und erzählte Zeit</h3>
+  <div class="bildscroll"><svg class="zeitbild" viewBox="0 0 760 300" role="img" aria-label="Vergleich von Erzählzeit und erzählter Zeit: zeitraffend, zeitdeckend, zeitdehnend">
+   <g font-family="Assistant,Arial" fill="#3E2F25">
+    <text x="0" y="28" font-size="20" font-weight="700">Erzählzeit</text><text x="0" y="50" font-size="16">(Lesedauer)</text>
+    <text x="0" y="98" font-size="20" font-weight="700">erzählte Zeit</text><text x="0" y="120" font-size="16">(Dauer im Text)</text>
+    <g transform="translate(170 0)">
+     <text x="0" y="22" font-size="20" font-weight="700" fill="#7A5236">zeitraffend</text>
+     <rect x="0" y="34" width="40" height="22" rx="5" fill="#C8714E" opacity=".8"/>
+     <rect x="0" y="84" width="170" height="22" rx="5" fill="#E2B65A" opacity=".8"/>
+     <text x="0" y="150" font-size="17">„Drei Wochen vergingen.“</text>
+    </g>
+    <g transform="translate(380 0)">
+     <text x="0" y="22" font-size="20" font-weight="700" fill="#7A5236">zeitdeckend</text>
+     <rect x="0" y="34" width="100" height="22" rx="5" fill="#C8714E" opacity=".8"/>
+     <rect x="0" y="84" width="100" height="22" rx="5" fill="#E2B65A" opacity=".8"/>
+     <text x="0" y="150" font-size="17">Dialog, wörtliche Rede</text>
+    </g>
+    <g transform="translate(570 0)">
+     <text x="0" y="22" font-size="20" font-weight="700" fill="#7A5236">zeitdehnend</text>
+     <rect x="0" y="34" width="170" height="22" rx="5" fill="#C8714E" opacity=".8"/>
+     <rect x="0" y="84" width="40" height="22" rx="5" fill="#E2B65A" opacity=".8"/>
+     <text x="0" y="150" font-size="17">Sekunde in Zeitlupe,</text><text x="0" y="172" font-size="17">viele Gedanken</text>
+    </g>
+    <path d="M30 228 H730" stroke="#3E2F25" stroke-width="3" stroke-linecap="round"/>
+    <path d="M730 228 l-12 -7 v14z" fill="#3E2F25"/>
+    <g class="fx-bob"><path d="M330 228 C300 190 230 190 210 222" stroke="#C8714E" stroke-width="3.2" fill="none" stroke-dasharray="7 5" stroke-linecap="round"/><path d="M210 222 l-2 -12 m2 12 l11 -5" stroke="#C8714E" stroke-width="3.2" stroke-linecap="round"/></g>
+    <text x="180" y="270" font-size="18" font-weight="700">Rückblende ← früher</text>
+    <g class="fx-bob b2"><path d="M430 228 C460 190 540 190 560 222" stroke="#6F7F4F" stroke-width="3.2" fill="none" stroke-dasharray="7 5" stroke-linecap="round"/><path d="M560 222 l2 -12 m-2 12 l-11 -5" stroke="#6F7F4F" stroke-width="3.2" stroke-linecap="round"/></g>
+    <text x="460" y="270" font-size="18" font-weight="700">Vorausdeutung → später</text>
+    <circle cx="380" cy="228" r="9" fill="#E2B65A" stroke="#3E2F25" stroke-width="2.5"/><text x="380" y="296" font-size="16" text-anchor="middle">Jetzt der Handlung</text>
+   </g>
+  </svg></div>
+  <p class="klein">Eigene Zeichnung. Kurzgeschichten erzählen meist <b>chronologisch</b> und über eine <b>kurze erzählte Zeit</b> (Minuten bis wenige Stunden). Achte darauf, wo das Tempo wechselt – dort ist es oft spannend.</p>
+ </div>
+ <div class="op-samen karte">
+  <h3>Übung 5 · Welche Zeitgestaltung?</h3>
+  <p>Die Sätze stammen aus der Übungsgeschichte „Halbzeit“ (unter <i>Testet euch!</i>).</p>
+  <table class="tab">
+   <tbody>
+    <tr><td>„Seit drei Wochen sitzt sie hier.“</td><td><select id="zg0" data-sol="zeitraffend"><option value="">–</option><option>zeitraffend</option><option>zeitdeckend</option><option>zeitdehnend</option><option>Rückblende</option></select></td></tr>
+    <tr><td>„Kannst du mir was abgeben?“ – „Klar.“</td><td><select id="zg1" data-sol="zeitdeckend"><option value="">–</option><option>zeitraffend</option><option>zeitdeckend</option><option>zeitdehnend</option><option>Rückblende</option></select></td></tr>
+    <tr><td>„In der D-Jugend war es Janas Name gewesen, den die Trainerin zuerst rief.“</td><td><select id="zg2" data-sol="Rückblende"><option value="">–</option><option>zeitraffend</option><option>zeitdeckend</option><option>zeitdehnend</option><option>Rückblende</option></select></td></tr>
+    <tr><td>Ein Wurf von einer Sekunde wird über fünf Zeilen erzählt, mit allem, was Jana dabei denkt.</td><td><select id="zg3" data-sol="zeitdehnend"><option value="">–</option><option>zeitraffend</option><option>zeitdeckend</option><option>zeitdehnend</option><option>Rückblende</option></select></td></tr>
+   </tbody>
+  </table>
+  <div class="row"><button type="button" class="btn" data-check="sel:zg">Prüfen</button></div>
+ </div>
+ <div class="op-samen karte buch">
+  <h3>Leitfragen zum Buchtext „Bernd“ (S. 130)</h3>
+  <ol>
+   <li>Gliedere die Geschichte in Handlungsschritte (Tabelle: Zeilen – was passiert).</li>
+   <li>Wie lange dauert die erzählte Zeit ungefähr? Woran erkennst du das?</li>
+   <li>Suche je eine Stelle, die zeitraffend, zeitdeckend oder zeitdehnend erzählt ist. Gibt es Rückblenden?</li>
+   <li>Wo wird es langsamer? Warum gerade dort?</li>
+  </ol>
+  <textarea class="linien" rows="6" aria-label="Notizen zu Bernd"></textarea>
+ </div>
+</section>
+
+<!-- ============ GESPRÄCH ============ -->
+<section class="les" id="gespraech" hidden>
+ <h2>Literarische Gespräche führen <small>(S. 133)</small></h2>
+ <div class="op-samen karte mit-doodle">
+  <svg class="doodle-r" viewBox="0 0 120 90" aria-hidden="true"><g class="fx-bob"><path d="M8 10 H62 Q70 10 70 18 V42 Q70 50 62 50 H30 L18 62 L20 50 H16 Q8 50 8 42 V18 Q8 10 16 10Z" fill="#E2B65A" opacity=".7" stroke="#3E2F25" stroke-width="2.8" stroke-linejoin="round"/><text x="39" y="38" font-family="Assistant" font-size="22" font-weight="700" text-anchor="middle" fill="#3E2F25">?</text></g><g class="fx-bob b2"><path d="M50 40 H104 Q112 40 112 48 V70 Q112 78 104 78 H100 L102 88 L90 78 H58 Q50 78 50 70 V48 Q50 40 58 40Z" fill="#A9B98F" opacity=".75" stroke="#3E2F25" stroke-width="2.8" stroke-linejoin="round"/><text x="81" y="66" font-family="Assistant" font-size="20" font-weight="700" text-anchor="middle" fill="#3E2F25">!</text></g></svg>
+  <p>Im literarischen Gespräch gibt es nicht <i>eine</i> richtige Antwort. Ihr tauscht <b>Eindrücke, Fragen und Deutungen</b> aus und begründet sie mit dem Text. Ziel: Ihr versteht die Geschichte am Ende besser als jede für sich.</p>
+  <ol class="schritte">
+   <li><b>Erster Eindruck:</b> Jede sagt einen Satz – was ist hängen geblieben, was hat überrascht?</li>
+   <li><b>Fragen sammeln:</b> Was verstehen wir nicht? Was ist rätselhaft?</li>
+   <li><b>Textstellen besprechen:</b> Wir lesen wichtige Stellen noch einmal laut.</li>
+   <li><b>Deutungen vergleichen:</b> Verschiedene Sichtweisen nebeneinander stehen lassen – mit Beleg.</li>
+   <li><b>Abschlussrunde:</b> Was sehe ich jetzt anders als am Anfang?</li>
+  </ol>
+ </div>
+ <div class="op-samen karte">
+  <h3>Gesprächsregeln und Satzanfänge</h3>
+  <div class="zwei">
+   <ul><li>ausreden lassen, zuhören</li><li>sich auf Vorrednerinnen beziehen</li><li>Meinung mit Textstelle begründen</li><li>andere Deutungen gelten lassen</li></ul>
+   <ul class="satz"><li>„Mir ist aufgefallen, dass …“</li><li>„Ich verstehe nicht, warum …“</li><li>„In Zeile … steht …, das zeigt …“</li><li>„Ich sehe das anders, weil …“</li><li>„Ich schließe mich … an und ergänze …“</li></ul>
+  </div>
+ </div>
+ <div class="op-samen karte">
+  <h3>Übung 6 · Gespräch zu zweit</h3>
+  <p>Lies „Halbzeit“ (unter <i>Testet euch!</i>) mit jemandem zusammen – Freundin, Bruder, Mama, Papa. Sprecht 10 Minuten nach den fünf Schritten. Notiere hier deine Frage und eure wichtigste Erkenntnis.</p>
+  <textarea class="linien" rows="4" aria-label="Gesprächsnotizen"></textarea>
+  <div class="muster" data-muster><p><b>Mögliche Fragen:</b> Warum klatscht Jana am Ende mit Kim ab, obwohl sie neidisch ist? Was bedeutet das Harz? Wird Jana jetzt eingewechselt – und ist ihr das noch wichtig?</p></div>
+ </div>
+</section>
+
+<!-- ============ WENDEPUNKT ============ -->
+<section class="les" id="wende" hidden>
+ <h2>Den Wendepunkt und das Leitmotiv untersuchen <small>(S. 134 · Ernest Hemingway: „Ein Tag warten“)</small></h2>
+ <div class="op-samen karte">
+  <h3>Werkzeug 5 · Wendepunkt</h3>
+  <div class="bildscroll"><svg class="kurve" viewBox="0 0 760 230" role="img" aria-label="Spannungskurve einer Kurzgeschichte mit Wendepunkt kurz vor dem Ende und offenem Schluss">
+   <path d="M30 200 H740" stroke="#CBB89A" stroke-width="2"/>
+   <path d="M30 170 C150 160 260 130 380 100 S560 40 600 40 C630 40 660 110 720 130" fill="none" stroke="#3E2F25" stroke-width="4" stroke-linecap="round"/>
+   <path d="M720 130 l12 10" stroke="#3E2F25" stroke-width="4" stroke-dasharray="3 7" stroke-linecap="round"/>
+   <g transform="translate(600 40)"><circle class="fx-pop" r="13" fill="#E2B65A" stroke="#3E2F25" stroke-width="3"/></g>
+   <g font-family="Assistant,Arial" font-size="19" fill="#3E2F25" font-weight="700">
+    <text x="30" y="225">unvermittelter Anfang</text>
+    <text x="300" y="150">Spannung steigt</text>
+    <text x="600" y="22" text-anchor="middle" fill="#7A5236">Wendepunkt</text>
+    <text x="740" y="225" text-anchor="end">offenes Ende</text>
+   </g>
+  </svg></div>
+  <p>Der <b>Wendepunkt</b> ist die Stelle, an der die Geschichte eine <b>überraschende Richtung</b> nimmt: Eine Figur erkennt etwas, ein Missverständnis klärt sich, ein Gefühl schlägt um. Danach ist die Lage anders als vorher. Er liegt oft kurz vor dem Ende.</p>
+ </div>
+ <div class="op-samen karte">
+  <h3>Werkzeug 6 · Leitmotiv</h3>
+  <p>Ein <b>Leitmotiv</b> ist ein Wort, Gegenstand, Bild oder Satz, der <b>mehrmals</b> wiederkehrt und dabei eine <b>tiefere Bedeutung</b> bekommt. So suchst du es: Was taucht mindestens zweimal auf? Verändert es sich? Wofür könnte es stehen?</p>
+ </div>
+ <div class="op-samen karte buch">
+  <h3>So funktioniert es bei Hemingway</h3>
+  <p>Erzählt wird von einem Vater. Sein neunjähriger Sohn – er nennt ihn „Schatz“ – hat Grippe und hohes Fieber; der Arzt nennt 102 Grad. Den ganzen Tag ist der Junge seltsam starr und abwesend. Erst spät fragt er, wann er sterben werde: Mitschüler in Frankreich hatten ihm erzählt, mit 44 Grad könne man nicht überleben.</p>
+  <ul>
+   <li><b>Wendepunkt:</b> Der Vater versteht das Missverständnis und erklärt es: Fahrenheit und Celsius sind verschiedene Thermometer – wie Meilen und Kilometer. Der Junge ist nicht in Lebensgefahr.</li>
+   <li><b>Leitmotiv:</b> das <b>Warten</b> (schon im Titel) und die <b>Temperatur/das Fieberthermometer</b>. Beides zeigt die stille Angst, die der Junge allein aushält.</li>
+  </ul>
+  <p class="klein">Lies die Geschichte im Buch und such zu beiden Punkten die genaue Textstelle mit Zeile.</p>
+ </div>
+ <div class="op-samen karte">
+  <h3>Übung 7 · Check zu Hemingway</h3>
+  <ol class="rq">
+   <li>Warum verhält sich der Junge den ganzen Tag so merkwürdig?
+    <label><input type="radio" name="hw0" value="a" data-sol="b"> Er ist wütend auf seinen Vater.</label>
+    <label><input type="radio" name="hw0" value="b" data-sol="b"> Er glaubt, dass er sterben muss.</label>
+    <label><input type="radio" name="hw0" value="c" data-sol="b"> Er will nicht zur Schule.</label></li>
+   <li>Was löst den Wendepunkt aus?
+    <label><input type="radio" name="hw1" value="a" data-sol="c"> Der Arzt kommt ein zweites Mal.</label>
+    <label><input type="radio" name="hw1" value="b" data-sol="c"> Das Fieber sinkt plötzlich.</label>
+    <label><input type="radio" name="hw1" value="c" data-sol="c"> Die Frage des Jungen – und die Erklärung des Vaters.</label></li>
+   <li>Warum erfährt man so lange nichts von der Angst des Jungen?
+    <label><input type="radio" name="hw2" value="a" data-sol="a"> Der Vater erzählt nur, was er sieht – nicht, was im Jungen vorgeht.</label>
+    <label><input type="radio" name="hw2" value="b" data-sol="a"> Der Junge lügt den Vater an.</label>
+    <label><input type="radio" name="hw2" value="c" data-sol="a"> Die Geschichte ist unvollständig abgedruckt.</label></li>
+  </ol>
+  <div class="row"><button type="button" class="btn" data-check="radio:hw">Prüfen</button></div>
+ </div>
+</section>
+
+<!-- ============ MERKMALE ============ -->
+<section class="les" id="merkmale" hidden>
+ <h2>Merkmale von Kurzgeschichten <small>(S. 137)</small></h2>
+ <div class="op-samen karte">
+  <div class="merkmale">
+   <div><b>Kurz</b><span>wenige Seiten, in einem Zug lesbar</span></div>
+   <div><b>Unvermittelter Anfang</b><span>keine Einleitung – mitten hinein</span></div>
+   <div><b>Offenes Ende</b><span>Leser:innen denken weiter</span></div>
+   <div><b>Alltag</b><span>ein Ausschnitt aus dem Leben normaler Menschen</span></div>
+   <div><b>Wenige Figuren</b><span>keine Held:innen, kaum Beschreibung</span></div>
+   <div><b>Kurze erzählte Zeit</b><span>meist chronologisch, Minuten bis Stunden</span></div>
+   <div><b>Wendepunkt</b><span>überraschende Wende, oft kurz vor Schluss</span></div>
+   <div><b>Knappe Alltagssprache</b><span>vieles nur angedeutet, Leerstellen</span></div>
+   <div><b>Leitmotiv / Symbol</b><span>wiederkehrende Dinge mit tieferer Bedeutung</span></div>
+  </div>
+  <p class="klein">Nicht jede Kurzgeschichte hat alle Merkmale. In der Klassenarbeit: Merkmal nennen – Textstelle mit Zeile – kurz erklären, was es bewirkt.</p>
+ </div>
+ <div class="op-samen karte">
+  <h3>Übung 8 · Merkmal oder nicht?</h3>
+  <table class="tab"><tbody>
+   <tr><td>Die Geschichte beginnt mit „Es war einmal ein König …“.</td><td><select id="mk0" data-sol="eher nicht"><option value="">–</option><option>typisch</option><option>eher nicht</option></select></td></tr>
+   <tr><td>Am Ende weiß man nicht, wie sich die Figur entscheidet.</td><td><select id="mk1" data-sol="typisch"><option value="">–</option><option>typisch</option><option>eher nicht</option></select></td></tr>
+   <tr><td>Die Handlung umfasst 40 Jahre und drei Generationen.</td><td><select id="mk2" data-sol="eher nicht"><option value="">–</option><option>typisch</option><option>eher nicht</option></select></td></tr>
+   <tr><td>Ein Schlüssel taucht dreimal auf und steht für ein Geheimnis.</td><td><select id="mk3" data-sol="typisch"><option value="">–</option><option>typisch</option><option>eher nicht</option></select></td></tr>
+   <tr><td>Zwei Freundinnen streiten in der Pause auf dem Schulhof.</td><td><select id="mk4" data-sol="typisch"><option value="">–</option><option>typisch</option><option>eher nicht</option></select></td></tr>
+  </tbody></table>
+  <div class="row"><button type="button" class="btn" data-check="sel:mk">Prüfen</button></div>
+ </div>
+</section>
+
+<!-- ============ TEST ============ -->
+<section class="les" id="test" hidden>
+ <h2>Testet euch! <small>(S. 138 · im Buch: Tanja Zimmermann, „Eifersucht“)</small></h2>
+ <div class="op-samen karte">
+  <p>Hier übst du mit einer <b>eigenen Übungsgeschichte</b> genau das, was der Test im Buch verlangt. Danach kannst du dieselben Aufgaben mit „Eifersucht“ im Buch machen.</p>
+ </div>
+ <div class="op-samen karte geschichte">
+  <svg class="doodle-r" viewBox="0 0 100 100" aria-hidden="true"><g class="fx-bob"><circle cx="50" cy="50" r="34" fill="#E2B65A" opacity=".75" stroke="#3E2F25" stroke-width="3.2"/><path d="M50 16 C38 34 38 66 50 84 M50 16 C62 34 62 66 50 84 M18 40 C36 46 64 46 82 40 M18 60 C36 54 64 54 82 60" stroke="#3E2F25" stroke-width="2.4" fill="none" stroke-linecap="round"/></g><path class="tw" d="M86 10 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#C8714E"/></svg>
+  <h3>Halbzeit</h3>
+  <p class="klein">Übungstext, eigens für diese Seite geschrieben.</p>
+  <ol class="zeilen">
+   <li>Die Anzeigetafel zeigt 14:16. Jana sitzt auf der Bank und knibbelt</li>
+   <li>an dem Harz, das an ihren Fingern klebt. Seit drei Wochen sitzt sie</li>
+   <li>hier. Seit Kim da ist.</li>
+   <li>Kim ist neu. Kim wirft mit links. Kim lacht laut, und alle lachen mit.</li>
+   <li>Gerade fliegt sie an zwei Abwehrspielerinnen vorbei, der Ball</li>
+   <li>zappelt im Netz. 15:16. Die Halle jubelt. Jana klatscht zweimal, leise.</li>
+   <li>In der D-Jugend war es Janas Name gewesen, den die Trainerin zuerst</li>
+   <li>rief. Vor jedem Spiel hatte sie mit Selin abgeklatscht: Faust,</li>
+   <li>Ellbogen, Faust. Selin spielt inzwischen in Bocholt. Das Harz klebt.</li>
+   <li>Pfiff. Halbzeit. In der Kabine riecht es nach Deo und nassen Socken.</li>
+   <li>Jana setzt sich in die Ecke. Kim setzt sich neben sie.</li>
+   <li>„Kannst du mir was abgeben?“, fragt sie und zeigt auf die Harzdose.</li>
+   <li>„Klar.“ Jana schiebt die Dose rüber, ohne hinzusehen.</li>
+   <li>Kim dreht sie in den Händen. Dann sagt sie, sehr leise: „Ich hab voll</li>
+   <li>Angst. In meinem alten Verein saß ich nur auf der Bank. Wenn ich das</li>
+   <li>heute verbocke, schicken die mich wieder zurück.“</li>
+   <li>Jana sieht sie an. Kims Finger zittern. Sie sind genauso klebrig wie</li>
+   <li>ihre eigenen.</li>
+   <li>Jana hält ihr die Faust hin. Kim guckt verwirrt. „Faust, Ellbogen,</li>
+   <li>Faust“, sagt Jana. „Bringt Glück.“</li>
+   <li>Als sie wieder in die Halle kommen, zeigt die Anzeigetafel noch immer</li>
+   <li>15:16. Die Trainerin ruft einen Namen. Jana steht auf.</li>
+  </ol>
+ </div>
+
+ <div class="op-samen karte">
+  <h3>Aufgabe 1 · Merkmale mit Zeile</h3>
+  <table class="tab"><tbody>
+   <tr><td>unvermittelter Anfang</td><td><select id="ha0" data-sol="Z. 1"><option value="">–</option><option>Z. 1</option><option>Z. 7–9</option><option>Z. 14–16</option><option>Z. 21–22</option></select></td></tr>
+   <tr><td>Rückblende</td><td><select id="ha1" data-sol="Z. 7–9"><option value="">–</option><option>Z. 1</option><option>Z. 7–9</option><option>Z. 14–16</option><option>Z. 21–22</option></select></td></tr>
+   <tr><td>Wendepunkt</td><td><select id="ha2" data-sol="Z. 14–16"><option value="">–</option><option>Z. 1</option><option>Z. 7–9</option><option>Z. 14–16</option><option>Z. 21–22</option></select></td></tr>
+   <tr><td>offenes Ende</td><td><select id="ha3" data-sol="Z. 21–22"><option value="">–</option><option>Z. 1</option><option>Z. 7–9</option><option>Z. 14–16</option><option>Z. 21–22</option></select></td></tr>
+  </tbody></table>
+  <div class="row"><button type="button" class="btn" data-check="sel:ha">Prüfen</button></div>
+ </div>
+
+ <div class="op-samen karte">
+  <h3>Aufgabe 2 · Leitmotive</h3>
+  <ol class="rq">
+   <li>Welche beiden Dinge kehren als Leitmotiv wieder?
+    <label><input type="radio" name="lm0" value="a" data-sol="b"> Deo und Socken</label>
+    <label><input type="radio" name="lm0" value="b" data-sol="b"> Harz und Anzeigetafel</label>
+    <label><input type="radio" name="lm0" value="c" data-sol="b"> Ball und Netz</label></li>
+   <li>Was zeigt das Harz an Kims Fingern in Z. 17–18?
+    <label><input type="radio" name="lm1" value="a" data-sol="c"> Kim hat schlecht trainiert.</label>
+    <label><input type="radio" name="lm1" value="b" data-sol="c"> Jana ekelt sich vor Kim.</label>
+    <label><input type="radio" name="lm1" value="c" data-sol="c"> Kim und Jana sind sich ähnlicher, als Jana dachte.</label></li>
+  </ol>
+  <div class="row"><button type="button" class="btn" data-check="radio:lm">Prüfen</button></div>
+ </div>
+
+ <div class="op-samen karte">
+  <h3>Aufgabe 3 · Jana charakterisieren</h3>
+  <p>Beschreibe Jana am Anfang und am Ende der Geschichte. Nutze mindestens drei Belege mit Zeile.</p>
+  <textarea class="linien" rows="8" aria-label="Charakterisierung Jana"></textarea>
+  <div class="muster" data-muster>
+   <p><b>Musterlösung:</b> Am Anfang ist Jana neidisch und enttäuscht. Sie sitzt seit drei Wochen auf der Bank und gibt Kim die Schuld („Seit Kim da ist.“, Z. 3). Sie freut sich nicht mit der Mannschaft, sondern klatscht nur „zweimal, leise“ (Z. 6). Sie trauert der Zeit nach, als sie die Wichtigste war (vgl. Z. 7–9), und fühlt sich allein, weil ihre Freundin Selin weg ist. Gegenüber Kim ist sie abweisend: Sie gibt ihr das Harz, „ohne hinzusehen“ (Z. 13).</p>
+   <p>Als Kim ihre Angst zugibt (Z. 14–16), sieht Jana sie zum ersten Mal richtig an (Z. 17). Sie erkennt, dass Kim nicht überlegen ist, sondern unsicher wie sie selbst. Am Ende ist Jana großzügig und mutig: Sie teilt ihr eigenes Glücksritual mit der Konkurrentin (Z. 19–20). Ob die Trainerin Janas Namen ruft, bleibt offen – wichtiger ist, dass Jana „aufsteht“ (Z. 22), also nicht mehr nur zuschaut.</p>
+  </div>
+ </div>
+
+ <div class="op-samen karte">
+  <h3>Aufgabe 4 · Zeitgestaltung</h3>
+  <p>Die Anzeigetafel zeigt am Ende noch immer 15:16 (Z. 21–22). Was sagt das über die erzählte Zeit? Und was hat sich in dieser „stehenden“ Zeit trotzdem verändert?</p>
+  <textarea class="linien" rows="5" aria-label="Zeitgestaltung"></textarea>
+  <div class="muster" data-muster><p><b>Musterlösung:</b> Erzählt wird nur ein kurzer Ausschnitt, ungefähr die Halbzeitpause eines Spiels – eine kurze erzählte Zeit, wie typisch für Kurzgeschichten. Die Zeit läuft chronologisch, nur Z. 7–9 blickt zurück. Der Spielstand hat sich nicht verändert, wohl aber die Beziehung zwischen Jana und Kim: Aus Konkurrentinnen werden Verbündete. Die stehende Anzeige zeigt: Das Wichtige passiert nicht auf dem Spielfeld, sondern in Jana.</p></div>
+ </div>
+
+ <div class="op-samen karte buch">
+  <h3>Jetzt im Buch: „Eifersucht“ (S. 138)</h3>
+  <ol>
+   <li>Weise vier Merkmale einer Kurzgeschichte mit Zeile nach.</li>
+   <li>Bestimme den Wendepunkt und erkläre, was sich dort für die Hauptfigur ändert.</li>
+   <li>Gibt es ein Leitmotiv? Was kehrt wieder, und wofür steht es?</li>
+   <li>Vergleiche mit „Halbzeit“: Wie gehen die Figuren mit ihrer Eifersucht um?</li>
+  </ol>
+  <textarea class="linien" rows="8" aria-label="Notizen zu Eifersucht"></textarea>
+ </div>
+ <div class="merke op-samen">
+  <h3>Plateau erreicht?</h3>
+  <p>Du kannst Merkmale mit Zeile belegen, Wendepunkt und Leitmotiv erklären und die Zeitgestaltung beschreiben? Dann bist du bereit für die Klassenarbeit. Tipp: Exportiere die Seite mit deinen Antworten als PDF nach GoodNotes.</p>
+ </div>
+</section>
+</main>
+<!-- ===== Stunden-Navigation v1 ===== -->
+<nav class="sn-nav noprint gn-noexport" aria-label="Stunden-Navigation">
+<p class="sn-t">Alle Stunden</p>
+<ol class="sn-liste"><li><a href="#start" data-sn-tab="start">Start</a></li><li><a href="#tiny" data-sn-tab="tiny">Tiny Tales</a></li><li><a href="#figuren" data-sn-tab="figuren">Schauplatz &amp; Figuren</a></li><li><a href="#zeit" data-sn-tab="zeit">Handlung &amp; Zeit</a></li><li><a href="#gespraech" data-sn-tab="gespraech">Literarisches Gespräch</a></li><li><a href="#wende" data-sn-tab="wende">Wendepunkt &amp; Leitmotiv</a></li><li><a href="#merkmale" data-sn-tab="merkmale">Merkmale</a></li><li><a href="#test" data-sn-tab="test">Testet euch!</a></li></ol>
+<a class="sn-hoch" href="#">↑ nach oben</a>
+</nav>
+<style>
+.sn-nav{margin:3rem auto 1.5rem;max-width:48rem;padding:1.2rem 1rem 1rem;border-top:3px solid var(--fa,#5B6B8C);font-family:Assistant,Arial,sans-serif;font-size:1rem;line-height:1.4;clear:both}
+.sn-t{margin:0 0 .6rem;font-weight:700;font-size:1.2rem;color:var(--fa,#3d4a66)}
+.sn-t2{margin:1.2rem 0 .5rem;font-weight:700;font-size:1rem;color:var(--fa,#3d4a66)}
+.sn-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.45rem}
+.sn-liste a{display:block;padding:.55rem .8rem;background:var(--fa-hell,#EEF1F7);color:var(--fa,#3d4a66);text-decoration:none;font-weight:700;border-left:4px solid transparent}
+.sn-liste a:hover,.sn-liste a:focus-visible{border-left-color:var(--fa,#3d4a66)}
+.sn-liste a[aria-current]{background:var(--fa,#3d4a66);color:#fff}
+.sn-liste small{display:block;font-weight:400;font-size:.9rem;opacity:.85}
+.sn-hoch{display:inline-block;margin-top:1rem;color:var(--fa,#3d4a66);font-weight:700;text-decoration:none}
+@media print{.sn-nav{display:none!important}}
+</style>
+<script>
+(function(){var N=document.querySelector('.sn-nav');if(!N)return;
+ function markiere(id){[].forEach.call(N.querySelectorAll('[data-sn-tab]'),function(a){if(a.getAttribute('data-sn-tab')===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+ var tabs=document.querySelector('nav.tabs');
+ if(tabs){tabs.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)markiere(b.getAttribute('data-go'))});
+  var akt=tabs.querySelector('[data-go][aria-selected="true"],[data-go].on,[data-go].aktiv,[data-go].active');markiere(akt?akt.getAttribute('data-go'):(tabs.querySelector('[data-go]')||{getAttribute:function(){return''}}).getAttribute('data-go'))}
+ N.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;
+  if(a.hasAttribute('data-sn-tab')){var t=tabs&&tabs.querySelector('[data-go="'+a.getAttribute('data-sn-tab')+'"]');if(!t)return;e.preventDefault();t.click();markiere(a.getAttribute('data-sn-tab'));
+   var ziel=document.getElementById(a.getAttribute('data-sn-tab'));var y=ziel&&!ziel.hidden&&ziel.offsetParent?ziel.getBoundingClientRect().top+pageYOffset-tabs.offsetHeight-8:0;window.scrollTo(0,Math.max(0,y))}
+  else if(a.classList.contains('sn-hoch')){e.preventDefault();window.scrollTo(0,0)}});
+})();
+/* Breiten-Schutz v1: nichts darf breiter als der Bildschirm sein, sonst springt die gezoomte Ansicht beim Verschieben.
+   Läuft nur beim Laden und bei echter Breitenänderung (nie beim Scrollen oder Pinch-Zoomen). */
+(function(){var R=document.documentElement,breite=0;
+ function ungezoomt(){return !window.visualViewport||visualViewport.scale<1.05}
+ function pass(){var W=R.clientWidth;if(R.scrollWidth<=W+1)return;
+  [].forEach.call(document.body.querySelectorAll('*'),function(e){if(e.closest('.qri-knopf,.qri-gross'))return;var b=e.getBoundingClientRect();if(b.right<=W+1||!b.width)return;
+   for(var x=e.parentElement;x&&x!==document.body;x=x.parentElement){var o=getComputedStyle(x).overflowX;if(o==='auto'||o==='scroll'||o==='hidden')return}
+   var p=e.parentElement&&getComputedStyle(e.parentElement).display;if(p&&/grid|flex/.test(p))e.style.minWidth='0';
+   if(/^(TABLE|PRE)$/.test(e.tagName)&&!e.parentElement.classList.contains('bs-rolle')){var w=document.createElement('div');w.className='bs-rolle';w.style.cssText='overflow-x:auto;max-width:100%';e.parentNode.insertBefore(w,e);w.appendChild(e)}
+   if(/^(IMG|SVG|VIDEO|CANVAS|IFRAME)$/i.test(e.tagName)){e.style.maxWidth='100%';e.style.height='auto'}})}
+ function los(){if(!ungezoomt())return;breite=innerWidth;pass();pass()}
+ if(document.readyState==='complete')setTimeout(los,60);else addEventListener('load',function(){setTimeout(los,60)});
+ var t;addEventListener('resize',function(){if(Math.abs(innerWidth-breite)<2||!ungezoomt())return;clearTimeout(t);t=setTimeout(los,300)})})();
+</script>
+<!-- ===== Ende Stunden-Navigation v1 ===== -->
+
+<div class="wrapgn" style="max-width:48rem;margin:0 auto;padding:0 18px">
+<!-- ===== GoodNotes-Export v1 (Button + Hinweis) ===== -->
+<div class="gn-bar gn-noexport">
+ <button type="button" id="gn-btn" class="gn-btn">PDF für GoodNotes</button>
+ <button type="button" id="gn-share" class="gn-btn" hidden>Teilen → GoodNotes</button>
+ <span id="gn-msg" class="gn-msg" role="status"></span>
+</div>
+<style>
+.gn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:28px 0}
+.gn-btn{font:700 15px/1 system-ui,sans-serif;padding:12px 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.gn-btn[disabled]{opacity:.5;cursor:wait}
+.gn-msg{font-size:.9rem;opacity:.8}
+.gn-mirror{display:none;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.8em;padding:4px 2px;border-bottom:1px solid #888;font:inherit;color:inherit}
+@media print{
+ .gn-noexport{display:none!important}
+ textarea,select,input:not([type=checkbox]):not([type=radio]){display:none!important}
+ .gn-mirror{display:block!important}
+}
+</style>
+<script>
+/* GoodNotes-Export v1: Eintragungen -> A4-PDF -> Teilen (iPad: GoodNotes) | Download | Drucken */
+(function(){
+ var LIBS=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+           'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+ var nl=(document.documentElement.lang||'').slice(0,2)==='nl';
+ var T=nl?{btn:'PDF voor GoodNotes',busy:'PDF wordt gemaakt …',share:'Delen → GoodNotes',ready:'PDF klaar: tik op „Delen“ en kies GoodNotes.',dl:'PDF gedownload: open het en kies Delen → GoodNotes.',print:'Geen internet: kies in het afdrukvenster Delen → GoodNotes.'}
+          :{btn:'PDF für GoodNotes',busy:'PDF wird erstellt …',share:'Teilen → GoodNotes',ready:'PDF fertig: Auf „Teilen“ tippen und GoodNotes wählen.',dl:'PDF heruntergeladen: öffnen und Teilen → GoodNotes wählen.',print:'Kein Internet: im Druckfenster Teilen → GoodNotes wählen.'};
+ var btn=document.getElementById('gn-btn'),sbtn=document.getElementById('gn-share'),msg=document.getElementById('gn-msg');
+ btn.textContent=T.btn;sbtn.textContent=T.share;
+ function say(t){msg.textContent=t}
+ function load(src){return new Promise(function(ok,no){if(document.querySelector('script[src="'+src+'"]')&&(window.html2canvas&&src.indexOf('html2canvas')>-1||window.jspdf&&src.indexOf('jspdf')>-1))return ok();
+  var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+ // 1) Eingaben ins DOM schreiben (Spiegel-Divs), damit nichts abgeschnitten wird oder verloren geht
+ function sync(){[].forEach.call(document.querySelectorAll('textarea,input,select'),function(el){
+  if(el.closest('.gn-noexport'))return;var t=(el.type||'').toLowerCase();
+  if(t==='checkbox'||t==='radio'){el.checked?el.setAttribute('checked',''):el.removeAttribute('checked');return}
+  if(/^(button|submit|reset|file|hidden|range|color|image)$/.test(t))return;
+  var v=el.tagName==='SELECT'?((el.options[el.selectedIndex]||{}).text||''):el.value;
+  if(el.tagName==='TEXTAREA')el.textContent=el.value;else if(el.tagName==='INPUT')el.setAttribute('value',el.value);
+  var m=el.nextElementSibling;if(!m||!m.classList.contains('gn-mirror')){m=document.createElement('div');m.className='gn-mirror';el.parentNode.insertBefore(m,el.nextSibling)}
+  m.textContent=v||'\u00a0'})}
+ window.addEventListener('beforeprint',sync);
+ // 2) CSS einsammeln (Bildschirm + Druckregeln), damit der Export wie die Druckfassung aussieht
+ function css(withScreen){var out='';[].forEach.call(document.styleSheets,function(sh){var r;try{r=sh.cssRules}catch(e){return}
+  [].forEach.call(r,function(x){if(x.media&&x.cssRules){var mt=x.media.mediaText;if(/print/.test(mt))[].forEach.call(x.cssRules,function(y){out+=y.cssText+'\n'});else if(withScreen&&matchMedia(mt).matches)out+=x.cssText+'\n'}
+   else if(withScreen)out+=x.cssText+'\n'})});return out}
+ function svgCss(){var out='';function add(y){if(!y.selectorText)return;var sel=y.selectorText.split(',').map(function(x){x=x.trim();
+   return 'svg:root '+x+(/^[.\[:]/.test(x)?',svg:root'+x:'')}).join(',');out+=sel+'{'+y.style.cssText+'}\n'}
+  [].forEach.call(document.styleSheets,function(sh){var r;try{r=sh.cssRules}catch(e){return}
+   [].forEach.call(r,function(x){if(x.media&&x.cssRules){if(!/print/.test(x.media.mediaText))return}else return add(x)})});
+  [].forEach.call(document.styleSheets,function(sh){var r;try{r=sh.cssRules}catch(e){return}
+   [].forEach.call(r,function(x){if(x.media&&x.cssRules&&/print/.test(x.media.mediaText))[].forEach.call(x.cssRules,add)})});
+  return out+'svg:root *{animation:none!important;transition:none!important}'}
+ var LOOK='\n.gn-mirror{display:block!important}textarea,select,input:not([type=checkbox]):not([type=radio]){display:none!important}.gn-noexport{display:none!important}*,*:before,*:after{animation:none!important;transition:none!important}';
+ function look(on){var st=document.getElementById('gn-look');if(on&&!st){st=document.createElement('style');st.id='gn-look';st.textContent=css(false)+LOOK;document.head.appendChild(st)}
+  if(!on&&st)st.remove()}
+ function prep(doc){
+  // Kästchen ersetzen (html2canvas scheitert an gestylten :checked-Pseudoelementen)
+  [].forEach.call(doc.querySelectorAll('input[type=checkbox],input[type=radio]'),function(i){var cs=doc.defaultView.getComputedStyle(i),
+   w=Math.max(16,parseFloat(cs.width)||16),h=Math.max(16,parseFloat(cs.height)||16),b=doc.createElement('span');
+   b.textContent=i.checked?(i.type==='radio'?'\u25CF':'\u2713'):'';
+   b.style.cssText='display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:'+w+'px;height:'+h+'px;border:2px solid #333;background:#fff;color:#111;font:700 '+Math.round(h*0.62)+'px/1 system-ui,sans-serif;position:relative;z-index:1;border-radius:'+(i.type==='radio'?'50%':cs.borderRadius)+';margin:'+cs.margin+';vertical-align:middle';
+   i.parentNode.replaceChild(b,i)});
+  var defs=[].map.call(doc.querySelectorAll('svg defs'),function(d){return d.outerHTML}).join(''),sc=svgCss(),win=doc.defaultView;
+  [].forEach.call(doc.querySelectorAll('svg'),function(s){if(s.querySelector('use')&&!s.querySelector('defs'))s.insertAdjacentHTML('afterbegin',defs);
+   s.style.color=win.getComputedStyle(s).color;
+   var c=doc.createElementNS('http://www.w3.org/2000/svg','style');c.textContent=sc;s.insertBefore(c,s.firstChild)})}
+ // 3) Seitenumbruch an einer leeren Bildzeile suchen (nicht mitten durch Text)
+ function cut(ctx,w,y0,minY){for(var tol=0;tol<2;tol++)for(var y=y0;y>minY;y--){var d=ctx.getImageData(0,y,w,1).data,n=0;
+  for(var i=0;i<d.length;i+=12){if(Math.abs(d[i]-d[0])+Math.abs(d[i+1]-d[1])+Math.abs(d[i+2]-d[2])>30&&++n>tol*12)break}
+  if(n<=tol*12)return y}return y0}
+ function fname(){var n=document.querySelector('[data-gn-name],[data-k=naam],[name=naam],[name=name],#naam,#name');
+  var s=(document.title||'werkblad')+(n&&n.value?' - '+n.value:'');return s.replace(/[\u2013\u2014]/g,'-').replace(/[\\\/:*?"<>|]+/g,'').trim()+'.pdf'}
+ var file=null;
+ function deliver(){if(navigator.canShare&&navigator.canShare({files:[file]})){
+   navigator.share({files:[file],title:file.name}).then(function(){say('')}).catch(function(e){if(e&&e.name==='AbortError')return;sbtn.hidden=false;say(T.ready)});return}
+  var a=document.createElement('a'),u=URL.createObjectURL(file);a.href=u;a.download=file.name;a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},4000);say(T.dl)}
+ sbtn.onclick=deliver;
+ var sy=0;btn.onclick=function(){btn.disabled=true;sbtn.hidden=true;say(T.busy);sync();
+  Promise.all([load(LIBS[0]),load(LIBS[1])]).then(function(){
+   sy=window.scrollY;look(true);window.scrollTo(0,0);
+   var W=document.body.scrollWidth,est=document.body.scrollHeight,sc=Math.min(2,Math.sqrt(14e6/(W*est)));
+   return html2canvas(document.body,{scale:sc,scrollX:0,scrollY:0,backgroundColor:'#ffffff',onclone:prep,
+    ignoreElements:function(e){return e.classList&&e.classList.contains('gn-noexport')}})
+  }).then(function(cv){look(false);window.scrollTo(0,sy);
+   var J=window.jspdf.jsPDF,pdf=new J({unit:'mm',format:'a4'}),M=10,cw=190,ph=277,k=cv.width/cw,pp=Math.floor(ph*k),
+       ctx=cv.getContext('2d',{willReadFrequently:true}),y=0,first=true;
+   while(y<cv.height-4){var end=Math.min(y+pp,cv.height);if(end<cv.height)end=cut(ctx,cv.width,end,y+pp*0.7);
+    var h=end-y,c=document.createElement('canvas');c.width=cv.width;c.height=h;c.getContext('2d').drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+    if(!first)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',M,M,cw,h/k);first=false;y=end}
+   file=new File([pdf.output('blob')],fname(),{type:'application/pdf'});deliver();
+  }).catch(function(e){look(false);console.warn('GoodNotes-Export:',e);say(T.print);setTimeout(function(){window.print()},300)})
+  .then(function(){btn.disabled=false})};
+})();
+</script>
+<!-- ===== Ende GoodNotes-Export ===== -->
+
+</div>
+<footer class="klein" style="max-width:48rem;margin:0 auto;padding:10px 18px 40px">Doodles und Übungstexte („Halbzeit“, Tiny Tales): eigene Texte und Zeichnungen. Buchtexte: Deutschbuch 8, differenzierende Ausgabe, S. 126–138 – bitte im Buch lesen.</footer>
+<!-- ===== Oplossing-knop v1: „Toon oplossing“ erscheint 60 s nach dem ersten Sichtbarwerden einer Übung ===== -->
+<style>
+.opl-knop{margin-left:8px;opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .4s ease}
+.opl-knop.opl-in{opacity:1;transform:none}
+.opl-knop[hidden]{display:none}
+.opl-paneel{margin:10px 0 0;padding:10px 14px;border-left:4px solid var(--fa2,#E05A00);background:var(--fa-hell,#fff4ea);font-size:.95em}
+.opl-paneel h4{margin:0 0 6px;color:var(--fa,#5B6B8C);font-size:1em}
+.opl-paneel ol{margin:0;padding-left:1.4em}.opl-paneel li{margin:3px 0}
+.opl-paneel .opl-v{color:#605f5f}.opl-paneel b{color:#1b2a4a}.opl-paneel .opl-ook{font-size:.9em;color:#605f5f}
+@media (prefers-color-scheme:dark){.opl-paneel{background:#2a2418}.opl-paneel b{color:#f1e6d6}.opl-paneel .opl-v,.opl-paneel .opl-ook{color:#c9ccd3}.opl-paneel h4{color:#9db5ff}}
+@media print{.opl-knop{display:none!important}}
+html.still .opl-knop{transition:none}
+</style>
+<script>
+(function(){
+ var WACHT=60000, KEY='opl-v1:'+location.pathname, open={};
+ try{open=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ function bewaar(){try{localStorage.setItem(KEY,JSON.stringify(open))}catch(e){}}
+ function clean(t){return (t||'').replace(/\s+/g,' ').trim()}
+ function q(s){return clean(s).replace(/^[„“”"']+|[„“”"']+$/g,'')}
+ function vraag(el,i){var tr=el.closest('tr'),lb=el.closest('label');
+  if(tr&&tr.cells&&tr.cells[0]&&!tr.cells[0].contains(el))return clean(tr.cells[0].textContent);
+  if(lb){var c=lb.cloneNode(true);[].forEach.call(c.querySelectorAll('input,select,textarea'),function(x){x.remove()});return clean(c.textContent)}
+  return String(i+1)}
+ function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+ function inhoud(kind,pre){var li=[];
+  if(kind==='sel'||kind==='txt'){[].forEach.call(document.querySelectorAll('[id^="'+pre+'"]'),function(el,i){
+    if(el.tagName==='LABEL'||!/^(SELECT|INPUT|TEXTAREA)$/.test(el.tagName)||!new RegExp('^'+pre+'\\d+$').test(el.id))return;
+    var a=[];if(kind==='sel')a=[el.dataset.sol];else{try{JSON.parse(el.dataset.sols).forEach(function(s){s=q(s);if(a.map(function(x){return x.toLowerCase()}).indexOf(s.toLowerCase())<0)a.push(s)})}catch(e){}}
+    li.push('<li><span class="opl-v">'+esc(vraag(el,i))+'</span> → <b>'+esc(a[0]||'')+'</b>'+(a.length>1?' <span class="opl-ook">(auch richtig: '+esc(a.slice(1).join(' / '))+')</span>':'')+'</li>')})}
+  if(kind==='radio'){var seen={};[].forEach.call(document.querySelectorAll('input[type=radio][name^="'+pre+'"]'),function(r){
+    if(seen[r.name])return;seen[r.name]=1;var goed=document.querySelector('input[name="'+r.name+'"][value="'+r.dataset.sol+'"]'),
+    t=goed&&goed.closest('label')?clean(goed.closest('label').textContent):r.dataset.sol;
+    li.push('<li><span class="opl-v">'+esc(vraag(r,li.length))+'</span> → <b>'+esc(t)+'</b></li>')})}
+  return '<h4>Lösung</h4><ol>'+li.join('')+'</ol>'}
+ function maak(b){var p=b.dataset.check.split(':'),kind=p[0],pre=p[1];if(!pre||b.dataset.opl)return;b.dataset.opl='1';
+  var k=document.createElement('button');k.type='button';k.className=(b.className||'btn')+' opl-knop gn-noexport';k.textContent='Lösung zeigen';k.hidden=true;k.setAttribute('aria-expanded','false');
+  b.insertAdjacentElement('afterend',k);
+  var paneel=document.createElement('div');paneel.className='opl-paneel';paneel.hidden=true;paneel.id='opl-'+pre;k.setAttribute('aria-controls',paneel.id);
+  (b.closest('.row')||b.parentNode).insertAdjacentElement('afterend',paneel);
+  function toon(){k.hidden=false;requestAnimationFrame(function(){k.classList.add('opl-in')})}
+  k.onclick=function(){var aan=paneel.hidden;if(aan)paneel.innerHTML=inhoud(kind,pre);paneel.hidden=!aan;k.setAttribute('aria-expanded',String(aan));k.textContent=aan?'Lösung verbergen':'Lösung zeigen'};
+  if(open[pre]){toon();return}
+  var kaart=b.closest('.card')||b.parentNode,t=null;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!t){t=setTimeout(function(){open[pre]=1;bewaar();toon()},WACHT);io.disconnect()}})},{threshold:.25});
+  io.observe(kaart)}
+ function go(){[].forEach.call(document.querySelectorAll('[data-check]'),maak)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
+
+<script>// Doodle-FX: Takt streuen, Parallaxe, Schalter <button data-fx aria-pressed="true">Bewegung</button>
+var FX=(function(){var R=document.documentElement,KEY='uw-still',ex=null,mq=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+try{ex=localStorage.getItem(KEY)}catch(e){}
+var still=ex==='1'||(ex!=='0'&&!!(mq&&mq.matches)),mx=0,my=0,raf=0;
+function scenes(){[].forEach.call(document.querySelectorAll('svg.scene'),function(s){s.style.setProperty('--mx',still?0:mx.toFixed(3));s.style.setProperty('--my',still?0:my.toFixed(3))})}
+function apply(){R.classList.toggle('still',still);[].forEach.call(document.querySelectorAll('[data-fx]'),function(b){b.setAttribute('aria-pressed',String(!still))});scenes()}
+function set(v){still=!!v;try{localStorage.setItem(KEY,still?'1':'0')}catch(e){}apply()}
+function seed(root){if(!root||!root.querySelectorAll)return;var us=root.tagName==='use'?[root]:[].slice.call(root.querySelectorAll('use'));
+ us.forEach(function(u){if(u.closest('defs')||u.style.getPropertyValue('--fxd'))return;u.style.setProperty('--fxd',(-Math.random()*9).toFixed(2)+'s')})}
+function go(){seed(document.body);var q=[],t=0;
+ new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType===1)q.push(n)})});if(!t)t=requestAnimationFrame(function(){t=0;var a=q;q=[];a.forEach(seed)})}).observe(document.body,{childList:true,subtree:true});
+ apply();
+ function move(x,y){mx=Math.max(-1,Math.min(1,x));my=Math.max(-1,Math.min(1,y));if(!raf&&!still)raf=requestAnimationFrame(function(){raf=0;scenes()})}
+ addEventListener('pointermove',function(e){move(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)},{passive:true});
+ if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=='function')addEventListener('deviceorientation',function(e){if(e.gamma!=null)move(e.gamma/25,(e.beta||0)/50-0.6)},{passive:true});
+ document.addEventListener('click',function(e){if(e.target.closest('[data-fx]'))set(!still)})}
+if(document.body)go();else document.addEventListener('DOMContentLoaded',go);return {still:function(){return still},set:set}})();
+</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* Tabs: ein Kapitel sichtbar */
+const tabs=$$('nav.tabs [data-go]');
+function zeige(id){if(!document.getElementById(id))id='start';$$('section.les').forEach(s=>s.hidden=s.id!==id);tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.go===id)));try{localStorage.setItem('kg8-tab',id)}catch(e){}}
+tabs.forEach(b=>b.addEventListener('click',e=>{if(window.ZOOM&&!ZOOM.darf(e))return;zeige(b.dataset.go);const m=$('main');if(m)scrollTo({top:m.offsetTop-60})}));
+let start='start';try{start=localStorage.getItem('kg8-tab')||'start'}catch(e){}zeige(start);
+/* Datum vorbelegen */
+const d=$('#ka-datum');if(d&&!d.value){const t=new Date(),p=n=>String(n).padStart(2,'0');d.value=t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate())}
+/* Prüfen (Auswahl + Radio): grün = richtig, Amber = nochmal */
+function fb(b,ok,n){let f=b.parentNode.querySelector('.fb');if(!f){f=document.createElement('span');f.className='fb gn-noexport';b.parentNode.appendChild(f)}
+ f.textContent=ok===n?'✓ Alles richtig!':ok+' von '+n+' richtig – schau dir die markierten noch einmal an.';f.className='fb gn-noexport '+(ok===n?'gut':'amber')}
+$$('[data-check]').forEach(b=>b.addEventListener('click',()=>{const [art,pre]=b.dataset.check.split(':');let ok=0,n=0;
+ if(art==='sel')$$('select[id^="'+pre+'"]').filter(s=>new RegExp('^'+pre+'\\d+$').test(s.id)).forEach(s=>{n++;const r=s.value===s.dataset.sol;if(r)ok++;s.classList.toggle('ok',r);s.classList.toggle('fast',!r)});
+ if(art==='radio'){const namen=[...new Set($$('input[type=radio][name^="'+pre+'"]').map(i=>i.name))];namen.forEach(nm=>{n++;const g=$('input[name="'+nm+'"]:checked'),li=$('input[name="'+nm+'"]').closest('li');const r=!!g&&g.value===g.dataset.sol;if(r)ok++;li.classList.toggle('ok',r);li.classList.toggle('fast',!r)})}
+ fb(b,ok,n)}));
+/* Musterlösungen offener Aufgaben: Knopf erst 60 s nach dem ersten Sichtbarwerden */
+let offen={};try{offen=JSON.parse(localStorage.getItem('kg8-muster')||'{}')}catch(e){}
+$$('[data-muster]').forEach((m,i)=>{const inner=m.innerHTML;m.innerHTML='';
+ const k=document.createElement('button');k.type='button';k.className='btn m-knopf gn-noexport';k.textContent='Lösung zeigen';k.hidden=true;
+ const w=document.createElement('span');w.className='m-warte gn-noexport';w.textContent='Erst selbst schreiben – der Lösungsknopf erscheint nach einer Minute.';
+ const t=document.createElement('div');t.className='m-text';t.innerHTML=inner;t.hidden=true;m.append(k,w,t);
+ const auf=()=>{k.hidden=false;w.remove()};
+ k.onclick=()=>{t.hidden=!t.hidden;k.textContent=t.hidden?'Lösung zeigen':'Lösung verbergen'};
+ if(offen[i]){auf();return}
+ let tm=0;const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting&&!tm){tm=setTimeout(()=>{offen[i]=1;try{localStorage.setItem('kg8-muster',JSON.stringify(offen))}catch(e){}auf()},60000);io.disconnect()}})},{threshold:.2});io.observe(m)});
+/* Zeichenzähler Tiny Tale */
+const e=$('#eigen'),z=$('#zz');if(e)e.addEventListener('input',()=>{const n=[...e.value].length;z.textContent=n;z.parentNode.classList.toggle('zuviel',n>140)});
+}
+</script>
+<!-- ===== QR-Icon v1 ===== -->
+<button type="button" class="qri-knopf gn-noexport" aria-label="QR-Code vergrößern" aria-expanded="false" aria-controls="qri-gross" style="--qri:#7A5236"><svg class="qri-mini" viewBox="0 0 39 39" shape-rendering="crispEdges" aria-hidden="true"><rect width="39" height="39" fill="#fff"/><path fill="#7A5236" d="M1 1h7v1h-7zM10 1h1v1h-1zM15 1h1v1h-1zM20 1h1v1h-1zM24 1h1v1h-1zM29 1h1v1h-1zM31 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM10 2h3v1h-3zM16 2h2v1h-2zM23 2h1v1h-1zM25 2h1v1h-1zM27 2h2v1h-2zM31 2h1v1h-1zM37 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM16 3h2v1h-2zM20 3h1v1h-1zM22 3h1v1h-1zM27 3h1v1h-1zM31 3h1v1h-1zM33 3h3v1h-3zM37 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM18 4h2v1h-2zM23 4h1v1h-1zM25 4h3v1h-3zM31 4h1v1h-1zM33 4h3v1h-3zM37 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h4v1h-4zM14 5h2v1h-2zM19 5h4v1h-4zM24 5h2v1h-2zM27 5h1v1h-1zM29 5h1v1h-1zM31 5h1v1h-1zM33 5h3v1h-3zM37 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM18 6h1v1h-1zM22 6h2v1h-2zM25 6h4v1h-4zM31 6h1v1h-1zM37 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h1v1h-1zM31 7h7v1h-7zM9 8h2v1h-2zM12 8h1v1h-1zM14 8h2v1h-2zM17 8h1v1h-1zM19 8h1v1h-1zM21 8h5v1h-5zM27 8h3v1h-3zM1 9h1v1h-1zM3 9h5v1h-5zM11 9h1v1h-1zM18 9h4v1h-4zM23 9h1v1h-1zM26 9h4v1h-4zM31 9h5v1h-5zM1 10h1v1h-1zM6 10h1v1h-1zM8 10h7v1h-7zM16 10h3v1h-3zM20 10h1v1h-1zM24 10h1v1h-1zM29 10h1v1h-1zM32 10h1v1h-1zM34 10h3v1h-3zM1 11h3v1h-3zM7 11h1v1h-1zM10 11h2v1h-2zM14 11h1v1h-1zM18 11h1v1h-1zM22 11h1v1h-1zM25 11h2v1h-2zM28 11h1v1h-1zM31 11h2v1h-2zM36 11h2v1h-2zM2 12h2v1h-2zM5 12h2v1h-2zM12 12h2v1h-2zM15 12h1v1h-1zM17 12h1v1h-1zM22 12h2v1h-2zM25 12h1v1h-1zM32 12h2v1h-2zM37 12h1v1h-1zM1 13h2v1h-2zM4 13h5v1h-5zM10 13h3v1h-3zM18 13h1v1h-1zM20 13h1v1h-1zM23 13h4v1h-4zM28 13h1v1h-1zM30 13h4v1h-4zM35 13h3v1h-3zM1 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM11 14h4v1h-4zM18 14h1v1h-1zM20 14h2v1h-2zM24 14h1v1h-1zM29 14h1v1h-1zM32 14h1v1h-1zM1 15h2v1h-2zM6 15h2v1h-2zM15 15h2v1h-2zM19 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM27 15h2v1h-2zM30 15h5v1h-5zM36 15h2v1h-2zM3 16h2v1h-2zM9 16h1v1h-1zM11 16h2v1h-2zM17 16h1v1h-1zM21 16h2v1h-2zM27 16h1v1h-1zM29 16h1v1h-1zM31 16h3v1h-3zM5 17h1v1h-1zM7 17h1v1h-1zM11 17h2v1h-2zM17 17h3v1h-3zM21 17h1v1h-1zM25 17h3v1h-3zM29 17h3v1h-3zM33 17h1v1h-1zM35 17h1v1h-1zM37 17h1v1h-1zM3 18h2v1h-2zM8 18h4v1h-4zM16 18h1v1h-1zM19 18h2v1h-2zM24 18h1v1h-1zM26 18h2v1h-2zM29 18h1v1h-1zM36 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h3v1h-3zM13 19h2v1h-2zM16 19h4v1h-4zM23 19h1v1h-1zM26 19h4v1h-4zM31 19h1v1h-1zM34 19h4v1h-4zM1 20h2v1h-2zM4 20h1v1h-1zM9 20h3v1h-3zM13 20h4v1h-4zM21 20h5v1h-5zM28 20h4v1h-4zM33 20h1v1h-1zM37 20h1v1h-1zM1 21h2v1h-2zM4 21h2v1h-2zM7 21h6v1h-6zM14 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM26 21h3v1h-3zM30 21h2v1h-2zM33 21h3v1h-3zM1 22h2v1h-2zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h3v1h-3zM13 22h1v1h-1zM17 22h5v1h-5zM24 22h1v1h-1zM29 22h2v1h-2zM34 22h1v1h-1zM36 22h1v1h-1zM1 23h1v1h-1zM3 23h1v1h-1zM5 23h1v1h-1zM7 23h2v1h-2zM10 23h1v1h-1zM13 23h2v1h-2zM16 23h3v1h-3zM22 23h2v1h-2zM25 23h2v1h-2zM28 23h7v1h-7zM36 23h2v1h-2zM2 24h1v1h-1zM5 24h2v1h-2zM9 24h1v1h-1zM11 24h1v1h-1zM13 24h5v1h-5zM22 24h2v1h-2zM25 24h1v1h-1zM27 24h2v1h-2zM30 24h4v1h-4zM37 24h1v1h-1zM4 25h1v1h-1zM6 25h2v1h-2zM9 25h1v1h-1zM12 25h3v1h-3zM16 25h1v1h-1zM19 25h2v1h-2zM24 25h6v1h-6zM31 25h3v1h-3zM35 25h1v1h-1zM37 25h1v1h-1zM1 26h1v1h-1zM4 26h2v1h-2zM8 26h5v1h-5zM16 26h2v1h-2zM19 26h3v1h-3zM23 26h2v1h-2zM29 26h1v1h-1zM34 26h1v1h-1zM1 27h1v1h-1zM4 27h2v1h-2zM7 27h1v1h-1zM11 27h5v1h-5zM21 27h1v1h-1zM23 27h1v1h-1zM26 27h7v1h-7zM36 27h2v1h-2zM1 28h1v1h-1zM5 28h1v1h-1zM8 28h1v1h-1zM11 28h2v1h-2zM14 28h2v1h-2zM17 28h1v1h-1zM22 28h2v1h-2zM25 28h1v1h-1zM27 28h1v1h-1zM30 28h1v1h-1zM32 28h2v1h-2zM36 28h1v1h-1zM1 29h1v1h-1zM5 29h3v1h-3zM9 29h1v1h-1zM11 29h5v1h-5zM18 29h1v1h-1zM23 29h5v1h-5zM29 29h5v1h-5zM35 29h2v1h-2zM9 30h1v1h-1zM11 30h4v1h-4zM17 30h8v1h-8zM28 30h2v1h-2zM33 30h2v1h-2zM36 30h1v1h-1zM1 31h7v1h-7zM11 31h1v1h-1zM14 31h3v1h-3zM18 31h1v1h-1zM21 31h1v1h-1zM25 31h2v1h-2zM29 31h1v1h-1zM31 31h1v1h-1zM33 31h1v1h-1zM35 31h3v1h-3zM1 32h1v1h-1zM7 32h1v1h-1zM9 32h1v1h-1zM11 32h2v1h-2zM15 32h6v1h-6zM22 32h2v1h-2zM27 32h1v1h-1zM29 32h1v1h-1zM33 32h2v1h-2zM36 32h1v1h-1zM1 33h1v1h-1zM3 33h3v1h-3zM7 33h1v1h-1zM9 33h2v1h-2zM12 33h1v1h-1zM14 33h1v1h-1zM16 33h2v1h-2zM21 33h1v1h-1zM25 33h9v1h-9zM35 33h2v1h-2zM1 34h1v1h-1zM3 34h3v1h-3zM7 34h1v1h-1zM9 34h1v1h-1zM14 34h3v1h-3zM18 34h3v1h-3zM22 34h3v1h-3zM26 34h1v1h-1zM28 34h1v1h-1zM30 34h2v1h-2zM33 34h1v1h-1zM37 34h1v1h-1zM1 35h1v1h-1zM3 35h3v1h-3zM7 35h1v1h-1zM9 35h6v1h-6zM16 35h2v1h-2zM19 35h1v1h-1zM21 35h1v1h-1zM25 35h1v1h-1zM29 35h1v1h-1zM34 35h1v1h-1zM36 35h2v1h-2zM1 36h1v1h-1zM7 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM15 36h2v1h-2zM20 36h4v1h-4zM25 36h1v1h-1zM27 36h4v1h-4zM33 36h2v1h-2zM37 36h1v1h-1zM1 37h7v1h-7zM9 37h3v1h-3zM15 37h4v1h-4zM23 37h2v1h-2zM26 37h2v1h-2zM30 37h2v1h-2zM33 37h5v1h-5z"/></svg></button>
+<div class="qri-gross gn-noexport" id="qri-gross" role="dialog" aria-modal="true" aria-label="QR-Code" hidden style="--qri:#7A5236">
+ <div class="qri-karte"><svg class="qri-big" viewBox="0 0 39 39" shape-rendering="crispEdges" aria-hidden="true"><rect width="39" height="39" fill="#fff"/><path fill="#7A5236" d="M1 1h7v1h-7zM10 1h1v1h-1zM15 1h1v1h-1zM20 1h1v1h-1zM24 1h1v1h-1zM29 1h1v1h-1zM31 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM10 2h3v1h-3zM16 2h2v1h-2zM23 2h1v1h-1zM25 2h1v1h-1zM27 2h2v1h-2zM31 2h1v1h-1zM37 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM16 3h2v1h-2zM20 3h1v1h-1zM22 3h1v1h-1zM27 3h1v1h-1zM31 3h1v1h-1zM33 3h3v1h-3zM37 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM18 4h2v1h-2zM23 4h1v1h-1zM25 4h3v1h-3zM31 4h1v1h-1zM33 4h3v1h-3zM37 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h4v1h-4zM14 5h2v1h-2zM19 5h4v1h-4zM24 5h2v1h-2zM27 5h1v1h-1zM29 5h1v1h-1zM31 5h1v1h-1zM33 5h3v1h-3zM37 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM18 6h1v1h-1zM22 6h2v1h-2zM25 6h4v1h-4zM31 6h1v1h-1zM37 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h1v1h-1zM31 7h7v1h-7zM9 8h2v1h-2zM12 8h1v1h-1zM14 8h2v1h-2zM17 8h1v1h-1zM19 8h1v1h-1zM21 8h5v1h-5zM27 8h3v1h-3zM1 9h1v1h-1zM3 9h5v1h-5zM11 9h1v1h-1zM18 9h4v1h-4zM23 9h1v1h-1zM26 9h4v1h-4zM31 9h5v1h-5zM1 10h1v1h-1zM6 10h1v1h-1zM8 10h7v1h-7zM16 10h3v1h-3zM20 10h1v1h-1zM24 10h1v1h-1zM29 10h1v1h-1zM32 10h1v1h-1zM34 10h3v1h-3zM1 11h3v1h-3zM7 11h1v1h-1zM10 11h2v1h-2zM14 11h1v1h-1zM18 11h1v1h-1zM22 11h1v1h-1zM25 11h2v1h-2zM28 11h1v1h-1zM31 11h2v1h-2zM36 11h2v1h-2zM2 12h2v1h-2zM5 12h2v1h-2zM12 12h2v1h-2zM15 12h1v1h-1zM17 12h1v1h-1zM22 12h2v1h-2zM25 12h1v1h-1zM32 12h2v1h-2zM37 12h1v1h-1zM1 13h2v1h-2zM4 13h5v1h-5zM10 13h3v1h-3zM18 13h1v1h-1zM20 13h1v1h-1zM23 13h4v1h-4zM28 13h1v1h-1zM30 13h4v1h-4zM35 13h3v1h-3zM1 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM11 14h4v1h-4zM18 14h1v1h-1zM20 14h2v1h-2zM24 14h1v1h-1zM29 14h1v1h-1zM32 14h1v1h-1zM1 15h2v1h-2zM6 15h2v1h-2zM15 15h2v1h-2zM19 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM27 15h2v1h-2zM30 15h5v1h-5zM36 15h2v1h-2zM3 16h2v1h-2zM9 16h1v1h-1zM11 16h2v1h-2zM17 16h1v1h-1zM21 16h2v1h-2zM27 16h1v1h-1zM29 16h1v1h-1zM31 16h3v1h-3zM5 17h1v1h-1zM7 17h1v1h-1zM11 17h2v1h-2zM17 17h3v1h-3zM21 17h1v1h-1zM25 17h3v1h-3zM29 17h3v1h-3zM33 17h1v1h-1zM35 17h1v1h-1zM37 17h1v1h-1zM3 18h2v1h-2zM8 18h4v1h-4zM16 18h1v1h-1zM19 18h2v1h-2zM24 18h1v1h-1zM26 18h2v1h-2zM29 18h1v1h-1zM36 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h3v1h-3zM13 19h2v1h-2zM16 19h4v1h-4zM23 19h1v1h-1zM26 19h4v1h-4zM31 19h1v1h-1zM34 19h4v1h-4zM1 20h2v1h-2zM4 20h1v1h-1zM9 20h3v1h-3zM13 20h4v1h-4zM21 20h5v1h-5zM28 20h4v1h-4zM33 20h1v1h-1zM37 20h1v1h-1zM1 21h2v1h-2zM4 21h2v1h-2zM7 21h6v1h-6zM14 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM21 21h1v1h-1zM26 21h3v1h-3zM30 21h2v1h-2zM33 21h3v1h-3zM1 22h2v1h-2zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h3v1h-3zM13 22h1v1h-1zM17 22h5v1h-5zM24 22h1v1h-1zM29 22h2v1h-2zM34 22h1v1h-1zM36 22h1v1h-1zM1 23h1v1h-1zM3 23h1v1h-1zM5 23h1v1h-1zM7 23h2v1h-2zM10 23h1v1h-1zM13 23h2v1h-2zM16 23h3v1h-3zM22 23h2v1h-2zM25 23h2v1h-2zM28 23h7v1h-7zM36 23h2v1h-2zM2 24h1v1h-1zM5 24h2v1h-2zM9 24h1v1h-1zM11 24h1v1h-1zM13 24h5v1h-5zM22 24h2v1h-2zM25 24h1v1h-1zM27 24h2v1h-2zM30 24h4v1h-4zM37 24h1v1h-1zM4 25h1v1h-1zM6 25h2v1h-2zM9 25h1v1h-1zM12 25h3v1h-3zM16 25h1v1h-1zM19 25h2v1h-2zM24 25h6v1h-6zM31 25h3v1h-3zM35 25h1v1h-1zM37 25h1v1h-1zM1 26h1v1h-1zM4 26h2v1h-2zM8 26h5v1h-5zM16 26h2v1h-2zM19 26h3v1h-3zM23 26h2v1h-2zM29 26h1v1h-1zM34 26h1v1h-1zM1 27h1v1h-1zM4 27h2v1h-2zM7 27h1v1h-1zM11 27h5v1h-5zM21 27h1v1h-1zM23 27h1v1h-1zM26 27h7v1h-7zM36 27h2v1h-2zM1 28h1v1h-1zM5 28h1v1h-1zM8 28h1v1h-1zM11 28h2v1h-2zM14 28h2v1h-2zM17 28h1v1h-1zM22 28h2v1h-2zM25 28h1v1h-1zM27 28h1v1h-1zM30 28h1v1h-1zM32 28h2v1h-2zM36 28h1v1h-1zM1 29h1v1h-1zM5 29h3v1h-3zM9 29h1v1h-1zM11 29h5v1h-5zM18 29h1v1h-1zM23 29h5v1h-5zM29 29h5v1h-5zM35 29h2v1h-2zM9 30h1v1h-1zM11 30h4v1h-4zM17 30h8v1h-8zM28 30h2v1h-2zM33 30h2v1h-2zM36 30h1v1h-1zM1 31h7v1h-7zM11 31h1v1h-1zM14 31h3v1h-3zM18 31h1v1h-1zM21 31h1v1h-1zM25 31h2v1h-2zM29 31h1v1h-1zM31 31h1v1h-1zM33 31h1v1h-1zM35 31h3v1h-3zM1 32h1v1h-1zM7 32h1v1h-1zM9 32h1v1h-1zM11 32h2v1h-2zM15 32h6v1h-6zM22 32h2v1h-2zM27 32h1v1h-1zM29 32h1v1h-1zM33 32h2v1h-2zM36 32h1v1h-1zM1 33h1v1h-1zM3 33h3v1h-3zM7 33h1v1h-1zM9 33h2v1h-2zM12 33h1v1h-1zM14 33h1v1h-1zM16 33h2v1h-2zM21 33h1v1h-1zM25 33h9v1h-9zM35 33h2v1h-2zM1 34h1v1h-1zM3 34h3v1h-3zM7 34h1v1h-1zM9 34h1v1h-1zM14 34h3v1h-3zM18 34h3v1h-3zM22 34h3v1h-3zM26 34h1v1h-1zM28 34h1v1h-1zM30 34h2v1h-2zM33 34h1v1h-1zM37 34h1v1h-1zM1 35h1v1h-1zM3 35h3v1h-3zM7 35h1v1h-1zM9 35h6v1h-6zM16 35h2v1h-2zM19 35h1v1h-1zM21 35h1v1h-1zM25 35h1v1h-1zM29 35h1v1h-1zM34 35h1v1h-1zM36 35h2v1h-2zM1 36h1v1h-1zM7 36h1v1h-1zM10 36h1v1h-1zM12 36h1v1h-1zM15 36h2v1h-2zM20 36h4v1h-4zM25 36h1v1h-1zM27 36h4v1h-4zM33 36h2v1h-2zM37 36h1v1h-1zM1 37h7v1h-7zM9 37h3v1h-3zM15 37h4v1h-4zM23 37h2v1h-2zM26 37h2v1h-2zM30 37h2v1h-2zM33 37h5v1h-5z"/></svg><p class="qri-t">Kurzgeschichten Klasse 8</p><p class="qri-s">Mit Tablet oder Handy scannen · online bis 11.01.2027</p><p class="qri-u">rawlander.github.io/schule/seiten/privat-8-de-kurzgeschichten-371d8269/</p>
+ <button type="button" class="qri-zu">Schließen</button></div>
+</div>
+<style>
+.qri-knopf{position:fixed;top:10px;right:10px;z-index:70;width:48px;height:48px;padding:4px;border:1.5px solid var(--qri);background:#fff;cursor:zoom-in;box-shadow:0 1px 4px rgba(0,0,0,.12);transition:transform .2s}
+.qri-knopf:hover,.qri-knopf:focus-visible{transform:scale(1.08)}.qri-knopf:focus-visible{outline:3px solid var(--qri);outline-offset:2px}
+.qri-mini{display:block;width:100%;height:100%}
+.qri-gross{position:fixed;inset:0;z-index:80;background:rgba(20,24,30,.62);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.qri-gross[hidden]{display:none}
+.qri-karte{background:#fff;padding:22px 22px 16px;text-align:center;max-width:min(92vw,560px);cursor:default;font-family:Assistant,Arial,sans-serif;animation:qriAuf .25s ease}
+.qri-big{display:block;width:min(78vw,68vh,480px);height:auto;margin:0 auto}
+.qri-t{margin:12px 0 2px;font-weight:700;font-size:20px;color:var(--qri)}.qri-s,.qri-u{margin:2px 0;color:#605f5f;font-size:15px}.qri-u{font-size:13px}
+.qri-zu{margin-top:12px;font:700 15px Assistant,Arial,sans-serif;border:0;background:var(--qri);color:#fff;padding:10px 22px;cursor:pointer}
+@keyframes qriAuf{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+html.still .qri-karte{animation:none}@media (prefers-reduced-motion:reduce){.qri-karte{animation:none}}
+body.qri-rand{padding-right:64px;box-sizing:border-box}
+@media print{.qri-knopf,.qri-gross{display:none!important}body.qri-rand{padding-right:0}}
+</style>
+<script>
+(function(){var k=document.querySelector('.qri-knopf'),g=document.getElementById('qri-gross');if(!k||!g)return;
+ function auf(){g.hidden=false;k.setAttribute('aria-expanded','true');g.querySelector('.qri-zu').focus()}
+ function zu(){g.hidden=true;k.setAttribute('aria-expanded','false');k.focus()}
+ k.addEventListener('click',auf);g.addEventListener('click',function(e){if(e.target===g||e.target.closest('.qri-zu'))zu()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!g.hidden)zu()});
+ /* Platz schaffen, wenn das Symbol Text, Knöpfe oder Bilder verdeckt:
+    normale Inhalte oben auf der Seite -> body.qri-rand; feste/klebende Leisten -> eigener Innenabstand rechts */
+ var gepolstert=[];
+ function inhalt(el){if(/^(A|BUTTON|IMG|INPUT|SELECT|TEXTAREA|LABEL)$/.test(el.tagName))return true;if(el.namespaceURI==='http://www.w3.org/2000/svg')return el.tagName==='svg';
+  for(var n=el.firstChild;n;n=n.nextSibling)if(n.nodeType===3&&n.textContent.trim())return true;return false}
+ function fest(el,cache){for(var e=el;e&&e!==document.body;e=e.parentElement){if(cache.has(e))return cache.get(e);var p=getComputedStyle(e).position;
+  if(p==='fixed'||p==='sticky'){cache.set(e,e);return e}}return null}
+ function pruef(){var B=document.body;B.classList.remove('qri-rand');k.style.top='';gepolstert.forEach(function(x){x[0].style.paddingRight=x[1]});gepolstert=[];
+  var r=k.getBoundingClientRect(),L=r.left-6,sy=window.scrollY,hit=false,leisten=new Set(),cache=new Map();
+  [].forEach.call(B.querySelectorAll('*'),function(el){if(el.closest('.qri-knopf,.qri-gross')||!inhalt(el))return;var e=el.getBoundingClientRect();if(!e.width||!e.height||e.left>=r.right||e.right<=L)return;
+   var f=fest(el,cache);if(f){var cs=getComputedStyle(f),oben=cs.position==='sticky'?parseFloat(cs.top)||0:e.top-f.getBoundingClientRect().top+f.getBoundingClientRect().top;
+     var h=e.bottom-e.top,ot=cs.position==='sticky'?oben+(e.top-f.getBoundingClientRect().top):e.top;if(ot<r.bottom&&ot+h>r.top)leisten.add(f)}
+   else if((e.top+sy<r.bottom&&e.bottom+sy>r.top)||(e.top+sy<220&&e.top<r.bottom&&e.bottom>r.top))hit=true});
+  leisten.forEach(function(f){gepolstert.push([f,f.style.paddingRight]);f.style.paddingRight=(parseFloat(getComputedStyle(f).paddingRight)+58)+'px'});
+  if(hit){B.classList.add('qri-rand');
+   /* Notfall: Inhalt ignoriert den Rand (absolut positioniert o. Ä.) -> Symbol unter diesen Inhalt schieben */
+   var r2=k.getBoundingClientRect(),unten=0;k.style.visibility='hidden';
+   for(var x=r2.left-4;x<=r2.right;x+=6)for(var y=r2.top;y<=r2.bottom;y+=6){var el=document.elementFromPoint(x,y);if(el&&el!==B&&!el.closest('.qri-gross')&&inhalt(el)&&getComputedStyle(el).position!=='fixed')unten=Math.max(unten,el.getBoundingClientRect().bottom)}
+   k.style.visibility='';if(unten)k.style.top=Math.min(unten+8,240)+'px'}}
+ /* v1.1: nur beim Laden und bei echter Breitenänderung prüfen – nie beim Scrollen oder Pinch-Zoomen,
+    sonst verschiebt sich das Layout und die gezoomte Ansicht springt zurück */
+ var breite=innerWidth;function ungezoomt(){return !window.visualViewport||visualViewport.scale<1.05}
+ if(document.readyState==='complete')setTimeout(pruef,50);else addEventListener('load',function(){setTimeout(pruef,50)});
+ var t;addEventListener('resize',function(){if(Math.abs(innerWidth-breite)<2||!ungezoomt())return;clearTimeout(t);t=setTimeout(function(){breite=innerWidth;if(ungezoomt())pruef()},300)});})();
+</script>
+<!-- ===== Ende QR-Icon v1 ===== -->
+</body>
+</html>
