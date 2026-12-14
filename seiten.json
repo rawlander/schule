@@ -203,7 +203,7 @@
    "pfad": "seiten/10-inf-calliope/",
    "fach": "Informatik",
    "stufe": "10",
-   "reihe": "Calliope mini 3 – Sensoren, Aktoren, Funk",
+   "reihe": "Calliope mini 3 – Sensoren, Aktoren, Smart Home",
    "unterseiten": [
     {
      "titel": "Stunde 1: Calliope mini 3 und MakeCode",
@@ -226,24 +226,32 @@
      "pfad": "seiten/10-inf-calliope/Stunde05_Wenn_dann.html"
     },
     {
-     "titel": "Stunde 6: Sensor-Aktor-Systeme",
-     "pfad": "seiten/10-inf-calliope/Stunde06_Sensor_Aktor.html"
+     "titel": "Stunde 6: Mein smartes Zuhause",
+     "pfad": "seiten/10-inf-calliope/Stunde06_Smart_Home.html"
     },
     {
-     "titel": "Stunde 7: Projekt Alarmanlage",
-     "pfad": "seiten/10-inf-calliope/Stunde07_Alarmanlage.html"
+     "titel": "Stunde 7: Raumklima: die Lüftungsampel",
+     "pfad": "seiten/10-inf-calliope/Stunde07_Lueftungsampel.html"
     },
     {
-     "titel": "Stunde 8: Calliope funkt",
-     "pfad": "seiten/10-inf-calliope/Stunde08_Funk.html"
+     "titel": "Stunde 8: Das Fenster öffnet sich selbst",
+     "pfad": "seiten/10-inf-calliope/Stunde08_Fenstermotor.html"
     },
     {
-     "titel": "Stunde 9: Babyphon und Chat",
-     "pfad": "seiten/10-inf-calliope/Stunde09_Babyphon_Chat.html"
+     "titel": "Stunde 9: Licht nach Stimmung",
+     "pfad": "seiten/10-inf-calliope/Stunde09_Ambientelicht.html"
     },
     {
-     "titel": "Stunde 10: Plateau-Check",
-     "pfad": "seiten/10-inf-calliope/Stunde10_Plateau_Check.html"
+     "titel": "Stunde 10: Wer darf rein?",
+     "pfad": "seiten/10-inf-calliope/Stunde10_Zugangskontrolle.html"
+    },
+    {
+     "titel": "Stunde 11: Das vernetzte Haus",
+     "pfad": "seiten/10-inf-calliope/Stunde11_Vernetztes_Haus.html"
+    },
+    {
+     "titel": "Stunde 12: Projekt und Plateau-Check",
+     "pfad": "seiten/10-inf-calliope/Stunde12_Projekt_Plateau.html"
     }
    ]
   }
