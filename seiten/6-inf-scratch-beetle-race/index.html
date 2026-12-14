@@ -1048,5 +1048,72 @@ body.qri-rand{padding-right:64px;box-sizing:border-box}
  var t;addEventListener('resize',function(){if(Math.abs(innerWidth-breite)<2||!ungezoomt())return;clearTimeout(t);t=setTimeout(function(){breite=innerWidth;if(ungezoomt())pruef()},300)});})();
 </script>
 <!-- ===== Ende QR-Icon v1 ===== -->
+<!-- ===== Doodle-Turbo v1 (Performance wie NL Q1): <use> auflösen, unsichtbare Doodles pausieren ===== -->
+<style id="doodle-turbo-css">
+svg.fx-aus,svg.fx-aus *{animation-play-state:paused!important}
+svg.fx-turbo defs *{animation:none!important}
+svg[aria-hidden="true"]:not(:has(a,button,input,[onclick],[tabindex])){pointer-events:none}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}}
+@media print{svg *{animation:none!important}}
+</style>
+<script id="doodle-turbo-js">
+(function(){
+ var NS='http://www.w3.org/2000/svg',XL='http://www.w3.org/1999/xlink';
+ function ref(u){var h=u.getAttribute('href')||u.getAttributeNS(XL,'href')||'';return h.charAt(0)==='#'?document.getElementById(h.slice(1)):null}
+ function hatAnim(el){var a=getComputedStyle(el).animationName;return !!a&&a!=='none'}
+ function animiert(el){if(hatAnim(el))return true;var d=el.getElementsByTagName('*');for(var i=0;i<d.length;i++){if(hatAnim(d[i]))return true}return false}
+ // <use> durch echte Kopien ersetzen: animierte Symbole zwingen den Browser sonst, jede Instanz in jedem Bild neu zu berechnen
+ function aufloesen(root,tiefe,alle){
+  if(tiefe>4)return;
+  [].slice.call(root.querySelectorAll('use')).forEach(function(u){
+   if(!u.parentNode||u.closest('clipPath,mask,pattern,marker'))return;
+   if(!alle&&u.closest('defs,symbol'))return;
+   var q=ref(u);if(!q||q.contains(u)||(!alle&&(!q.closest('defs')||!(q.id in A?A[q.id]:animiert(q)))))return;
+   var g,k;
+   if(q.tagName.toLowerCase()==='symbol'){
+    g=document.createElementNS(NS,'svg');
+    ['viewBox','preserveAspectRatio'].forEach(function(a){if(q.hasAttribute(a))g.setAttribute(a,q.getAttribute(a))});
+    ['x','y'].forEach(function(a){if(u.hasAttribute(a))g.setAttribute(a,u.getAttribute(a))});
+    g.setAttribute('width',u.getAttribute('width')||'100%');g.setAttribute('height',u.getAttribute('height')||'100%');
+    g.setAttribute('overflow','visible');
+    [].forEach.call(q.childNodes,function(c){g.appendChild(c.cloneNode(true))});
+    if(u.hasAttribute('transform')){k=document.createElementNS(NS,'g');k.setAttribute('transform',u.getAttribute('transform'));k.appendChild(g);g=k}
+   }else{
+    g=document.createElementNS(NS,'g');
+    var t=(u.getAttribute('transform')||'');var x=+u.getAttribute('x')||0,y=+u.getAttribute('y')||0;
+    if(x||y)t+=' translate('+x+','+y+')';if(t.trim())g.setAttribute('transform',t.trim());
+    g.appendChild(q.cloneNode(true));
+   }
+   ['class','style','fill','stroke','opacity','color','aria-hidden','aria-label','role','data-fx','clip-path','mask','filter'].forEach(function(a){if(u.hasAttribute(a)&&!g.hasAttribute(a))g.setAttribute(a,u.getAttribute(a))});
+   if(u.id)g.id=u.id;
+   if(!/--fxd/.test(g.getAttribute('style')||''))g.style.setProperty('--fxd',(-Math.random()*9).toFixed(2)+'s');
+   [].forEach.call(g.querySelectorAll('[id]'),function(e){if(e!==g)e.removeAttribute('id')});
+   u.parentNode.replaceChild(g,u);
+   aufloesen(g,tiefe+1,alle);
+  });
+ }
+ var A={};
+ function start(){
+  var svgs=[].slice.call(document.querySelectorAll('svg')).filter(function(s){return !s.parentNode.closest||!s.parentNode.closest('svg')});
+  // 1) Bausteine im Sprite-Sheet selbst auflösen (sonst rechnet der Browser jede <use>-Kopie in jedem Bild neu)
+  [].forEach.call(document.querySelectorAll('defs'),function(d){if(d.querySelector('use'))aufloesen(d,0,true)});
+  [].forEach.call(document.querySelectorAll('defs [id]'),function(e){A[e.id]=animiert(e)});
+  // 2) animierte Doodles auf der Seite
+  svgs.forEach(function(s){if(s.querySelector('use'))aufloesen(s,0)});
+  // Sprite-Sheets, deren Symbole nun nicht mehr gebraucht werden, nicht mehr animieren
+  svgs.forEach(function(s){if(s.querySelector('defs'))s.classList.add('fx-turbo')});
+  beobachten(document);
+  // nachträglich eingefügte Doodles (Quiz, Folien) ebenso behandeln
+  var q=[],t=0;
+  new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType===1&&(n.tagName.toLowerCase()==='svg'||n.querySelector&&n.querySelector('svg')))q.push(n)})});
+   if(q.length&&!t)t=requestAnimationFrame(function(){t=0;var a=q;q=[];a.forEach(function(n){var l=n.tagName.toLowerCase()==='svg'?[n]:[].slice.call(n.querySelectorAll('svg'));l.forEach(function(s){if(s.querySelector('use'))aufloesen(s,0);if(s.querySelector('defs'))s.classList.add('fx-turbo')});beobachten(n.parentNode||n)})})}).observe(document.body,{childList:true,subtree:true});
+ }
+ // nur sichtbare Doodles bewegen sich
+ var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('fx-aus',!e.isIntersecting)})},{rootMargin:'120px'}):null;
+ function beobachten(root){if(!io||!root.querySelectorAll)return;[].slice.call(root.querySelectorAll('svg')).forEach(function(s){if(s.__fxIO||(s.parentNode.closest&&s.parentNode.closest('svg')))return;if(animiert(s)){s.__fxIO=1;io.observe(s)}})}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(start,0)});else setTimeout(start,0);
+ window.DOODLE_TURBO={aufloesen:aufloesen,start:start};
+})();
+</script>
 </body>
 </html>
