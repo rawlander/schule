@@ -1,17 +1,6 @@
 {
- "stand": "2026-12-15",
+ "stand": "2026-12-16",
  "seiten": [
-  {
-   "ordner": "ef-inf-marsrover-parameter",
-   "titel": "Marsrover: Parameter und Rückgabe",
-   "kurs": "EF Informatik",
-   "ablauf": "2026-12-15",
-   "pfad": "seiten/ef-inf-marsrover-parameter/",
-   "fach": "Informatik",
-   "stufe": "EF",
-   "reihe": "Greenfoot-Marsrover",
-   "unterseiten": []
-  },
   {
    "ordner": "q1-nl-oefenuur-grammatica-spelling-lezen",
    "titel": "Oefenuur Q1 – grammatica, spelling en lezen",
@@ -199,11 +188,11 @@
    "ordner": "10-inf-calliope",
    "titel": "Calliope mini 3",
    "kurs": "Informatik 10 Diff",
-   "ablauf": "2027-02-28",
+   "ablauf": "2027-03-19",
    "pfad": "seiten/10-inf-calliope/",
    "fach": "Informatik",
    "stufe": "10",
-   "reihe": "Calliope mini 3 – Sensoren, Aktoren, Smart Home",
+   "reihe": "Calliope mini 3 – Blöcke, Code und KI",
    "unterseiten": [
     {
      "titel": "Stunde 1: Calliope mini 3 und MakeCode",
@@ -214,43 +203,43 @@
      "pfad": "seiten/10-inf-calliope/Stunde02_Torzaehler.html"
     },
     {
-     "titel": "Stunde 3: Farben mischen mit Schleifen",
-     "pfad": "seiten/10-inf-calliope/Stunde03_Farbverlauf.html"
+     "titel": "Stunde 3: Drei Sichten: Blöcke, JavaScript, Python",
+     "pfad": "seiten/10-inf-calliope/Stunde03_Drei_Sichten.html"
     },
     {
-     "titel": "Stunde 4: Der Calliope misst",
-     "pfad": "seiten/10-inf-calliope/Stunde04_Sensoren.html"
+     "titel": "Stunde 4: Messen, loggen, auswerten",
+     "pfad": "seiten/10-inf-calliope/Stunde04_Messen_Loggen.html"
     },
     {
-     "titel": "Stunde 5: Wenn … dann … sonst",
-     "pfad": "seiten/10-inf-calliope/Stunde05_Wenn_dann.html"
+     "titel": "Stunde 5: Entscheiden mit Funktionen und Testfällen",
+     "pfad": "seiten/10-inf-calliope/Stunde05_Funktionen_Testfaelle.html"
     },
     {
-     "titel": "Stunde 6: Mein smartes Zuhause",
-     "pfad": "seiten/10-inf-calliope/Stunde06_Smart_Home.html"
+     "titel": "Stunde 6: Mit KI programmieren – aber geprüft",
+     "pfad": "seiten/10-inf-calliope/Stunde06_Vibe_Coding.html"
     },
     {
-     "titel": "Stunde 7: Raumklima: die Lüftungsampel",
-     "pfad": "seiten/10-inf-calliope/Stunde07_Lueftungsampel.html"
+     "titel": "Stunde 7: Systematisch debuggen: die Lüftungsampel",
+     "pfad": "seiten/10-inf-calliope/Stunde07_Debugging_Lueftung.html"
     },
     {
-     "titel": "Stunde 8: Das Fenster öffnet sich selbst",
-     "pfad": "seiten/10-inf-calliope/Stunde08_Fenstermotor.html"
+     "titel": "Stunde 8: Ein Zustandsautomat für das Fenster",
+     "pfad": "seiten/10-inf-calliope/Stunde08_Zustandsautomat_Fenster.html"
     },
     {
-     "titel": "Stunde 9: Licht nach Stimmung",
-     "pfad": "seiten/10-inf-calliope/Stunde09_Ambientelicht.html"
+     "titel": "Stunde 9: Lichtszenen mit Listen",
+     "pfad": "seiten/10-inf-calliope/Stunde09_Arrays_Licht.html"
     },
     {
-     "titel": "Stunde 10: Wer darf rein?",
-     "pfad": "seiten/10-inf-calliope/Stunde10_Zugangskontrolle.html"
+     "titel": "Stunde 10: Ein Code-Schloss mit Testplan",
+     "pfad": "seiten/10-inf-calliope/Stunde10_Code_Schloss.html"
     },
     {
-     "titel": "Stunde 11: Das vernetzte Haus",
-     "pfad": "seiten/10-inf-calliope/Stunde11_Vernetztes_Haus.html"
+     "titel": "Stunde 11: Das vernetzte Haus: ein Funkprotokoll",
+     "pfad": "seiten/10-inf-calliope/Stunde11_Funkprotokoll.html"
     },
     {
-     "titel": "Stunde 12: Projekt und Plateau-Check",
+     "titel": "Stunde 12: Projekt, Dokumentation und Plateau-Check",
      "pfad": "seiten/10-inf-calliope/Stunde12_Projekt_Plateau.html"
     }
    ]
