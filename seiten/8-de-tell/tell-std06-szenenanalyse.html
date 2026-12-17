@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="de" data-fach="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tell Std. 6 - Szenenanalyse: die fünf Bausteine</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+html{font-size:16pt;-webkit-text-size-adjust:100%;touch-action:pan-x pan-y pinch-zoom;scroll-snap-type:none!important}
+body{font-size:1rem;line-height:1.5}
+img,svg,video,canvas{max-width:100%;height:auto}
+</style>
+<script>
+window.ZOOM=(function(){var dpr0=window.devicePixelRatio||1;
+ function faktor(){return (window.devicePixelRatio||1)/dpr0}
+ function gezoomt(){return (window.visualViewport&&visualViewport.scale>1.05)||faktor()>1.05}
+ function darf(e){if(gezoomt())return false;if(!e)return true;
+  if(e.ctrlKey||e.metaKey||e.altKey)return false;
+  if(e.touches&&e.touches.length>1)return false;
+  if(e.type==='wheel'&&(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)))return false;
+  if(window.getSelection&&String(getSelection()).length)return false;
+  return true}
+ return {darf:darf,gezoomt:gezoomt,faktor:faktor}})();
+</script>
+<style>
+:root,[data-fach=de]{--fa:#7A5236;--fa2:#C8714E;--fa-hell:#F3EADB;--fa-hl:#E2B65A;--fa-linie:#CBB89A;--ink:#4A3F35;--papier:#FCF9F3;--salbei:#A9B98F;--ok:#1f7a45;--amber:#B45309}
+@media (prefers-color-scheme:dark){[data-fach=de]{--fa:#E0B48E;--papier:#1C1814;--fa-hell:#2A231C;--ink:#E4DACE}}
+*{box-sizing:border-box}
+body{font-family:Assistant,system-ui,sans-serif;color:var(--ink);background:var(--papier);margin:0}
+.wrap{max-width:48rem;margin:0 auto;padding:1.2rem 1rem 4rem}
+.kapu{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;font-size:.9rem;color:var(--fa)}
+.kapu b{background:var(--fa);color:#fff;border-radius:6px;padding:0 .5rem;font-size:1rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;border-bottom:2px solid var(--fa-linie);padding-bottom:.5rem;margin-bottom:.8rem;font-size:.9rem}
+.kicker{text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--fa2);font-size:.9rem;margin:0}
+h1{font-family:Cambria,Georgia,serif;color:var(--fa);font-size:1.9rem;line-height:1.15;margin:.2rem 0 .3rem}
+.sub{font-size:1.05rem;margin:0 0 .9rem}
+h2{font-family:Cambria,Georgia,serif;color:var(--fa);font-size:1.4rem;margin:1.8rem 0 .5rem;border-bottom:2px solid var(--fa-linie);padding-bottom:.2rem;display:flex;gap:.6rem;align-items:baseline}
+h2 .min{margin-left:auto;font-family:Assistant,sans-serif;font-size:.9rem;font-weight:700;background:var(--fa-hell);color:var(--fa);padding:.1rem .6rem;border-radius:999px;white-space:nowrap}
+h3{font-size:1.1rem;color:var(--fa);margin:1rem 0 .2rem}
+p{margin:.4rem 0}
+.goal{background:var(--fa-hell);border-left:6px solid var(--fa2);border-radius:8px;padding:.7rem 1rem;margin:.8rem 0}
+.goal b.l{display:block;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;color:var(--fa2)}
+.goal ul{margin:.2rem 0 0;padding-left:1.2rem}
+.task{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:.7rem;background:#fff;border:1px solid var(--fa-linie);border-left:6px solid var(--fa2);border-radius:8px;padding:.7rem .9rem;margin:.8rem 0}
+.task .no{background:var(--fa2);color:#fff;font-weight:800;width:2.1rem;height:2.1rem;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.task .q{font-weight:700}
+.task ul,.task ol{margin:.3rem 0;padding-left:1.3rem}
+textarea,input[type=text]{font:inherit;width:100%;border:1.5px solid var(--fa-linie);border-radius:6px;padding:.4rem .5rem;background:#fff;color:#222}
+textarea{min-height:5.5rem;resize:vertical;line-height:2}
+.ln textarea{background-image:linear-gradient(transparent calc(2em - 1px),#CBB89A calc(2em - 1px));background-size:100% 2em;background-attachment:local}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin:.6rem 0}
+.tw{overflow-x:auto}
+th,td{border:1px solid var(--fa-linie);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--fa);color:#fff;font-size:.9rem}
+td.f{font-weight:700;background:var(--fa-hell)}
+td input[type=text],td textarea{min-width:5rem}
+.chip{display:inline-block;background:var(--salbei);border-radius:999px;padding:.05rem .7rem;margin:.1rem .2rem .1rem 0;font-weight:700;font-size:.9rem}
+.note{background:#FFF4D6;border:1px solid #E5C77A;border-radius:8px;padding:.6rem .9rem;margin:.8rem 0;font-size:.95rem}
+.note.sand{background:var(--fa-hell);border-color:var(--fa-linie)}
+.szene{background:#fff;border:1px solid var(--fa-linie);border-radius:8px;padding:.7rem 1rem .8rem 2.6rem;font-family:Cambria,Georgia,serif;line-height:1.5;margin:.8rem 0}
+.szene .v{display:block;position:relative}
+.szene .v[data-n]::before{content:attr(data-n);position:absolute;left:-2.1rem;width:1.7rem;text-align:right;font-family:Assistant,sans-serif;font-size:.9rem;color:var(--fa2);font-weight:800}
+.szene .w{display:block;font-family:Assistant,sans-serif;font-weight:800;font-size:.9rem;letter-spacing:.06em;color:var(--fa);margin-top:.4rem}
+.szene em{color:#6b5a4a}
+.sol{margin-top:.5rem}
+.sol button{font:inherit;font-weight:700;font-size:.9rem;border:2px solid var(--fa2);background:transparent;color:var(--fa2);border-radius:999px;padding:.25rem .9rem;cursor:pointer}
+.sol button[disabled]{opacity:.45;cursor:wait}
+.sol .box{display:none;margin-top:.4rem;border-left:5px solid var(--fa-hl);background:var(--fa-hell);border-radius:6px;padding:.5rem .8rem;font-size:.95rem}
+.sol .box.open{display:block}
+.sol .box p{margin:.3rem 0}
+.role{display:inline-block;background:var(--fa);color:#fff;border-radius:6px;padding:0 .5rem;font-weight:800;margin-right:.4rem}
+.fig{max-width:22rem;margin:.5rem auto}
+.fig svg{width:100%}
+.ink{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.ink2{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.inkf{fill:var(--ink)}
+.f1{fill:var(--fa-hl);opacity:.75}.f2{fill:var(--salbei);opacity:.8}.f3{fill:var(--fa-hell)}
+.wh{fill:#fff;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}.pen{fill:none;stroke:var(--fa2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.lbl{font-family:Assistant,sans-serif;font-weight:800;fill:var(--ink)}
+.fx{animation:none}
+.foot{margin-top:2rem;font-size:.9rem;opacity:.85;border-top:2px solid var(--fa-linie);padding-top:.6rem}
+.badge{font-weight:800}.ok{color:var(--ok)}.amb{color:var(--amber)}
+@media print{
+ body{background:#fff}.wrap{max-width:none;padding:0}
+ .sol button,.gn-noexport{display:none!important}
+ .sol .box.open{display:block}
+ h2{break-after:avoid}.task,.szene{break-inside:avoid}
+}
+</style></head><body><div class="wrap">
+<div class="top"><span class="kapu"><b>Kapu</b> Deutsch 8c</span><span>Tell – Held, Tyrann, Tat</span></div>
+<p class="kicker">Stunde 6 · Mo 14.12.2026</p><h1>Szenen analysieren: Die fünf Bausteine</h1><p class="sub">Vierergruppen mit Rollen A bis D, Gessler und Tell nach dem Apfelschuss (III,3)</p>
+<div style="margin:.4rem 0 .8rem"><label>Name: <input type="text" data-gn-name placeholder="Dein Name" style="width:16rem"></label></div>
+<div class="goal"><b class="l">Ich kann nach dieser Stunde …</b><ul><li>die fünf Bausteine einer Szenenanalyse nennen und anwenden</li><li>Gesprächsverlauf, Figurenverhalten, Sprache und Wirkung einer Szene untersuchen</li><li>Einleitung und Gesprächsverlauf einer Analyse schreiben</li></ul></div>
+<p><span class="chip">6 Min. Einstieg: Wer hat die Macht?</span><span class="chip">9 Min. Szene lesen: Rollenlesen</span><span class="chip">8 Min. Der Analyse-Bauplan: fünf Bausteine</span><span class="chip">20 Min. Expertenrollen A bis D</span><span class="chip">12 Min. Sicherung: Analyse-Puzzle</span><span class="chip">10 Min. Schreiben: Einleitung und Gesprächsverlauf</span><span class="chip">2 Min. Abschluss und Ausblick</span></p>
+
+<h2>Einstieg: Wer hat die Macht? <span class="min">6 Min.</span></h2>
+<div class="note sand"><b>Was bisher geschah:</b> Tell hat den Hut in Altdorf nicht gegrüßt und wurde festgehalten. Gessler zwingt ihn, mit der Armbrust einen Apfel vom Kopf seines Sohnes Walther zu schießen. Tell trifft. Doch Gessler hat gesehen, dass Tell vorher noch einen zweiten Pfeil in sein Wams gesteckt hat.</div>
+<div class="fig"><svg viewBox="0 0 420 360" role="img" aria-label="Gessler und Tell im Gespräch"><g>
+<path class="wh" d="M20 30 H200 Q212 30 212 42 V100 Q212 112 200 112 H90 L60 140 L68 112 H32 Q20 112 20 100Z"/>
+<text class="lbl" x="36" y="66" font-size="22">Was meintest</text><text class="lbl" x="36" y="96" font-size="22">du damit?</text>
+<path class="wh" d="M220 150 H398 Q410 150 410 162 V220 Q410 232 398 232 H368 L374 260 L340 232 H232 Q220 232 220 220Z"/>
+<text class="lbl" x="234" y="186" font-size="22">Herr, das ist</text><text class="lbl" x="234" y="216" font-size="20">bräuchlich …</text>
+<g class="fx"><circle class="f1" cx="104" cy="214" r="28"/><circle class="wh" cx="100" cy="210" r="26" style="fill:none"/><circle cx="92" cy="206" r="6" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle cx="110" cy="206" r="6" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle cx="93.5" cy="207" r="2.6" class="inkf"/><circle cx="111.5" cy="207" r="2.6" class="inkf"/><path class="ink2" d="M92 222 Q101 228 110 222"/>
+<path class="ink" d="M100 236 L100 300 M100 300 L84 344 M100 300 L118 344 M100 254 L72 280 M100 254 L130 270"/></g>
+<text class="lbl" x="56" y="170" font-size="20">Gessler</text>
+<g><circle class="f2" cx="324" cy="292" r="26"/><circle class="wh" cx="320" cy="288" r="24" style="fill:none"/><circle cx="312" cy="284" r="6" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle cx="328" cy="284" r="6" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle cx="313.5" cy="285" r="2.6" class="inkf"/><circle cx="329.5" cy="285" r="2.6" class="inkf"/><path class="ink2" d="M312 298 L330 298"/>
+<path class="ink2" d="M270 270 Q286 250 302 268"/><path class="pen" d="M262 262 L284 300 M252 284 L296 276"/></g>
+<text class="lbl" x="350" y="340" font-size="20">Tell</text></g></svg></div>
+<div class="task"><div class="no">1</div><div><div class="q">Wie kann man ein Gespräch in einem Drama untersuchen? Sammle drei Ideen.</div><div class="ln"><textarea rows="3" placeholder="z. B. wer redet mehr? …"></textarea></div></div></div>
+
+<h2>Die Szene lesen <span class="min">9 Min.</span></h2>
+<p>Lest in der Vierergruppe mit verteilten Rollen. Zwei lesen, zwei beobachten. Danach tauscht ihr die Aufgaben.</p>
+<ul><li><span class="role">1</span> liest Gessler, <span class="role">2</span> liest Tell</li>
+<li><span class="role">3</span> markiert alle Fragen und Befehle, <span class="role">4</span> markiert alle Pausen (Gedankenstriche) und Anreden</li></ul>
+<p class="note">Szene aus Schillers „Wilhelm Tell“ (1804), 3. Aufzug, 3. Szene. Auszug, Zeilen nur für diesen Auszug gezählt.</p>
+<div class="szene"><span class="w">GESSLER</span><span class="v" data-n="1">Tell, höre!</span><span class="w">TELL (kommt zurück)</span><span class="v" data-n="2">Was befehlt Ihr, Herr?</span><span class="w">GESSLER</span><span class="v" data-n="3">Du stecktest</span><span class="v" data-n="4">Noch einen zweiten Pfeil zu dir – Ja, ja –</span><span class="v" data-n="5">Ich sah es wohl – Was meintest du damit?</span><span class="w">TELL (verlegen)</span><span class="v" data-n="6">Herr, das ist also bräuchlich bei den Schützen.</span><span class="w">GESSLER</span><span class="v" data-n="7">Nein Tell, die Antwort lass ich dir nicht gelten,</span><span class="v" data-n="8">Es wird was anders wohl bedeutet haben.</span><span class="v" data-n="9">Sag mir die Wahrheit frisch und fröhlich, Tell,</span><span class="v" data-n="10">Was es auch sei, dein Leben sichr’ ich dir.</span><span class="v" data-n="11">Wozu der zweite Pfeil?</span><span class="w">TELL</span><span class="v" data-n="12">Wohlan, o Herr,</span><span class="v" data-n="13">Weil Ihr mich meines Lebens habt gesichert,</span><span class="v" data-n="14">So will ich Euch die Wahrheit gründlich sagen.</span><span class="v" data-n="15">Mit diesem zweiten Pfeil durchschoß ich – Euch,</span><span class="v" data-n="16">Wenn ich mein liebes Kind getroffen hätte,</span><span class="v" data-n="17">Und Euer – wahrlich, hätt’ ich nicht gefehlt.</span></div>
+<div class="task"><div class="no">2</div><div><div class="q">Was ist dir beim Lesen aufgefallen? Nenne zwei Beobachtungen.</div><div class="ln"><textarea rows="2" placeholder=""></textarea></div></div></div>
+
+<h2>Der Analyse-Bauplan <span class="min">8 Min.</span></h2>
+<p>Eine Szenenanalyse besteht aus fünf Bausteinen. Sie sind auch der Aufbau eurer Klassenarbeit.</p>
+<div class="tw"><table><tr><th>Baustein</th><th>Leitfrage</th><th>Satzanfang</th><th>Klassenarbeit</th></tr><tr><td class="f">1 Einleitung und Einordnung</td><td>Wer? Was? Wo im Drama?</td><td>In … (Autor) geht es in … (Akt, Szene) um …</td><td>Aufgabe 1</td></tr><tr><td class="f">2 Inhalt und Gesprächsverlauf</td><td>Was passiert der Reihe nach?</td><td>Zuerst (Z. …) … Dann (Z. …) … Schließlich …</td><td>Aufgabe 1</td></tr><tr><td class="f">3 Figurenverhalten</td><td>Wie verhalten sich die Figuren, und warum?</td><td>… zeigt sich …, das belegt „…“ (Z. …)</td><td>Aufgabe 2</td></tr><tr><td class="f">4 Sprache und Form</td><td>Welche Mittel, welche Wirkung?</td><td>Das Mittel … („…“, Z. …) bewirkt, dass …</td><td>Aufgabe 3</td></tr><tr><td class="f">5 Funktion und Wirkung</td><td>Was bedeutet die Szene für das Drama?</td><td>Die Szene ist wichtig, weil …</td><td>Aufgabe 4</td></tr></table></div>
+<div class="note sand"><b>Immer:</b> Präsens · eigene Worte · Zitate in „…“ mit Zeile (Z. 5) · Fachbegriffe</div>
+
+<h2>Expertenrollen in der Vierergruppe <span class="min">20 Min.</span></h2>
+<p><b>Einzelarbeit (8 Min.):</b> Jede Person übernimmt eine Rolle (A, B, C, D) und bearbeitet die eigene Karte. <b>Austausch (12 Min.):</b> Reihum erklärt jede Person in 2 Minuten ihr Ergebnis, mit Zitat und Zeile. Die Gruppe ergänzt. Dann füllt ihr gemeinsam das Analyse-Puzzle aus.</p>
+<h3><span class="role">A</span> Gesprächsverlauf und Einordnung <small>(Bausteine 1 und 2)</small></h3><div class="task"><div class="no">A1</div><div><div class="q">Schreibe einen Basissatz (Autor, Titel, Akt und Szene, Thema).</div><div class="ln"><textarea rows="3" placeholder=""></textarea></div><div class="sol"><button type="button">Lösung gibt es gleich …</button><div class="box"><p>In Friedrich Schillers Drama „Wilhelm Tell“ (1804) fragt Gessler im 3. Aufzug, 3. Szene, den Tell nach dem Apfelschuss nach einem zweiten Pfeil, und Tell sagt ihm nach einer Ausrede die Wahrheit. (Basissatz: Autor, Titel, Akt/Szene, Thema.)</p></div></div></div></div><div class="task"><div class="no">A2</div><div><div class="q">Gliedere den Ausschnitt in drei Sinnabschnitte (Zeilen) und gib jedem eine Überschrift.</div><div class="ln"><textarea rows="3" placeholder=""></textarea></div><div class="sol"><button type="button">Lösung gibt es gleich …</button><div class="box"><p>Z. 1–5: Gessler ruft Tell zurück und spricht ihn auf den zweiten Pfeil an.</p><p>Z. 6–11: Tell weicht aus, Gessler lässt die Ausrede nicht gelten und sichert ihm sein Leben zu.</p><p>Z. 12–17: Tell sagt die Wahrheit: Der zweite Pfeil war für Gessler bestimmt.</p></div></div></div></div><div class="task"><div class="no">A3</div><div><div class="q">Ordne den Ausschnitt in den Handlungsverlauf ein: Was ist vorher passiert?</div><div class="ln"><textarea rows="3" placeholder=""></textarea></div><div class="sol"><button type="button">Lösung gibt es gleich …</button><div class="box"><p>Vorher: Gessler hat in Altdorf den Hut aufstellen lassen (Hutgebot, I,3). Tell hat ihn nicht gegrüßt, wurde festgenommen und musste den Apfel schießen (III,3). Der Ausschnitt steht direkt nach dem gelungenen Schuss.</p></div></div></div></div><h3><span class="role">B</span> Figurenverhalten <small>(Baustein 3)</small></h3><div class="task"><div class="no">B1</div><div><div class="q">Wie verhält sich Gessler? Nenne zwei Belege mit Zeilenangabe.</div><div class="ln"><textarea rows="3" placeholder=""></textarea></div><div class="sol"><button type="button">Lösung gibt es gleich …</button><div class="box"><p>Gessler beherrscht das Gespräch: Er fordert („Sag mir die Wahrheit“, Z. 9), lässt Tells Ausrede nicht gelten („die Antwort lass ich dir nicht gelten“, Z. 7) und tut gnädig („dein Leben sichr’ ich dir“, Z. 10). Er nutzt seine Macht, um Tell zum Reden zu bringen.</p></div></div></div></div><div class="task"><div class="no">B2</div><div><div class="q">Wie verhält sich Tell am Anfang, wie am Ende? Je ein Beleg.</div><div class="ln"><textarea rows="3" placeholder=""></textarea></div><div class="sol"><button type="button">Lösung gibt es gleich …</button><div class="box"><p>Zuerst ist Tell verlegen und ausweichend („Herr, das ist also bräuchlich bei den Schützen“, Z. 6). Am Ende ist er offen und mutig („Mit diesem zweiten Pfeil durchschoß ich – Euch“, Z. 15).</p></div></div></div></div><div class="task"><div class="no">B3</div><div><div class="q">Warum sagt Tell die Wahrheit? Begründe mit einer Textstelle.</div><div class="ln"><textarea rows="3" placeholder=""></textarea></div><div class="sol"><button type="button">Lösung gibt es gleich …</button><div class="box"><p>Gessler hat Tell das Leben zugesichert („Weil Ihr mich meines Lebens habt gesichert“, Z. 13). Tell kann jetzt ehrlich sein, ohne sein Leben zu riskieren. Nach dem erzwungenen Schuss zeigt er so seinen Zorn und seine Entschlossenheit.</p></div></div></div></div><h3><span class="role">C</span> Sprache und Form <small>(Baustein 4)</small></h3><div class="task"><div class="no">C1</div><div><div class="q">Zähle Redebeiträge und Verszeilen von Gessler und Tell. Was fällt auf?</div><div class="ln"><textarea rows="4" placeholder=""></textarea></div><div class="sol"><button type="button">Lösung gibt es gleich …</button><div class="box"><p>Gessler: 3 Redebeiträge (Z. 1; Z. 3–5; Z. 7–11), zusammen 9 Verszeilen. Tell: 3 Redebeiträge (Z. 2; Z. 6; Z. 12–17), zusammen 8 Verszeilen. Die Redeanteile sind fast gleich, aber Tells Beiträge werden immer länger: zuerst ein Satz, am Ende sechs Zeilen.</p></div></div></div></div><div class="task"><div class="no">C2</div><div><div class="q">Finde zwei sprachliche Mittel. Notiere jeweils Beispiel, Zeile und Wirkung.</div><div class="ln"><textarea rows="4" placeholder=""></textarea></div><div class="sol"><button type="button">Lösung gibt es gleich …</button><div class="box"><p>Imperativ und Fragen (Gessler): „Sag mir die Wahrheit“ (Z. 9), „Wozu der zweite Pfeil?“ (Z. 11) → Gessler setzt Tell unter Druck.</p><p>Gedankenstriche: „durchschoß ich – Euch“ (Z. 15) → Pause vor dem Wort „Euch“, die Spannung steigt, die Aussage trifft hart.</p><p>Anrede: „Wohlan, o Herr“ (Z. 12) → höflich im Ton, aber der Inhalt ist eine Drohung.</p></div></div></div></div><div class="task"><div class="no">C3</div><div><div class="q">Welche Wirkung haben die Gedankenstriche in Z. 15 und Z. 17?</div><div class="ln"><textarea rows="4" placeholder=""></textarea></div><div class="sol"><button type="button">Lösung gibt es gleich …</button><div class="box"><p>Die Gedankenstriche in Z. 15 und Z. 17 lassen den Sprecher kurz innehalten. Dadurch wirken die Worte „Euch“ und „Euer“ besonders stark, und die Zuschauer halten den Atem an.</p></div></div></div></div><h3><span class="role">D</span> Funktion und Wirkung <small>(Baustein 5)</small></h3><div class="task"><div class="no">D1</div><div><div class="q">Wo liegt der Wendepunkt des Gesprächs? Zitiere die Stelle.</div><div class="ln"><textarea rows="3" placeholder=""></textarea></div><div class="sol"><button type="button">Lösung gibt es gleich …</button><div class="box"><p>Der Wendepunkt liegt bei „Wohlan, o Herr“ (Z. 12) bis „durchschoß ich – Euch“ (Z. 15): Tell hört auf, auszuweichen, und sagt offen die Wahrheit. Er bestimmt jetzt, wie das Gespräch weitergeht.</p></div></div></div></div><div class="task"><div class="no">D2</div><div><div class="q">Wer hat am Ende des Gesprächs die Macht? Begründe.</div><div class="ln"><textarea rows="3" placeholder=""></textarea></div><div class="sol"><button type="button">Lösung gibt es gleich …</button><div class="box"><p>Gessler hat die äußere Macht (Soldaten, seine Zusage). Trotzdem wirkt Tell am Ende überlegen: Er zeigt Gessler, dass er ihn töten wollte, und Gessler steht bloß da. Die Macht verschiebt sich, auch wenn sie noch nicht wirklich wechselt.</p></div></div></div></div><div class="task"><div class="no">D3</div><div><div class="q">Was bedeutet die Szene für das Drama (Vorausdeutung, Wirkung auf die Zuschauer)?</div><div class="ln"><textarea rows="3" placeholder=""></textarea></div><div class="sol"><button type="button">Lösung gibt es gleich …</button><div class="box"><p>Das Geständnis macht Tells Zorn und Entschlossenheit sichtbar. Für das Drama deutet es voraus, dass Tell sich später gegen Gessler wendet (Hohle Gasse). Die Zuschauer merken: Tell ist nicht länger nur Opfer.</p></div></div></div></div>
+<div class="fig"><svg viewBox="0 0 400 340" role="img" aria-label="Vier Puzzleteile ergeben eine Analyse"><g>
+<path class="f1" d="M40 40 H190 V60 Q206 60 206 78 Q206 96 190 96 V170 H40Z" transform="translate(4,4)"/>
+<path class="wh" d="M40 40 H190 V60 Q206 60 206 78 Q206 96 190 96 V170 H40Z"/>
+<path class="f2" d="M214 40 H360 V170 H300 Q300 186 282 186 Q264 186 264 170 H214 V96 Q198 96 198 78 Q198 60 214 60Z" transform="translate(4,4)"/>
+<path class="wh" d="M214 40 H360 V170 H300 Q300 186 282 186 Q264 186 264 170 H214 V96 Q222 96 222 78 Q222 60 214 60Z" style="fill:#fff"/>
+<path class="wh" d="M40 178 H190 V230 Q206 230 206 248 Q206 266 190 266 V300 H40Z"/>
+<path class="f1" d="M214 190 H360 V300 H214Z" opacity=".6"/>
+<path class="wh" d="M214 190 H360 V300 H214Z" style="fill:none"/>
+<text class="lbl" x="62" y="108" font-size="30">A</text><text class="lbl" x="250" y="108" font-size="30">B</text>
+<text class="lbl" x="62" y="248" font-size="30">C</text><text class="lbl" x="250" y="254" font-size="30">D</text>
+<g class="fx"><path class="pen" d="M180 330 Q200 310 220 330" /></g></g></svg></div>
+<div class="task"><div class="no">3</div><div><div class="q">Analyse-Puzzle: Tragt das Ergebnis eurer Gruppe in eine Zeile je Baustein ein.</div><div class="tw"><table>
+<tr><th>Baustein</th><th>Ergebnis der Gruppe (Stichworte mit Zeile)</th></tr>
+<tr><td class="f">A Verlauf und Einordnung</td><td><textarea rows="3"></textarea></td></tr>
+<tr><td class="f">B Figurenverhalten</td><td><textarea rows="3"></textarea></td></tr>
+<tr><td class="f">C Sprache und Form</td><td><textarea rows="3"></textarea></td></tr>
+<tr><td class="f">D Funktion und Wirkung</td><td><textarea rows="3"></textarea></td></tr>
+<tr><td class="f">Gesamtaussage (1 Satz)</td><td><textarea rows="2"></textarea></td></tr></table></div></div></div>
+
+<h2>Sicherung <span class="min">12 Min.</span></h2>
+<p>Die Gruppen stellen ihre Ergebnisse vor. Ergänze, was dir noch fehlt.</p>
+<div class="task"><div class="no">4</div><div><div class="q">Notiere zu jedem Baustein eine Verbesserung oder Ergänzung aus der Besprechung.</div><div class="ln"><textarea rows="4" placeholder=""></textarea></div></div></div>
+
+<h2>Schreiben: Einleitung und Gesprächsverlauf <span class="min">10 Min.</span></h2>
+<div class="fig"><svg viewBox="0 0 400 300" role="img" aria-label="Feder schreibt auf Papier"><g>
+<path class="f3" d="M30 80 H300 V260 H30Z" transform="rotate(-3 160 170)"/>
+<path class="wh" d="M26 76 H296 V256 H26Z" transform="rotate(-3 160 170)" style="fill:none"/>
+<text class="lbl" x="48" y="140" font-size="22" transform="rotate(-3 160 170)">In Schillers Drama …</text>
+<text class="lbl" x="48" y="182" font-size="22" transform="rotate(-3 160 170)">Zuerst …</text>
+<path class="pen" d="M46 150 Q110 156 196 146" transform="rotate(-3 160 170)"/>
+<g class="fx" transform="translate(25 20)"><path class="f1" d="M250 40 Q340 10 330 30 Q300 120 250 200Z"/><path class="ink" d="M246 210 Q300 110 334 22 M250 200 L236 236"/><path class="ink2" d="M276 130 L300 120 M290 96 L316 86 M302 68 L326 58"/></g></g></svg></div>
+<div class="task"><div class="no">5</div><div><div class="q">Schreibe die Einleitung (Basissatz, Einordnung) und den Gesprächsverlauf in drei Sinnabschnitten, etwa 8 bis 10 Zeilen. Beginne in der Stunde, vollende zu Hause.</div><div class="ln"><textarea rows="10" placeholder="In Friedrich Schillers Drama …"></textarea></div><div class="sol"><button type="button">Lösung gibt es gleich …</button><div class="box"><p>In Friedrich Schillers Drama „Wilhelm Tell“ (1804) fragt Gessler im 3. Aufzug, 3. Szene, den Tell nach dem Apfelschuss nach einem zweiten Pfeil. Tell hat vorher den Hut nicht gegrüßt und musste auf Gesslers Befehl einen Apfel vom Kopf seines Sohnes schießen. Zuerst (Z. 1–5) ruft Gessler Tell zurück und spricht ihn auf den zweiten Pfeil an, den er gesehen hat. Dann (Z. 6–11) antwortet Tell ausweichend, doch Gessler lässt die Ausrede nicht gelten und sichert ihm sein Leben zu, wenn er die Wahrheit sagt. Schließlich (Z. 12–17) gesteht Tell, dass der Pfeil für Gessler bestimmt war, falls er seinen Sohn getroffen hätte.</p></div></div></div></div>
+<div class="note"><b>Hausaufgabe für Do 17.12.:</b> Ergänze deinen Text um je einen Satz zu Figurenverhalten (B), Sprache (C) und Wirkung (D). Mit Zitat und Zeile. Bringe ihn (Papier oder GoodNotes) mit. Wir geben uns am Donnerstag Rückmeldung.</div>
+
+<!-- ===== GoodNotes-Export v1 (Button + Hinweis) ===== -->
+<div class="gn-bar gn-noexport">
+ <button type="button" id="gn-btn" class="gn-btn">PDF für GoodNotes</button>
+ <button type="button" id="gn-share" class="gn-btn" hidden>Teilen → GoodNotes</button>
+ <span id="gn-msg" class="gn-msg" role="status"></span>
+</div>
+<style>
+.gn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:28px 0}
+.gn-btn{font:700 15px/1 system-ui,sans-serif;padding:12px 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.gn-btn[disabled]{opacity:.5;cursor:wait}
+.gn-msg{font-size:.9rem;opacity:.8}
+.gn-mirror{display:none;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.8em;padding:4px 2px;border-bottom:1px solid #888;font:inherit;color:inherit}
+@media print{
+ .gn-noexport{display:none!important}
+ textarea,select,input:not([type=checkbox]):not([type=radio]){display:none!important}
+ .gn-mirror{display:block!important}
+}
+</style>
+<script>
+/* GoodNotes-Export v1: Eintragungen -> A4-PDF -> Teilen (iPad: GoodNotes) | Download | Drucken */
+(function(){
+ var LIBS=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+           'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+ var nl=(document.documentElement.lang||'').slice(0,2)==='nl';
+ var T=nl?{btn:'PDF voor GoodNotes',busy:'PDF wordt gemaakt …',share:'Delen → GoodNotes',ready:'PDF klaar: tik op „Delen“ en kies GoodNotes.',dl:'PDF gedownload: open het en kies Delen → GoodNotes.',print:'Geen internet: kies in het afdrukvenster Delen → GoodNotes.'}
+          :{btn:'PDF für GoodNotes',busy:'PDF wird erstellt …',share:'Teilen → GoodNotes',ready:'PDF fertig: Auf „Teilen“ tippen und GoodNotes wählen.',dl:'PDF heruntergeladen: öffnen und Teilen → GoodNotes wählen.',print:'Kein Internet: im Druckfenster Teilen → GoodNotes wählen.'};
+ var btn=document.getElementById('gn-btn'),sbtn=document.getElementById('gn-share'),msg=document.getElementById('gn-msg');
+ btn.textContent=T.btn;sbtn.textContent=T.share;
+ function say(t){msg.textContent=t}
+ function load(src){return new Promise(function(ok,no){if(document.querySelector('script[src="'+src+'"]')&&(window.html2canvas&&src.indexOf('html2canvas')>-1||window.jspdf&&src.indexOf('jspdf')>-1))return ok();
+  var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+ function sync(){[].forEach.call(document.querySelectorAll('textarea,input,select'),function(el){
+  if(el.closest('.gn-noexport'))return;var t=(el.type||'').toLowerCase();
+  if(t==='checkbox'||t==='radio'){el.checked?el.setAttribute('checked',''):el.removeAttribute('checked');return}
+  if(/^(button|submit|reset|file|hidden|range|color|image)$/.test(t))return;
+  var v=el.tagName==='SELECT'?((el.options[el.selectedIndex]||{}).text||''):el.value;
+  if(el.tagName==='TEXTAREA')el.textContent=el.value;else if(el.tagName==='INPUT')el.setAttribute('value',el.value);
+  var m=el.nextElementSibling;if(!m||!m.classList.contains('gn-mirror')){m=document.createElement('div');m.className='gn-mirror';el.parentNode.insertBefore(m,el.nextSibling)}
+  m.textContent=v||' '})}
+ window.addEventListener('beforeprint',sync);
+ function css(withScreen){var out='';[].forEach.call(document.styleSheets,function(sh){var r;try{r=sh.cssRules}catch(e){return}
+  [].forEach.call(r,function(x){if(x.media&&x.cssRules){var mt=x.media.mediaText;if(/print/.test(mt))[].forEach.call(x.cssRules,function(y){out+=y.cssText+'\n'});else if(withScreen&&matchMedia(mt).matches)out+=x.cssText+'\n'}
+   else if(withScreen)out+=x.cssText+'\n'})});return out}
+ function svgCss(){var out='';function add(y){if(!y.selectorText)return;var sel=y.selectorText.split(',').map(function(x){x=x.trim();
+   return 'svg:root '+x+(/^[.\[:]/.test(x)?',svg:root'+x:'')}).join(',');out+=sel+'{'+y.style.cssText+'}\n'}
+  [].forEach.call(document.styleSheets,function(sh){var r;try{r=sh.cssRules}catch(e){return}
+   [].forEach.call(r,function(x){if(x.media&&x.cssRules){if(!/print/.test(x.media.mediaText))return}else return add(x)})});
+  [].forEach.call(document.styleSheets,function(sh){var r;try{r=sh.cssRules}catch(e){return}
+   [].forEach.call(r,function(x){if(x.media&&x.cssRules&&/print/.test(x.media.mediaText))[].forEach.call(x.cssRules,add)})});
+  return out+'svg:root *{animation:none!important;transition:none!important}'}
+ var LOOK='\n.gn-mirror{display:block!important}textarea,select,input:not([type=checkbox]):not([type=radio]){display:none!important}.gn-noexport{display:none!important}*,*:before,*:after{animation:none!important;transition:none!important}';
+ function look(on){var st=document.getElementById('gn-look');if(on&&!st){st=document.createElement('style');st.id='gn-look';st.textContent=css(false)+LOOK;document.head.appendChild(st)}
+  if(!on&&st)st.remove()}
+ function prep(doc){
+  [].forEach.call(doc.querySelectorAll('input[type=checkbox],input[type=radio]'),function(i){var cs=doc.defaultView.getComputedStyle(i),
+   w=Math.max(16,parseFloat(cs.width)||16),h=Math.max(16,parseFloat(cs.height)||16),b=doc.createElement('span');
+   b.textContent=i.checked?(i.type==='radio'?'●':'✓'):'';
+   b.style.cssText='display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:'+w+'px;height:'+h+'px;border:2px solid #333;background:#fff;color:#111;font:700 '+Math.round(h*0.62)+'px/1 system-ui,sans-serif;position:relative;z-index:1;border-radius:'+(i.type==='radio'?'50%':cs.borderRadius)+';margin:'+cs.margin+';vertical-align:middle';
+   i.parentNode.replaceChild(b,i)});
+  var defs=[].map.call(doc.querySelectorAll('svg defs'),function(d){return d.outerHTML}).join(''),sc=svgCss(),win=doc.defaultView;
+  [].forEach.call(doc.querySelectorAll('svg'),function(s){if(s.querySelector('use')&&!s.querySelector('defs'))s.insertAdjacentHTML('afterbegin',defs);
+   s.style.color=win.getComputedStyle(s).color;
+   var c=doc.createElementNS('http://www.w3.org/2000/svg','style');c.textContent=sc;s.insertBefore(c,s.firstChild)})}
+ function cut(ctx,w,y0,minY){for(var tol=0;tol<2;tol++)for(var y=y0;y>minY;y--){var d=ctx.getImageData(0,y,w,1).data,n=0;
+  for(var i=0;i<d.length;i+=12){if(Math.abs(d[i]-d[0])+Math.abs(d[i+1]-d[1])+Math.abs(d[i+2]-d[2])>30&&++n>tol*12)break}
+  if(n<=tol*12)return y}return y0}
+ function fname(){var n=document.querySelector('[data-gn-name],[data-k=naam],[name=naam],[name=name],#naam,#name');
+  var s=(document.title||'werkblad')+(n&&n.value?' - '+n.value:'');return s.replace(/[–—]/g,'-').replace(/[\\\/:*?"<>|]+/g,'').trim()+'.pdf'}
+ var file=null;
+ function deliver(){if(navigator.canShare&&navigator.canShare({files:[file]})){
+   navigator.share({files:[file],title:file.name}).then(function(){say('')}).catch(function(e){if(e&&e.name==='AbortError')return;sbtn.hidden=false;say(T.ready)});return}
+  var a=document.createElement('a'),u=URL.createObjectURL(file);a.href=u;a.download=file.name;a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},4000);say(T.dl)}
+ sbtn.onclick=deliver;
+ var sy=0;btn.onclick=function(){btn.disabled=true;sbtn.hidden=true;say(T.busy);sync();
+  Promise.all([load(LIBS[0]),load(LIBS[1])]).then(function(){
+   sy=window.scrollY;look(true);window.scrollTo(0,0);
+   var W=document.body.scrollWidth,est=document.body.scrollHeight,sc=Math.min(2,Math.sqrt(14e6/(W*est)));
+   return html2canvas(document.body,{scale:sc,scrollX:0,scrollY:0,backgroundColor:'#ffffff',onclone:prep,
+    ignoreElements:function(e){return e.classList&&e.classList.contains('gn-noexport')}})
+  }).then(function(cv){look(false);window.scrollTo(0,sy);
+   var J=window.jspdf.jsPDF,pdf=new J({unit:'mm',format:'a4'}),M=10,cw=190,ph=277,k=cv.width/cw,pp=Math.floor(ph*k),
+       ctx=cv.getContext('2d',{willReadFrequently:true}),y=0,first=true;
+   while(y<cv.height-4){var end=Math.min(y+pp,cv.height);if(end<cv.height)end=cut(ctx,cv.width,end,y+pp*0.7);
+    var h=end-y,c=document.createElement('canvas');c.width=cv.width;c.height=h;c.getContext('2d').drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+    if(!first)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',M,M,cw,h/k);first=false;y=end}
+   file=new File([pdf.output('blob')],fname(),{type:'application/pdf'});deliver();
+  }).catch(function(e){look(false);console.warn('GoodNotes-Export:',e);say(T.print);setTimeout(function(){window.print()},300)})
+  .then(function(){btn.disabled=false})};
+})();
+</script>
+<!-- ===== Ende GoodNotes-Export ===== -->
+<div class="foot">Dramentext: Friedrich Schiller, „Wilhelm Tell“ (1804), gemeinfrei. Auszug gekürzt, Zeilenzählung nur für diesen Auszug. Illustrationen: eigene Doodles.</div>
+</div><script>
+(function(){
+ /* Lösung per Knopf: erscheint 60 Sekunden, nachdem die Aufgabe sichtbar wurde */
+ var KEY='sol-'+location.pathname;var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+ document.querySelectorAll('.sol').forEach(function(s,i){var b=s.querySelector('button'),box=s.querySelector('.box');
+  function ready(){b.disabled=false;b.textContent='Lösungsvorschlag zeigen'}
+  b.disabled=true;b.textContent='Lösung gibt es gleich …';
+  if(saved[i]){ready()}else if('IntersectionObserver' in window){var t=null,io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!t){t=setTimeout(function(){saved[i]=1;save();ready()},60000);io.disconnect()}})},{threshold:.25});io.observe(s)}else{ready()}
+  b.addEventListener('click',function(){var o=box.classList.toggle('open');b.textContent=o?'Lösung verbergen':'Lösungsvorschlag zeigen'})})
+})();
+</script></body></html>
