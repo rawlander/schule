@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de" data-fach="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tell Std. 7 - Training und Rechtschreib-Diagnose</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+html{font-size:16pt;-webkit-text-size-adjust:100%;touch-action:pan-x pan-y pinch-zoom;scroll-snap-type:none!important}
+body{font-size:1rem;line-height:1.5}
+img,svg,video,canvas{max-width:100%;height:auto}
+</style>
+<script>
+window.ZOOM=(function(){var dpr0=window.devicePixelRatio||1;
+ function faktor(){return (window.devicePixelRatio||1)/dpr0}
+ function gezoomt(){return (window.visualViewport&&visualViewport.scale>1.05)||faktor()>1.05}
+ function darf(e){if(gezoomt())return false;if(!e)return true;
+  if(e.ctrlKey||e.metaKey||e.altKey)return false;
+  if(e.touches&&e.touches.length>1)return false;
+  if(e.type==='wheel'&&(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)))return false;
+  if(window.getSelection&&String(getSelection()).length)return false;
+  return true}
+ return {darf:darf,gezoomt:gezoomt,faktor:faktor}})();
+</script>
+<style>
+:root,[data-fach=de]{--fa:#7A5236;--fa2:#C8714E;--fa-hell:#F3EADB;--fa-hl:#E2B65A;--fa-linie:#CBB89A;--ink:#4A3F35;--papier:#FCF9F3;--salbei:#A9B98F;--ok:#1f7a45;--amber:#B45309}
+@media (prefers-color-scheme:dark){[data-fach=de]{--fa:#E0B48E;--papier:#1C1814;--fa-hell:#2A231C;--ink:#E4DACE}}
+*{box-sizing:border-box}
+body{font-family:Assistant,system-ui,sans-serif;color:var(--ink);background:var(--papier);margin:0}
+.wrap{max-width:48rem;margin:0 auto;padding:1.2rem 1rem 4rem}
+.kapu{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;font-size:.9rem;color:var(--fa)}
+.kapu b{background:var(--fa);color:#fff;border-radius:6px;padding:0 .5rem;font-size:1rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;border-bottom:2px solid var(--fa-linie);padding-bottom:.5rem;margin-bottom:.8rem;font-size:.9rem}
+.kicker{text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--fa2);font-size:.9rem;margin:0}
+h1{font-family:Cambria,Georgia,serif;color:var(--fa);font-size:1.9rem;line-height:1.15;margin:.2rem 0 .3rem}
+.sub{font-size:1.05rem;margin:0 0 .9rem}
+h2{font-family:Cambria,Georgia,serif;color:var(--fa);font-size:1.4rem;margin:1.8rem 0 .5rem;border-bottom:2px solid var(--fa-linie);padding-bottom:.2rem;display:flex;gap:.6rem;align-items:baseline}
+h2 .min{margin-left:auto;font-family:Assistant,sans-serif;font-size:.9rem;font-weight:700;background:var(--fa-hell);color:var(--fa);padding:.1rem .6rem;border-radius:999px;white-space:nowrap}
+h3{font-size:1.1rem;color:var(--fa);margin:1rem 0 .2rem}
+p{margin:.4rem 0}
+.goal{background:var(--fa-hell);border-left:6px solid var(--fa2);border-radius:8px;padding:.7rem 1rem;margin:.8rem 0}
+.goal b.l{display:block;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;color:var(--fa2)}
+.goal ul{margin:.2rem 0 0;padding-left:1.2rem}
+.task{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:.7rem;background:#fff;border:1px solid var(--fa-linie);border-left:6px solid var(--fa2);border-radius:8px;padding:.7rem .9rem;margin:.8rem 0}
+.task .no{background:var(--fa2);color:#fff;font-weight:800;width:2.1rem;height:2.1rem;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.task .q{font-weight:700}
+.task ul,.task ol{margin:.3rem 0;padding-left:1.3rem}
+textarea,input[type=text]{font:inherit;width:100%;border:1.5px solid var(--fa-linie);border-radius:6px;padding:.4rem .5rem;background:#fff;color:#222}
+textarea{min-height:5.5rem;resize:vertical;line-height:2}
+.ln textarea{background-image:linear-gradient(transparent calc(2em - 1px),#CBB89A calc(2em - 1px));background-size:100% 2em;background-attachment:local}
+table{width:100%;border-collapse:collapse;font-size:.95rem;margin:.6rem 0}
+.tw{overflow-x:auto}
+th,td{border:1px solid var(--fa-linie);padding:.4rem .5rem;text-align:left;vertical-align:top}
+th{background:var(--fa);color:#fff;font-size:.9rem}
+td.f{font-weight:700;background:var(--fa-hell)}
+td input[type=text],td textarea{min-width:5rem}
+.chip{display:inline-block;background:var(--salbei);border-radius:999px;padding:.05rem .7rem;margin:.1rem .2rem .1rem 0;font-weight:700;font-size:.9rem}
+.note{background:#FFF4D6;border:1px solid #E5C77A;border-radius:8px;padding:.6rem .9rem;margin:.8rem 0;font-size:.95rem}
+.note.sand{background:var(--fa-hell);border-color:var(--fa-linie)}
+.szene{background:#fff;border:1px solid var(--fa-linie);border-radius:8px;padding:.7rem 1rem .8rem 2.6rem;font-family:Cambria,Georgia,serif;line-height:1.5;margin:.8rem 0}
+.szene .v{display:block;position:relative}
+.szene .v[data-n]::before{content:attr(data-n);position:absolute;left:-2.1rem;width:1.7rem;text-align:right;font-family:Assistant,sans-serif;font-size:.9rem;color:var(--fa2);font-weight:800}
+.szene .w{display:block;font-family:Assistant,sans-serif;font-weight:800;font-size:.9rem;letter-spacing:.06em;color:var(--fa);margin-top:.4rem}
+.szene em{color:#6b5a4a}
+.sol{margin-top:.5rem}
+.sol button{font:inherit;font-weight:700;font-size:.9rem;border:2px solid var(--fa2);background:transparent;color:var(--fa2);border-radius:999px;padding:.25rem .9rem;cursor:pointer}
+.sol button[disabled]{opacity:.45;cursor:wait}
+.sol .box{display:none;margin-top:.4rem;border-left:5px solid var(--fa-hl);background:var(--fa-hell);border-radius:6px;padding:.5rem .8rem;font-size:.95rem}
+.sol .box.open{display:block}
+.sol .box p{margin:.3rem 0}
+.role{display:inline-block;background:var(--fa);color:#fff;border-radius:6px;padding:0 .5rem;font-weight:800;margin-right:.4rem}
+.fig{max-width:22rem;margin:.5rem auto}
+.fig svg{width:100%}
+.ink{fill:none;stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.ink2{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.inkf{fill:var(--ink)}
+.f1{fill:var(--fa-hl);opacity:.75}.f2{fill:var(--salbei);opacity:.8}.f3{fill:var(--fa-hell)}
+.wh{fill:#fff;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}.pen{fill:none;stroke:var(--fa2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.lbl{font-family:Assistant,sans-serif;font-weight:800;fill:var(--ink)}
+.fx{animation:none}
+.foot{margin-top:2rem;font-size:.9rem;opacity:.85;border-top:2px solid var(--fa-linie);padding-top:.6rem}
+.badge{font-weight:800}.ok{color:var(--ok)}.amb{color:var(--amber)}
+@media print{
+ body{background:#fff}.wrap{max-width:none;padding:0}
+ .sol button,.gn-noexport{display:none!important}
+ .sol .box.open{display:block}
+ h2{break-after:avoid}.task,.szene{break-inside:avoid}
+}
+</style></head><body><div class="wrap">
+<div class="top"><span class="kapu"><b>Kapu</b> Deutsch 8c</span><span>Tell – Held, Tyrann, Tat</span></div>
+<p class="kicker">Stunde 7 · Do 17.12.2026</p><h1>Training, Klassenarbeit und Rechtschreibtraining</h1><p class="sub">Vierergruppen: Schreibkonferenz, Mittel – Beleg – Wirkung, Diagnosediktat</p>
+<div style="margin:.4rem 0 .8rem"><label>Name: <input type="text" data-gn-name placeholder="Dein Name" style="width:16rem"></label></div>
+<div class="goal"><b class="l">Ich kann nach dieser Stunde …</b><ul><li>Aufbau, Bewertung und Zeitplan der Klassenarbeit nennen</li><li>Sprachliche Mittel mit Beleg und Wirkung erläutern und zu einem Absatz zusammenfügen</li><li>mein Rechtschreib-Profil auswerten und mein Training planen</li></ul></div>
+<p><span class="chip">7 Min. Die Klassenarbeit: Aufbau, Bewertung, Zeitplan</span><span class="chip">15 Min. Schreibkonferenz zu den Hausaufgaben</span><span class="chip">15 Min. Training Baustein 4: Mittel – Beleg – Wirkung</span><span class="chip">25 Min. Rechtschreibtraining: Diagnose und Mappe</span><span class="chip">5 Min. Abschluss: Selbsteinschätzung</span></p>
+
+<h2>Die Klassenarbeit am Mo 21.12. <span class="min">7 Min.</span></h2>
+<p>In der ersten Stunde (67 Minuten) bekommst du eine Dramenszene aus „Wilhelm Tell“, die wir nicht im Unterricht gelesen haben, mit Zeilennummern. Du schreibst eine <b>Szenenanalyse</b>. Die Aufgaben folgen den fünf Bausteinen.</p>
+<div class="tw"><table><tr><th>Aufgabe</th><th>Baustein</th><th>Was ist gefragt?</th><th>Punkte</th><th>Zeit</th></tr><tr><td class="f">Aufgabe 1</td><td>Bausteine 1 und 2</td><td>Einordnung in den Handlungsverlauf, Gesprächsverlauf in Sinnabschnitten</td><td>10</td><td>ca. 10 Min.</td></tr><tr><td class="f">Aufgabe 2</td><td>Baustein 3</td><td>Verhalten der Figuren, Beziehung zueinander</td><td>14</td><td>ca. 15 Min.</td></tr><tr><td class="f">Aufgabe 3</td><td>Baustein 4</td><td>Sprachliche Gestaltung und Wirkung (Mittel – Beleg – Wirkung)</td><td>14</td><td>ca. 15 Min.</td></tr><tr><td class="f">Aufgabe 4</td><td>Baustein 5 (Wahl)</td><td>a) Bedeutung der Szene für das Drama beurteilen oder b) Perspektivwechsel (Gedanken einer Figur schreiben)</td><td>12</td><td>ca. 15 Min.</td></tr></table></div>
+<div class="note sand"><b>Bewertung (100 Punkte):</b> Inhalt 50 · Darstellung (Aufbau, Ausdruck) 30 · Sprachrichtigkeit 20 · Aufgabe 4: du wählst a) oder b).</div>
+<h3>Dein Zeitplan in der Arbeit</h3>
+<div class="tw"><table><tr><th>Zeit</th><th>Was?</th></tr><tr><td class="f">7 Min.</td><td>Szene lesen, Sinnabschnitte markieren</td></tr><tr><td class="f">10 Min.</td><td>Aufgabe 1</td></tr><tr><td class="f">15 Min.</td><td>Aufgabe 2</td></tr><tr><td class="f">15 Min.</td><td>Aufgabe 3</td></tr><tr><td class="f">15 Min.</td><td>Aufgabe 4 (nur eine Variante)</td></tr><tr><td class="f">5 Min.</td><td>Überarbeiten: Wortgrenzen, Endungen, das/dass und Kommas, Groß und klein</td></tr></table></div>
+<div class="task"><div class="no">1</div><div><div class="q">Welche Fragen hast du noch zur Klassenarbeit? Notiere mindestens eine.</div><div class="ln"><textarea rows="3" placeholder=""></textarea></div></div></div>
+
+<h2>Schreibkonferenz in der Vierergruppe <span class="min">15 Min.</span></h2>
+<p><b>Ablauf:</b> Legt eure Hausaufgabentexte (Papier oder GoodNotes) in die Mitte. Jede Person liest reihum drei Texte der anderen (je 3 Minuten) und füllt das Raster aus. Danach bekommt ihr eure Texte zurück und verbessert zwei Stellen. Wer keinen Text hat, schreibt in den ersten Minuten einen Absatz zu Baustein 3 oder 4 der Szene aus Stunde 6.</p>
+<div class="tw"><table><tr><th>Text</th><th>Basissatz mit Autor, Titel, Akt/Szene, Thema</th><th>Präsens</th><th>Zitat mit Zeile (Z. …)</th><th>Fachbegriff genutzt</th><th>Mittel – Beleg – Wirkung vollständig</th></tr><tr><td><input type="text" style="width:8rem" placeholder="Text von …" aria-label="Text von"></td><td style="text-align:center"><input type="checkbox" aria-label="Kriterium erfüllt"></td><td style="text-align:center"><input type="checkbox" aria-label="Kriterium erfüllt"></td><td style="text-align:center"><input type="checkbox" aria-label="Kriterium erfüllt"></td><td style="text-align:center"><input type="checkbox" aria-label="Kriterium erfüllt"></td><td style="text-align:center"><input type="checkbox" aria-label="Kriterium erfüllt"></td></tr><tr><td><input type="text" style="width:8rem" placeholder="Text von …" aria-label="Text von"></td><td style="text-align:center"><input type="checkbox" aria-label="Kriterium erfüllt"></td><td style="text-align:center"><input type="checkbox" aria-label="Kriterium erfüllt"></td><td style="text-align:center"><input type="checkbox" aria-label="Kriterium erfüllt"></td><td style="text-align:center"><input type="checkbox" aria-label="Kriterium erfüllt"></td><td style="text-align:center"><input type="checkbox" aria-label="Kriterium erfüllt"></td></tr><tr><td><input type="text" style="width:8rem" placeholder="Text von …" aria-label="Text von"></td><td style="text-align:center"><input type="checkbox" aria-label="Kriterium erfüllt"></td><td style="text-align:center"><input type="checkbox" aria-label="Kriterium erfüllt"></td><td style="text-align:center"><input type="checkbox" aria-label="Kriterium erfüllt"></td><td style="text-align:center"><input type="checkbox" aria-label="Kriterium erfüllt"></td><td style="text-align:center"><input type="checkbox" aria-label="Kriterium erfüllt"></td></tr></table></div>
+<div class="task"><div class="no">2</div><div><div class="q">Schreibe zu einem Text einen Stern (das ist gut) und einen Wunsch (das kann besser werden).</div><div class="ln"><textarea rows="3" placeholder="Stern: … Wunsch: …"></textarea></div></div></div>
+<div class="task"><div class="no">3</div><div><div class="q">Welche zwei Stellen verbesserst du in deinem eigenen Text? Notiere die neuen Sätze.</div><div class="ln"><textarea rows="4" placeholder=""></textarea></div></div></div>
+
+<h2>Training Baustein 4: Mittel – Beleg – Wirkung <span class="min">15 Min.</span></h2>
+<div class="note sand"><b>Formel:</b> Das Mittel … („…“, Z. …) bewirkt, dass … · Ein Mittel ohne Wirkung zählt in der Arbeit kaum. · Auch: Präsens und Zeile angeben.</div>
+<p>Der Ausschnitt stammt aus dem Apfelschuss (III,3), kurz vor dem Schuss. Lest ihn einmal in der Vierergruppe mit verteilten Rollen. Danach übernimmt jede Person eine Karte (1 bis 4).</p>
+<div class="szene"><span class="w">GESSLER</span><span class="v" data-n="1">Nun Tell! Weil du den Apfel triffst vom Baume</span><span class="v" data-n="2">Auf hundert Schritte, so wirst du deine Kunst</span><span class="v" data-n="3">Vor mir bewähren müssen – Nimm die Armbrust –</span><span class="v" data-n="4">Du hast sie gleich zur Hand – und mach dich fertig,</span><span class="v" data-n="5">Einen Apfel von des Knaben Kopf zu schießen –</span><span class="v" data-n="6">Doch will ich raten, ziele gut, dass du</span><span class="v" data-n="7">Den Apfel treffest auf den ersten Schuss,</span><span class="v" data-n="8">Denn fehlst du ihn, so ist dein Kopf verloren.</span><span class="v"><em>(Alle geben Zeichen des Schreckens.)</em></span><span class="w">TELL</span><span class="v" data-n="9">Herr – Welches Ungeheure sinnet Ihr</span><span class="v" data-n="10">Mir an – Ich soll vom Haupte meines Kindes –</span><span class="v" data-n="11">– Nein, nein doch, lieber Herr, das kömmt Euch nicht</span><span class="v" data-n="12">Zu Sinn – Verhüt’s der gnäd’ge Gott – das könnt Ihr</span><span class="v" data-n="13">Im Ernst von einem Vater nicht begehren!</span><span class="w">GESSLER</span><span class="v" data-n="14">Du wirst den Apfel schießen von dem Kopf</span><span class="v" data-n="15">Des Knaben – Ich begehr’s und will’s.</span><span class="w">TELL</span><span class="v" data-n="16">Ich soll</span><span class="v" data-n="17">Mit meiner Armbrust auf das liebe Haupt</span><span class="v" data-n="18">Des eignen Kindes zielen – Eher sterb ich!</span><span class="w">GESSLER</span><span class="v" data-n="19">Du schießest oder stirbst mit deinem Knaben.</span></div>
+<h3><span class="role">1</span> Imperative (Befehle)</h3><div class="task"><div class="no">K1</div><div><div class="q">Suche in Gesslers erster Rede die Befehle. Notiere zwei Belege mit Zeile. Notiere Mittel, Beleg mit Zeile und Wirkung.</div><div class="ln"><textarea rows="4" placeholder=""></textarea></div><div class="sol"><button type="button">Lösung gibt es gleich …</button><div class="box"><p><b>Mittel:</b> Imperative: „Nimm die Armbrust“ (Z. 3), „mach dich fertig“ (Z. 4), „ziele gut“ (Z. 6).</p><p><b>Wirkung:</b> Gessler gibt Befehle und duldet keinen Widerspruch. Seine Macht über Tell wird deutlich.</p></div></div></div></div><h3><span class="role">2</span> Drohung im Bedingungssatz</h3><div class="task"><div class="no">K2</div><div><div class="q">Suche den Satz, in dem Gessler Tell droht. Welche Bedingung, welche Folge? Notiere Mittel, Beleg mit Zeile und Wirkung.</div><div class="ln"><textarea rows="4" placeholder=""></textarea></div><div class="sol"><button type="button">Lösung gibt es gleich …</button><div class="box"><p><b>Mittel:</b> Bedingungssatz: „Denn fehlst du ihn, so ist dein Kopf verloren.“ (Z. 8). Bedingung: Tell verfehlt den Apfel. Folge: Tell stirbt.</p><p><b>Wirkung:</b> Die Drohung ist klar und kalt formuliert. Der Druck auf Tell steigt, die Zuschauer spüren die Gefahr.</p></div></div></div></div><h3><span class="role">3</span> Abbrüche und Gedankenstriche</h3><div class="task"><div class="no">K3</div><div><div class="q">Untersuche Tells Rede (Z. 9 bis 13). Wo bricht er ab, wo wiederholt er sich? Notiere Mittel, Beleg mit Zeile und Wirkung.</div><div class="ln"><textarea rows="4" placeholder=""></textarea></div><div class="sol"><button type="button">Lösung gibt es gleich …</button><div class="box"><p><b>Mittel:</b> Abbrüche und Gedankenstriche: „Mir an – Ich soll vom Haupte meines Kindes –“ (Z. 10), „– Nein, nein doch“ (Z. 11).</p><p><b>Wirkung:</b> Tell findet keine Worte und ringt um Fassung. Man spürt sein Entsetzen, und die Zuschauer fühlen mit ihm.</p></div></div></div></div><h3><span class="role">4</span> Kurzer Satz, Gegensatz</h3><div class="task"><div class="no">K4</div><div><div class="q">Untersuche Gesslers letzten Satz (Z. 19). Wie ist er gebaut, was bleibt Tell übrig? Notiere Mittel, Beleg mit Zeile und Wirkung.</div><div class="ln"><textarea rows="4" placeholder=""></textarea></div><div class="sol"><button type="button">Lösung gibt es gleich …</button><div class="box"><p><b>Mittel:</b> Kurzer Satz mit Gegensatz: „Du schießest oder stirbst mit deinem Knaben.“ (Z. 19). Zwei Möglichkeiten, aber keine echte Wahl.</p><p><b>Wirkung:</b> Gessler nimmt Tell jede Wahl. Die Zwangslage ist am Ende ausweglos, die Szene erreicht ihren Spannungshöhepunkt.</p></div></div></div></div>
+<div class="fig"><svg viewBox="0 0 400 320" role="img" aria-label="Lupe über einem Textzeile"><g>
+<path class="f3" d="M30 60 H300 V250 H30Z"/><path class="wh" d="M30 60 H300 V250 H30Z" style="fill:none"/>
+<path class="ink2" d="M56 100 H260 M56 130 H240 M56 160 H270 M56 190 H220 M56 220 H250"/>
+<path class="pen" d="M116 130 Q150 118 190 130"/>
+<g class="fx"><circle class="f1" cx="270" cy="170" r="52"/><circle class="wh" cx="266" cy="166" r="50" style="fill:none"/><path class="ink" d="M302 206 L356 270"/></g></g></svg></div>
+<div class="task"><div class="no">4</div><div><div class="q">Setzt in der Gruppe eure vier Ergebnisse zu <b>einem</b> Absatz zusammen (Baustein 4, 6 bis 8 Zeilen). Beginnt mit einem Satz, der sagt, was die Sprache zeigt.</div><div class="ln"><textarea rows="8" placeholder="Die Sprache der Szene zeigt …"></textarea></div><div class="sol"><button type="button">Lösung gibt es gleich …</button><div class="box"><p>Die Sprache der Szene zeigt das Machtgefälle zwischen Gessler und Tell. Gessler gibt Befehle („Nimm die Armbrust“, Z. 3; „ziele gut“, Z. 6) und droht in einem Bedingungssatz („Denn fehlst du ihn, so ist dein Kopf verloren“, Z. 8). Dadurch wirkt er kalt und überlegen. Tell dagegen spricht in Abbrüchen („Mir an – Ich soll vom Haupte meines Kindes –“, Z. 10). Das zeigt, wie entsetzt er ist. Am Ende nimmt Gessler ihm mit dem kurzen Satz „Du schießest oder stirbst mit deinem Knaben“ (Z. 19) jede Wahl.</p></div></div></div></div>
+
+<h2>Rechtschreibtraining: Diagnose und Mappe <span class="min">25 Min.</span></h2>
+<p>Die Rechtschreibmappe „Tells Weg zur Rechtschreibung“ hat zehn Stationen. Du trainierst <b>nur das, was du brauchst</b>. Ablauf: <b>1. Diagnose</b> (Diktat) → <b>2. Auswertung</b> → <b>3. Training zu Hause</b> in den Ferien → <b>4. Kontrolle</b> mit einem zweiten Diktat im Januar.</p>
+<div class="fig"><svg viewBox="0 0 420 320" role="img" aria-label="Weg mit zehn Stationen"><g>
+<path class="f2" d="M20 270 Q100 230 190 262 Q290 296 400 240 L400 310 L20 310Z"/>
+<path class="pen" d="M40 250 Q110 190 170 220 Q240 250 290 190 Q340 140 390 170" stroke-dasharray="6 8"/>
+<circle class="wh" cx="52" cy="244" r="15"/><circle class="wh" cx="120" cy="204" r="15"/><circle class="wh" cx="190" cy="228" r="15"/><circle class="wh" cx="262" cy="212" r="15"/><circle class="wh" cx="330" cy="156" r="15"/><circle class="wh" cx="388" cy="168" r="15"/>
+<text class="lbl" x="45" y="250" font-size="16">1</text><text class="lbl" x="113" y="210" font-size="16">2</text><text class="lbl" x="183" y="234" font-size="16">3</text><text class="lbl" x="255" y="218" font-size="16">4</text><text class="lbl" x="323" y="162" font-size="16">…</text><text class="lbl" x="378" y="174" font-size="16">10</text>
+<g class="fx"><path class="ink" d="M200 110 L204 40"/><path class="wh" d="M204 40 L260 54 L206 72Z"/></g>
+<text class="lbl" x="30" y="60" font-size="30">Tells Weg</text></g></svg></div>
+<div class="task"><div class="no">5</div><div><div class="q">Eingangsdiktat A: Schreibe das Diktat in dein Heft oder auf eine GoodNotes-Seite. Die Lehrkraft diktiert in Sinnabschnitten, du hörst einmal zu, schreibst und liest einmal gegen. (Etwa 8 Minuten)</div><div class="ln"><textarea rows="10" placeholder="Hier oder im Heft schreiben …"></textarea></div></div></div>
+<p><b>Auswertung (7 Minuten):</b> Vergleiche dein Diktat mit der Lösung auf der Folie. Trage in der Tabelle ein, wie viele Fehler du bei den Zielwörtern jeder Station hattest. Bei <b>zwei oder mehr Fehlern</b> wird die Station für dich <b>Pflicht</b>, die anderen sind freiwillig.</p>
+<div class="tw"><table class="stat"><tr><th>Nr.</th><th>Thema</th><th>Zielwörter im Diktat</th><th>Mögl.</th><th>Meine Fehler</th><th>Pflicht?</th></tr><tr><td class="f">1</td><td>Kurz oder lang? (Dehnung)</td><td>Fahrt, Wellen</td><td>2</td><td><input type="number" class="fehl" min="0" max="2" style="width:4.5rem" aria-label="Fehler Station 1"></td><td class="pf" data-n="1"></td></tr><tr><td class="f">2</td><td>s, ss oder ß?</td><td>lässt, grüßen, müssen, Schuss</td><td>4</td><td><input type="number" class="fehl" min="0" max="4" style="width:4.5rem" aria-label="Fehler Station 2"></td><td class="pf" data-n="2"></td></tr><tr><td class="f">3</td><td>das oder dass?</td><td>das Volk, befiehlt, dass</td><td>2</td><td><input type="number" class="fehl" min="0" max="2" style="width:4.5rem" aria-label="Fehler Station 3"></td><td class="pf" data-n="3"></td></tr><tr><td class="f">4</td><td>Groß oder klein?</td><td>Nacht, Schwören</td><td>2</td><td><input type="number" class="fehl" min="0" max="2" style="width:4.5rem" aria-label="Fehler Station 4"></td><td class="pf" data-n="4"></td></tr><tr><td class="f">5</td><td>wieder oder wider? (seit/seid)</td><td>Seit, Widerstand</td><td>2</td><td><input type="number" class="fehl" min="0" max="2" style="width:4.5rem" aria-label="Fehler Station 5"></td><td class="pf" data-n="5"></td></tr><tr><td class="f">6</td><td>Kommas</td><td>vorbei, ohne, Männer, um, Tod, indem</td><td>3</td><td><input type="number" class="fehl" min="0" max="3" style="width:4.5rem" aria-label="Fehler Station 6"></td><td class="pf" data-n="6"></td></tr><tr><td class="f">7</td><td>b, d, g oder p, t, k? (verlängern)</td><td>Landvögten, Tod, Landvogt</td><td>3</td><td><input type="number" class="fehl" min="0" max="3" style="width:4.5rem" aria-label="Fehler Station 7"></td><td class="pf" data-n="7"></td></tr><tr><td class="f">8</td><td>e oder ä, eu oder äu?</td><td>Hände, Bäumen</td><td>2</td><td><input type="number" class="fehl" min="0" max="2" style="width:4.5rem" aria-label="Fehler Station 8"></td><td class="pf" data-n="8"></td></tr><tr><td class="f">9</td><td>Zusammen oder getrennt?</td><td>zu grüßen, zu handeln, nach Hause</td><td>3</td><td><input type="number" class="fehl" min="0" max="3" style="width:4.5rem" aria-label="Fehler Station 9"></td><td class="pf" data-n="9"></td></tr><tr><td class="f">10</td><td>Fachwörter fürs Drama</td><td>Schauspiel</td><td>1</td><td><input type="number" class="fehl" min="0" max="1" style="width:4.5rem" aria-label="Fehler Station 10"></td><td class="pf" data-n="10"></td></tr></table></div>
+<p class="note sand"><b>Meine Pflichtstationen:</b> <span id="pflichtliste">(noch offen)</span></p>
+<div class="task"><div class="no">6</div><div><div class="q">Wie sieht dein Profil aus? Kreuze an oder schreibe auf, was zu dir passt (mehrere sind möglich).</div><div class="tw"><table><tr><th>Profil</th><th>Das bedeutet</th><th>Stationen</th><th>Tipp</th></tr><tr><td class="f">Tempo-Profil</td><td>Flüchtigkeit unter Zeitdruck</td><td>Stationen 4, 9, 1</td><td>Dazu der Sprint-Text und die drei Tempo-Stufen: erst in Ruhe, dann mit Eieruhr, dann im Sprint mit Prüfzeit.</td></tr><tr><td class="f">Regel-Profil</td><td>Regeln noch unsicher</td><td>Stationen 3, 6, 2, 5</td><td>Merkkarte und Proben ernst nehmen. Beim Abschreiben die Probe laut sprechen.</td></tr><tr><td class="f">Ableitungs-Profil</td><td>Hören und Schreiben passen nicht zusammen</td><td>Stationen 7, 8, 1</td><td>Verlängern und Verwandte suchen als feste Gewohnheit aufbauen.</td></tr><tr><td class="f">Fachsprache-Profil</td><td>Analysewörter</td><td>Station 10</td><td>Passt zur Tell-Reihe und zur Klassenarbeit.</td></tr></table></div><div class="ln"><textarea rows="2" placeholder="Mein Profil: …"></textarea></div></div></div>
+<h3>So läuft das Training zu Hause (5 Minuten Erläuterung)</h3>
+<ul><li>Pro Station: Merkkarte lesen, Text abschreiben, Übungen A und B, Selbstkontrolle mit dem Lösungsheft.</li>
+<li>Etwa 15 Minuten pro Station. Es reicht, wenn du in den Ferien jede Pflichtstation einmal schaffst.</li>
+<li>Das Übungsheft passt für GoodNotes (lange Linien, weite Lücken).</li>
+<li>Sicher? Dann machst du das Zusatzheft freiwillig.</li></ul>
+<div class="tw"><table><tr><th>Wann?</th><th>Was?</th></tr><tr><td class="f">Woche 1</td><td>Station 3 (das oder dass) und Station 6 (Kommas)</td></tr><tr><td class="f">Woche 2</td><td>Stationen 2, 4 und 9 im Wechsel, je 15 Minuten. Einmal pro Woche ein Partnerdiktat.</td></tr><tr><td class="f">Woche 3</td><td>Stationen 1, 5 und 7. Sprint-Text mit Eieruhr.</td></tr><tr><td class="f">Woche 4</td><td>Stationen 8 und 10, Fehlerwörter-Kartei, dann Ausgangsdiktat B (Stunde im Januar) und Vergleich mit Diktat A.</td></tr></table></div>
+<div class="task"><div class="no">7</div><div><div class="q">Plane dein Training: Welche Stationen machst du zuerst? Wann schaffst du 15 Minuten am Stück?</div><div class="ln"><textarea rows="3" placeholder=""></textarea></div></div></div>
+
+<h2>Abschluss <span class="min">5 Min.</span></h2>
+<p>Wie sicher bist du bei den fünf Bausteinen? Schreibe: <b>sicher</b>, <b>fast</b> oder <b>übe ich noch</b>.</p>
+<div class="tw"><table><tr><th>Baustein</th><th>Thema</th><th>Mein Stand</th></tr><tr><td class="f">Baustein 1</td><td>Einleitung und Einordnung</td><td><input type="text" style="width:11rem" placeholder="sicher / fast / übe ich"></td></tr><tr><td class="f">Baustein 2</td><td>Gesprächsverlauf</td><td><input type="text" style="width:11rem" placeholder="sicher / fast / übe ich"></td></tr><tr><td class="f">Baustein 3</td><td>Figurenverhalten</td><td><input type="text" style="width:11rem" placeholder="sicher / fast / übe ich"></td></tr><tr><td class="f">Baustein 4</td><td>Sprache und Wirkung</td><td><input type="text" style="width:11rem" placeholder="sicher / fast / übe ich"></td></tr><tr><td class="f">Baustein 5</td><td>Funktion und Wirkung</td><td><input type="text" style="width:11rem" placeholder="sicher / fast / übe ich"></td></tr></table></div>
+<div class="task"><div class="no">8</div><div><div class="q">Welchen Baustein übst du bis Montag noch einmal? Wie?</div><div class="ln"><textarea rows="3" placeholder=""></textarea></div></div></div>
+<div class="note"><b>Bis Mo 21.12.:</b> Bausteine wiederholen (Satzanfänge und Formel Mittel – Beleg – Wirkung), Merkkarten von Station 3 und 6 lesen. Mach genug Pausen und schlafe ausreichend. Du bist gut vorbereitet.</div>
+<script>
+(function(){var inp=document.querySelectorAll('input.fehl');function upd(){var pflicht=[];inp.forEach(function(i,k){var n=k+1,v=parseInt(i.value,10);var c=document.querySelector('td.pf[data-n="'+n+'"]');if(!c)return;if(isNaN(v)){c.textContent='';return}if(v>=2){c.textContent='Pflicht';c.style.fontWeight='800';c.style.color='#B45309';pflicht.push(n)}else{c.textContent=v===0?'sicher':'freiwillig';c.style.fontWeight='400';c.style.color=''}});var o=document.getElementById('pflichtliste');if(o)o.textContent=pflicht.length?pflicht.join(', '):'(noch offen)'}
+inp.forEach(function(i){i.addEventListener('input',upd)});upd()})();
+</script>
+
+<!-- ===== GoodNotes-Export v1 (Button + Hinweis) ===== -->
+<div class="gn-bar gn-noexport">
+ <button type="button" id="gn-btn" class="gn-btn">PDF für GoodNotes</button>
+ <button type="button" id="gn-share" class="gn-btn" hidden>Teilen → GoodNotes</button>
+ <span id="gn-msg" class="gn-msg" role="status"></span>
+</div>
+<style>
+.gn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:28px 0}
+.gn-btn{font:700 15px/1 system-ui,sans-serif;padding:12px 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.gn-btn[disabled]{opacity:.5;cursor:wait}
+.gn-msg{font-size:.9rem;opacity:.8}
+.gn-mirror{display:none;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.8em;padding:4px 2px;border-bottom:1px solid #888;font:inherit;color:inherit}
+@media print{
+ .gn-noexport{display:none!important}
+ textarea,select,input:not([type=checkbox]):not([type=radio]){display:none!important}
+ .gn-mirror{display:block!important}
+}
+</style>
+<script>
+/* GoodNotes-Export v1: Eintragungen -> A4-PDF -> Teilen (iPad: GoodNotes) | Download | Drucken */
+(function(){
+ var LIBS=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+           'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+ var nl=(document.documentElement.lang||'').slice(0,2)==='nl';
+ var T=nl?{btn:'PDF voor GoodNotes',busy:'PDF wordt gemaakt …',share:'Delen → GoodNotes',ready:'PDF klaar: tik op „Delen“ en kies GoodNotes.',dl:'PDF gedownload: open het en kies Delen → GoodNotes.',print:'Geen internet: kies in het afdrukvenster Delen → GoodNotes.'}
+          :{btn:'PDF für GoodNotes',busy:'PDF wird erstellt …',share:'Teilen → GoodNotes',ready:'PDF fertig: Auf „Teilen“ tippen und GoodNotes wählen.',dl:'PDF heruntergeladen: öffnen und Teilen → GoodNotes wählen.',print:'Kein Internet: im Druckfenster Teilen → GoodNotes wählen.'};
+ var btn=document.getElementById('gn-btn'),sbtn=document.getElementById('gn-share'),msg=document.getElementById('gn-msg');
+ btn.textContent=T.btn;sbtn.textContent=T.share;
+ function say(t){msg.textContent=t}
+ function load(src){return new Promise(function(ok,no){if(document.querySelector('script[src="'+src+'"]')&&(window.html2canvas&&src.indexOf('html2canvas')>-1||window.jspdf&&src.indexOf('jspdf')>-1))return ok();
+  var s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+ function sync(){[].forEach.call(document.querySelectorAll('textarea,input,select'),function(el){
+  if(el.closest('.gn-noexport'))return;var t=(el.type||'').toLowerCase();
+  if(t==='checkbox'||t==='radio'){el.checked?el.setAttribute('checked',''):el.removeAttribute('checked');return}
+  if(/^(button|submit|reset|file|hidden|range|color|image)$/.test(t))return;
+  var v=el.tagName==='SELECT'?((el.options[el.selectedIndex]||{}).text||''):el.value;
+  if(el.tagName==='TEXTAREA')el.textContent=el.value;else if(el.tagName==='INPUT')el.setAttribute('value',el.value);
+  var m=el.nextElementSibling;if(!m||!m.classList.contains('gn-mirror')){m=document.createElement('div');m.className='gn-mirror';el.parentNode.insertBefore(m,el.nextSibling)}
+  m.textContent=v||' '})}
+ window.addEventListener('beforeprint',sync);
+ function css(withScreen){var out='';[].forEach.call(document.styleSheets,function(sh){var r;try{r=sh.cssRules}catch(e){return}
+  [].forEach.call(r,function(x){if(x.media&&x.cssRules){var mt=x.media.mediaText;if(/print/.test(mt))[].forEach.call(x.cssRules,function(y){out+=y.cssText+'\n'});else if(withScreen&&matchMedia(mt).matches)out+=x.cssText+'\n'}
+   else if(withScreen)out+=x.cssText+'\n'})});return out}
+ function svgCss(){var out='';function add(y){if(!y.selectorText)return;var sel=y.selectorText.split(',').map(function(x){x=x.trim();
+   return 'svg:root '+x+(/^[.\[:]/.test(x)?',svg:root'+x:'')}).join(',');out+=sel+'{'+y.style.cssText+'}\n'}
+  [].forEach.call(document.styleSheets,function(sh){var r;try{r=sh.cssRules}catch(e){return}
+   [].forEach.call(r,function(x){if(x.media&&x.cssRules){if(!/print/.test(x.media.mediaText))return}else return add(x)})});
+  [].forEach.call(document.styleSheets,function(sh){var r;try{r=sh.cssRules}catch(e){return}
+   [].forEach.call(r,function(x){if(x.media&&x.cssRules&&/print/.test(x.media.mediaText))[].forEach.call(x.cssRules,add)})});
+  return out+'svg:root *{animation:none!important;transition:none!important}'}
+ var LOOK='\n.gn-mirror{display:block!important}textarea,select,input:not([type=checkbox]):not([type=radio]){display:none!important}.gn-noexport{display:none!important}*,*:before,*:after{animation:none!important;transition:none!important}';
+ function look(on){var st=document.getElementById('gn-look');if(on&&!st){st=document.createElement('style');st.id='gn-look';st.textContent=css(false)+LOOK;document.head.appendChild(st)}
+  if(!on&&st)st.remove()}
+ function prep(doc){
+  [].forEach.call(doc.querySelectorAll('input[type=checkbox],input[type=radio]'),function(i){var cs=doc.defaultView.getComputedStyle(i),
+   w=Math.max(16,parseFloat(cs.width)||16),h=Math.max(16,parseFloat(cs.height)||16),b=doc.createElement('span');
+   b.textContent=i.checked?(i.type==='radio'?'●':'✓'):'';
+   b.style.cssText='display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:'+w+'px;height:'+h+'px;border:2px solid #333;background:#fff;color:#111;font:700 '+Math.round(h*0.62)+'px/1 system-ui,sans-serif;position:relative;z-index:1;border-radius:'+(i.type==='radio'?'50%':cs.borderRadius)+';margin:'+cs.margin+';vertical-align:middle';
+   i.parentNode.replaceChild(b,i)});
+  var defs=[].map.call(doc.querySelectorAll('svg defs'),function(d){return d.outerHTML}).join(''),sc=svgCss(),win=doc.defaultView;
+  [].forEach.call(doc.querySelectorAll('svg'),function(s){if(s.querySelector('use')&&!s.querySelector('defs'))s.insertAdjacentHTML('afterbegin',defs);
+   s.style.color=win.getComputedStyle(s).color;
+   var c=doc.createElementNS('http://www.w3.org/2000/svg','style');c.textContent=sc;s.insertBefore(c,s.firstChild)})}
+ function cut(ctx,w,y0,minY){for(var tol=0;tol<2;tol++)for(var y=y0;y>minY;y--){var d=ctx.getImageData(0,y,w,1).data,n=0;
+  for(var i=0;i<d.length;i+=12){if(Math.abs(d[i]-d[0])+Math.abs(d[i+1]-d[1])+Math.abs(d[i+2]-d[2])>30&&++n>tol*12)break}
+  if(n<=tol*12)return y}return y0}
+ function fname(){var n=document.querySelector('[data-gn-name],[data-k=naam],[name=naam],[name=name],#naam,#name');
+  var s=(document.title||'werkblad')+(n&&n.value?' - '+n.value:'');return s.replace(/[–—]/g,'-').replace(/[\\\/:*?"<>|]+/g,'').trim()+'.pdf'}
+ var file=null;
+ function deliver(){if(navigator.canShare&&navigator.canShare({files:[file]})){
+   navigator.share({files:[file],title:file.name}).then(function(){say('')}).catch(function(e){if(e&&e.name==='AbortError')return;sbtn.hidden=false;say(T.ready)});return}
+  var a=document.createElement('a'),u=URL.createObjectURL(file);a.href=u;a.download=file.name;a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},4000);say(T.dl)}
+ sbtn.onclick=deliver;
+ var sy=0;btn.onclick=function(){btn.disabled=true;sbtn.hidden=true;say(T.busy);sync();
+  Promise.all([load(LIBS[0]),load(LIBS[1])]).then(function(){
+   sy=window.scrollY;look(true);window.scrollTo(0,0);
+   var W=document.body.scrollWidth,est=document.body.scrollHeight,sc=Math.min(2,Math.sqrt(14e6/(W*est)));
+   return html2canvas(document.body,{scale:sc,scrollX:0,scrollY:0,backgroundColor:'#ffffff',onclone:prep,
+    ignoreElements:function(e){return e.classList&&e.classList.contains('gn-noexport')}})
+  }).then(function(cv){look(false);window.scrollTo(0,sy);
+   var J=window.jspdf.jsPDF,pdf=new J({unit:'mm',format:'a4'}),M=10,cw=190,ph=277,k=cv.width/cw,pp=Math.floor(ph*k),
+       ctx=cv.getContext('2d',{willReadFrequently:true}),y=0,first=true;
+   while(y<cv.height-4){var end=Math.min(y+pp,cv.height);if(end<cv.height)end=cut(ctx,cv.width,end,y+pp*0.7);
+    var h=end-y,c=document.createElement('canvas');c.width=cv.width;c.height=h;c.getContext('2d').drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+    if(!first)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',M,M,cw,h/k);first=false;y=end}
+   file=new File([pdf.output('blob')],fname(),{type:'application/pdf'});deliver();
+  }).catch(function(e){look(false);console.warn('GoodNotes-Export:',e);say(T.print);setTimeout(function(){window.print()},300)})
+  .then(function(){btn.disabled=false})};
+})();
+</script>
+<!-- ===== Ende GoodNotes-Export ===== -->
+<div class="foot">Dramentext: Friedrich Schiller, „Wilhelm Tell“ (1804), gemeinfrei. Auszug, Zeilenzählung nur für diesen Auszug. Diktat: Rechtschreibmappe „Tells Weg zur Rechtschreibung“.</div>
+</div><script>
+(function(){
+ /* Lösung per Knopf: erscheint 60 Sekunden, nachdem die Aufgabe sichtbar wurde */
+ var KEY='sol-'+location.pathname;var saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+ document.querySelectorAll('.sol').forEach(function(s,i){var b=s.querySelector('button'),box=s.querySelector('.box');
+  function ready(){b.disabled=false;b.textContent='Lösungsvorschlag zeigen'}
+  b.disabled=true;b.textContent='Lösung gibt es gleich …';
+  if(saved[i]){ready()}else if('IntersectionObserver' in window){var t=null,io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!t){t=setTimeout(function(){saved[i]=1;save();ready()},60000);io.disconnect()}})},{threshold:.25});io.observe(s)}else{ready()}
+  b.addEventListener('click',function(){var o=box.classList.toggle('open');b.textContent=o?'Lösung verbergen':'Lösungsvorschlag zeigen'})})
+})();
+</script><!-- ===== Stunden-Navigation v1 ===== -->
+<nav class="sn-nav noprint gn-noexport" aria-label="Stunden-Navigation">
+<p class="sn-t">Alle Stunden</p>
+<ol class="sn-liste"><li><a href="./">Übersicht der Reihe</a></li><li><a href="tell-std01-held-oder-tyrann.html">Stunde 1: Held oder Tyrann?</a></li><li><a href="tell-std02-exposition.html">Stunde 2: Exposition I.1: Ort und Atmosphäre</a></li><li><a href="tell-std03-auftritt-des-helden.html">Stunde 3: Auftritt des Helden</a></li><li><a href="tell-std04-dramentheorie-1.html">Stunde 4: Dramentheorie I</a></li><li><a href="tell-std05-erregendes-moment.html">Stunde 5: Erregendes Moment I.3</a></li><li><a href="tell-std06-quellenkritik.html">Stunde 6: Quellenkritik: Wer erzählt Tell richtig?</a></li><li><a href="tell-std06-szenenanalyse.html">Tell Std. 6 - Szenenanalyse: die fünf Bausteine</a></li><li><a href="tell-std07-hoehepunkt-spielen.html">Stunde 7: Höhepunkt III.3 (1)</a></li><li><a href="tell-std07-training-diagnose.html" aria-current="page">Tell Std. 7 - Training und Rechtschreib-Diagnose</a></li><li><a href="tell-std08-hoehepunkt-analyse.html">Stunde 8: Höhepunkt III.3 (2)</a></li><li><a href="tell-std09-schiller-frisch.html">Stunde 9: Schiller und Frisch</a></li><li><a href="tell-std10-hohle-gasse.html">Stunde 10: Lösung IV.3: Hohle Gasse</a></li><li><a href="tell-std11-dramentheorie-2.html">Stunde 11: Dramentheorie II</a></li><li><a href="tell-std12-produkt.html">Stunde 12: Produkt und Reflexion</a></li></ol>
+<a class="sn-hoch" href="#">↑ nach oben</a>
+</nav>
+<style>
+.sn-nav{margin:3rem auto 1.5rem;max-width:48rem;padding:1.2rem 1rem 1rem;border-top:3px solid var(--fa,#5B6B8C);font-family:Assistant,Arial,sans-serif;font-size:1rem;line-height:1.4;clear:both}
+.sn-t{margin:0 0 .6rem;font-weight:700;font-size:1.2rem;color:var(--fa,#3d4a66)}
+.sn-t2{margin:1.2rem 0 .5rem;font-weight:700;font-size:1rem;color:var(--fa,#3d4a66)}
+.sn-liste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr));gap:.45rem}
+.sn-liste a{display:block;padding:.55rem .8rem;background:var(--fa-hell,#EEF1F7);color:var(--fa,#3d4a66);text-decoration:none;font-weight:700;border-left:4px solid transparent}
+.sn-liste a:hover,.sn-liste a:focus-visible{border-left-color:var(--fa,#3d4a66)}
+.sn-liste a[aria-current]{background:var(--fa,#3d4a66);color:#fff}
+.sn-liste small{display:block;font-weight:400;font-size:.9rem;opacity:.85}
+.sn-hoch{display:inline-block;margin-top:1rem;color:var(--fa,#3d4a66);font-weight:700;text-decoration:none}
+@media print{.sn-nav{display:none!important}}
+</style>
+<script>
+(function(){var N=document.querySelector('.sn-nav');if(!N)return;
+ function markiere(id){[].forEach.call(N.querySelectorAll('[data-sn-tab]'),function(a){if(a.getAttribute('data-sn-tab')===id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+ var tabs=document.querySelector('nav.tabs');
+ if(tabs){tabs.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)markiere(b.getAttribute('data-go'))});
+  var akt=tabs.querySelector('[data-go][aria-selected="true"],[data-go].on,[data-go].aktiv,[data-go].active');markiere(akt?akt.getAttribute('data-go'):(tabs.querySelector('[data-go]')||{getAttribute:function(){return''}}).getAttribute('data-go'))}
+ N.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;
+  if(a.hasAttribute('data-sn-tab')){var t=tabs&&tabs.querySelector('[data-go="'+a.getAttribute('data-sn-tab')+'"]');if(!t)return;e.preventDefault();t.click();markiere(a.getAttribute('data-sn-tab'));
+   var ziel=document.getElementById(a.getAttribute('data-sn-tab'));var y=ziel&&!ziel.hidden&&ziel.offsetParent?ziel.getBoundingClientRect().top+pageYOffset-tabs.offsetHeight-8:0;window.scrollTo(0,Math.max(0,y))}
+  else if(a.classList.contains('sn-hoch')){e.preventDefault();window.scrollTo(0,0)}});
+})();
+/* Breiten-Schutz v1: nichts darf breiter als der Bildschirm sein, sonst springt die gezoomte Ansicht beim Verschieben.
+   Läuft nur beim Laden und bei echter Breitenänderung (nie beim Scrollen oder Pinch-Zoomen). */
+(function(){var R=document.documentElement,breite=0;
+ function ungezoomt(){return !window.visualViewport||visualViewport.scale<1.05}
+ function pass(){var W=R.clientWidth;if(R.scrollWidth<=W+1)return;
+  [].forEach.call(document.body.querySelectorAll('*'),function(e){if(e.closest('.qri-knopf,.qri-gross'))return;var b=e.getBoundingClientRect();if(b.right<=W+1||!b.width)return;
+   for(var x=e.parentElement;x&&x!==document.body;x=x.parentElement){var o=getComputedStyle(x).overflowX;if(o==='auto'||o==='scroll'||o==='hidden')return}
+   var p=e.parentElement&&getComputedStyle(e.parentElement).display;if(p&&/grid|flex/.test(p))e.style.minWidth='0';
+   if(/^(TABLE|PRE)$/.test(e.tagName)&&!e.parentElement.classList.contains('bs-rolle')){var w=document.createElement('div');w.className='bs-rolle';w.style.cssText='overflow-x:auto;max-width:100%';e.parentNode.insertBefore(w,e);w.appendChild(e)}
+   if(/^(IMG|SVG|VIDEO|CANVAS|IFRAME)$/i.test(e.tagName)){e.style.maxWidth='100%';e.style.height='auto'}})}
+ function los(){if(!ungezoomt())return;breite=innerWidth;pass();pass()}
+ if(document.readyState==='complete')setTimeout(los,60);else addEventListener('load',function(){setTimeout(los,60)});
+ var t;addEventListener('resize',function(){if(Math.abs(innerWidth-breite)<2||!ungezoomt())return;clearTimeout(t);t=setTimeout(los,300)})})();
+</script>
+<!-- ===== Ende Stunden-Navigation v1 ===== -->
+</body></html>

@@ -103,6 +103,74 @@
    "unterseiten": []
   },
   {
+   "ordner": "8-de-tell",
+   "titel": "Wilhelm Tell – Held, Tyrann, Tat (Deutsch 8)",
+   "kurs": "Deutsch 8",
+   "ablauf": "2027-01-31",
+   "pfad": "seiten/8-de-tell/",
+   "fach": "Deutsch",
+   "stufe": "8",
+   "reihe": "Wilhelm Tell",
+   "unterseiten": [
+    {
+     "titel": "Tell – Stunde 1: Held oder Tyrann?",
+     "pfad": "seiten/8-de-tell/tell-std01-held-oder-tyrann.html"
+    },
+    {
+     "titel": "Tell – Stunde 2: Exposition I.1: Ort und Atmosphäre",
+     "pfad": "seiten/8-de-tell/tell-std02-exposition.html"
+    },
+    {
+     "titel": "Tell – Stunde 3: Auftritt des Helden",
+     "pfad": "seiten/8-de-tell/tell-std03-auftritt-des-helden.html"
+    },
+    {
+     "titel": "Tell – Stunde 4: Dramentheorie I",
+     "pfad": "seiten/8-de-tell/tell-std04-dramentheorie-1.html"
+    },
+    {
+     "titel": "Tell – Stunde 5: Erregendes Moment I.3",
+     "pfad": "seiten/8-de-tell/tell-std05-erregendes-moment.html"
+    },
+    {
+     "titel": "Tell – Stunde 6: Quellenkritik: Wer erzählt Tell richtig?",
+     "pfad": "seiten/8-de-tell/tell-std06-quellenkritik.html"
+    },
+    {
+     "titel": "Tell Std. 6 - Szenenanalyse: die fünf Bausteine",
+     "pfad": "seiten/8-de-tell/tell-std06-szenenanalyse.html"
+    },
+    {
+     "titel": "Tell – Stunde 7: Höhepunkt III.3 (1)",
+     "pfad": "seiten/8-de-tell/tell-std07-hoehepunkt-spielen.html"
+    },
+    {
+     "titel": "Tell Std. 7 - Training und Rechtschreib-Diagnose",
+     "pfad": "seiten/8-de-tell/tell-std07-training-diagnose.html"
+    },
+    {
+     "titel": "Tell – Stunde 8: Höhepunkt III.3 (2)",
+     "pfad": "seiten/8-de-tell/tell-std08-hoehepunkt-analyse.html"
+    },
+    {
+     "titel": "Tell – Stunde 9: Schiller und Frisch",
+     "pfad": "seiten/8-de-tell/tell-std09-schiller-frisch.html"
+    },
+    {
+     "titel": "Tell – Stunde 10: Lösung IV.3: Hohle Gasse",
+     "pfad": "seiten/8-de-tell/tell-std10-hohle-gasse.html"
+    },
+    {
+     "titel": "Tell – Stunde 11: Dramentheorie II",
+     "pfad": "seiten/8-de-tell/tell-std11-dramentheorie-2.html"
+    },
+    {
+     "titel": "Tell – Stunde 12: Produkt und Reflexion",
+     "pfad": "seiten/8-de-tell/tell-std12-produkt.html"
+    }
+   ]
+  },
+  {
    "ordner": "q1-nl-koloniaal-verleden",
    "titel": "Koloniaal verleden · Q1 Nederlands",
    "kurs": "Q1 Niederländisch",
