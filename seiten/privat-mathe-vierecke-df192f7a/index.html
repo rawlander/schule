@@ -95,6 +95,12 @@ th{background:var(--fa);color:#fff}
 .frage .chips .chip{min-width:2.6rem}
 .rueck{font-weight:700;margin:.3rem 0}
 .rueck.ok{color:var(--gut)}.rueck.nein{color:var(--hinweis)}
+.blatt{flex-basis:100%;font-weight:700;color:var(--fa);margin:.4rem 0 0;font-size:.95rem}
+.ord{display:flex;gap:.7rem;align-items:center;margin:.45rem 0;font-size:1.05rem}
+.ord select{font:inherit;font-size:1.05rem;padding:.15rem .3rem;border:2px solid var(--fa-linie);border-radius:.4rem;background:#fff;min-width:3.2rem}
+.ord.ok select{border-color:var(--gut);background:#eaf6ef}.ord.nein select{border-color:var(--hinweis);background:#fdf3e7}
+.loes{border-left:4px solid var(--fa2);background:#f6f3fc;padding:.6rem 1rem;margin:.6rem 0;border-radius:.3rem}
+.achtung{border-left:6px solid var(--hinweis);background:#fdf3e7}
 .mass{font-size:.85rem;color:#6b7280;padding:.2rem .6rem}
 /* SVG-Konstruktion */
 .k-haupt{fill:none;stroke:#1E293B;stroke-width:3;stroke-linecap:round}
@@ -356,7 +362,76 @@ html.still svg :is(.eye,.tw,.fx-bob,.fx-sway,.fx-kipp,.fx-zirkel,.fx-dampf){anim
  </div>
 </div>
 
-<h2 id="rezept-trapez">3. Das Rezept fürs Trapez (a ∥ c)</h2>
+<h2 id="blatt-5b">3. Arbeitsblatt 5B: Trapeze</h2>
+<div class="zwei">
+ <div>
+  <h3>Aufgabe 1</h3>
+  <p>Trapez mit a = 5 cm, b = 4 cm, β = 40°, c = 3 cm, a ∥ c.</p>
+  <p>Diesmal liegt der Winkel <b>rechts bei B</b>. Die Kette heißt also <b>a – β – b</b>: Startseite a, an B den Winkel β, dann b abmessen.</p>
+  <button class="btn klein" data-zeige="1">Im Trainer zeigen</button>
+ </div>
+ <!-- Doodle 7: Drei durcheinandergeratene Karteikarten (3, 1, 2) werden mit einem Pfeil in die richtige Reihenfolge 1, 2, 3 gebracht -->
+ <svg class="doodle" id="doodle-reihenfolge" viewBox="0 0 330 210" role="img" aria-label="Durcheinandergeratene Karten werden in die richtige Reihenfolge gebracht">
+  <g class="fx-sway" style="--fxd:-1s">
+   <g transform="translate(70,118) rotate(-14)"><path class="hl-taube" transform="translate(4,4)" d="M-30,-40 h60 v80 h-60 Z"/><path class="paper" d="M-30,-40 C-10,-41 10,-39 30,-40 L30,40 C10,41 -10,39 -30,40 Z"/><text class="d-txt" x="-11" y="16" style="font-size:40px">3</text></g>
+   <g transform="translate(140,118) rotate(12)"><path class="hl-taube" transform="translate(4,4)" d="M-30,-40 h60 v80 h-60 Z"/><path class="paper" d="M-30,-40 C-10,-41 10,-39 30,-40 L30,40 C10,41 -10,39 -30,40 Z"/><text class="d-txt" x="-11" y="16" style="font-size:40px">2</text></g>
+   <g transform="translate(105,104) rotate(-2)"><path class="hl-apri" transform="translate(4,4)" d="M-30,-40 h60 v80 h-60 Z"/><path class="paper" d="M-30,-40 C-10,-41 10,-39 30,-40 L30,40 C10,41 -10,39 -30,40 Z"/><text class="d-txt" x="-10" y="26" style="font-size:40px">1</text>
+    <g class="eye eye-l"><circle cx="-9" cy="-22" r="3" class="dot"/></g><g class="eye eye-r"><circle cx="9" cy="-22" r="3" class="dot"/></g></g>
+  </g>
+  <path class="pen" d="M172,78 C196,52 220,52 236,62"/><path class="pen" d="M226,54 L238,63 L225,69"/>
+  <g class="fx-bob" style="--fxd:-2.2s">
+   <path class="hl-mint" transform="translate(4,4)" d="M248,40 h64 v150 h-64 Z"/>
+   <path class="ink-bold" d="M248,40 C270,39 290,41 312,40 L312,190 C290,191 270,189 248,190 Z"/>
+   <text class="d-txt" x="258" y="80" style="font-size:28px">1</text><path class="ink-fine" d="M280,72 h22"/>
+   <text class="d-txt" x="258" y="128" style="font-size:28px">2</text><path class="ink-fine" d="M280,120 h22"/>
+   <text class="d-txt" x="258" y="176" style="font-size:28px">3</text><path class="ink-fine" d="M280,168 h22"/>
+  </g>
+  <use href="#deco-star" class="tw" transform="translate(206,30)"/>
+  <use href="#deco-kringel" transform="translate(30,30)"/>
+ </svg>
+</div>
+
+<h3>Aufgabe 2: Schritte ordnen</h3>
+<p>Trapez mit a = 5 cm, b = 4,2 cm, β = 100° und c = 3,8 cm (a ∥ c). Wähle für jeden Schritt die richtige Nummer.</p>
+<div id="a2">
+ <label class="ord"><select data-sol="3"></select> Zeichne einen Kreis um B mit r = 4,2 cm.</label>
+ <label class="ord"><select data-sol="6"></select> Zeichne einen Kreis um C mit r = 3,8 cm. Der Schnittpunkt des Kreises mit der Parallelen ist D.</label>
+ <label class="ord"><select data-sol="1"></select> Zeichne die Strecke a = 5 cm.</label>
+ <label class="ord"><select data-sol="2"></select> Zeichne eine Halbgerade an B mit β = 100°.</label>
+ <label class="ord"><select data-sol="4"></select> Der Schnittpunkt des Kreises mit der Halbgeraden ist C.</label>
+ <label class="ord"><select data-sol="5"></select> Zeichne eine Parallele zu a durch C.</label>
+</div>
+<div class="steuer">
+ <button class="btn voll" id="a2-pruef">Prüfen</button>
+ <button class="btn" id="a2-loes" hidden>Lösung zeigen</button>
+ <button class="btn klein" data-zeige="2">Im Trainer zeigen</button>
+</div>
+<p class="rueck" id="a2-rueck"></p>
+<div class="loes" id="a2-loesung" hidden>
+ <b>Richtige Reihenfolge:</b>
+ <ol><li>Strecke a = 5 cm zeichnen.</li><li>Halbgerade an B mit β = 100°.</li><li>Kreis um B mit r = 4,2 cm (das ist b).</li><li>Schnittpunkt Kreis/Halbgerade ist C.</li><li>Parallele zu a durch C.</li><li>Kreis um C mit r = 3,8 cm (das ist c): Schnittpunkt mit der Parallelen ist D.</li></ol>
+ <p>Merke: Erst Startseite, dann Winkel, dann Länge. Der Kreis ist nur ein anderer Weg, eine Länge abzumessen. Auf dem Blatt steht bei Schritt 6 „Halbgeraden“; gemeint ist die Parallele aus Schritt 5.</p>
+</div>
+
+<h3>Aufgabe 3: Trapeze im Heft</h3>
+<div class="chips">
+ <button class="btn klein" data-zeige="3a">3a im Trainer</button>
+ <button class="btn klein" data-zeige="3b">3b im Trainer</button>
+ <button class="btn klein" data-zeige="3c">3c im Trainer</button>
+ <button class="btn klein" data-zeige="3d">3d im Trainer</button>
+</div>
+<ul>
+ <li><b>3a</b> (a = 5,5 cm, β = 49°, b = 6,3 cm, c = 4,8 cm): wie Aufgabe 1, Kette a – β – b.</li>
+ <li><b>3b</b> (b = 5,4 cm, γ = 113°, c = 4,5 cm, δ = 55°): Start oben mit c, Kette c – γ – b. Die letzte Ecke A findest du mit dem Winkel δ an D.</li>
+</ul>
+<div class="karte achtung">
+ <h3>Achtung bei 3c und 3d: Hier sind b und d parallel!</h3>
+ <p>Dann zeichnest du die Parallele nicht zu a, sondern zu <b>d</b> (bzw. <b>b</b>).</p>
+ <p><b>3c</b> steht es dabei: b ∥ d. Kette a – α – d, dann Parallele zu d durch B, dann Zirkel mit c = 5,2 cm um D.</p>
+ <p><b>3d</b> steht nichts dabei. Wären a und c parallel, müssten β + γ = 180° ergeben. Es sind aber 54° + 111° = 165°. Also geht es nur mit <b>b ∥ d</b>: Kette c – γ – b, an B den Winkel β, dann Parallele zu b durch D.</p>
+</div>
+
+<h2 id="rezept-trapez">4. Das Rezept fürs Trapez (a ∥ c)</h2>
 <ol class="algo">
  <li><b>Startseite wählen.</b> Suche die Kette <b>Seite – Winkel – Seite</b>: eine parallele Seite (a oder c), ein Winkel an ihrem Ende und die schiefe Seite (b oder d), die genau dort abgeht.</li>
  <li><b>Startseite zeichnen.</b> a unten (A links, B rechts) oder c oben (D links, C rechts). Bei c nach unten Platz lassen!</li>
@@ -404,7 +479,7 @@ html.still svg :is(.eye,.tw,.fx-bob,.fx-sway,.fx-kipp,.fx-zirkel,.fx-dampf){anim
  </div>
 </div>
 
-<h2 id="rezept-parallelogramm">4. Das Rezept fürs Parallelogramm</h2>
+<h2 id="rezept-parallelogramm">5. Das Rezept fürs Parallelogramm</h2>
 <ol class="algo">
  <li><b>Startseite wählen</b>: wieder Seite – Winkel – Seite, Startseite ist a oder c.</li>
  <li><b>Startseite zeichnen.</b></li>
@@ -415,7 +490,7 @@ html.still svg :is(.eye,.tw,.fx-bob,.fx-sway,.fx-kipp,.fx-zirkel,.fx-dampf){anim
  <li><b>Verbinden und prüfen</b>: Die beiden schiefen Seiten müssen gleich lang sein. Wenn nicht, ist irgendwo ein Messfehler.</li>
 </ol>
 
-<h2 id="rezept-raute">5. Das Rezept für die Raute</h2>
+<h2 id="rezept-raute">6. Das Rezept für die Raute</h2>
 <ol class="algo">
  <li><b>Startseite zeichnen</b>: a unten oder c oben, mit der gegebenen Länge.</li>
  <li><b>Winkel antragen</b> an der Ecke, an der er gegeben ist. Strahl in die Figur hinein.</li>
@@ -426,7 +501,7 @@ html.still svg :is(.eye,.tw,.fx-bob,.fx-sway,.fx-kipp,.fx-zirkel,.fx-dampf){anim
 </ol>
 <div class="karte"><b>Profi-Trick mit dem Zirkel:</b> Zirkel einmal auf die Seitenlänge einstellen und nicht mehr verstellen. Damit kannst du alle Seiten abtragen, ganz ohne Lineal-Messen.</div>
 
-<h2 id="checkliste">6. Checkliste zum Schluss</h2>
+<h2 id="checkliste">7. Checkliste zum Schluss</h2>
 <div class="zwei">
  <div class="check" id="check">
   <label><input type="checkbox"> Ecken A, B, C, D gegen den Uhrzeigersinn beschriftet</label>
@@ -461,7 +536,7 @@ html.still svg :is(.eye,.tw,.fx-bob,.fx-sway,.fx-kipp,.fx-zirkel,.fx-dampf){anim
 <!-- ===== Stunden-Navigation v1 ===== -->
 <nav class="sn-nav noprint gn-noexport" aria-label="Stunden-Navigation">
 <p class="sn-t">Abschnitte dieser Seite</p>
-<ol class="sn-liste"><li><a href="#grundwissen">1. Grundwissen: die Namen</a></li><li><a href="#trainer">2. Konstruktions-Trainer</a></li><li><a href="#rezept-trapez">3. Das Rezept fürs Trapez (a ∥ c)</a></li><li><a href="#rezept-parallelogramm">4. Das Rezept fürs Parallelogramm</a></li><li><a href="#rezept-raute">5. Das Rezept für die Raute</a></li><li><a href="#checkliste">6. Checkliste zum Schluss</a></li></ol>
+<ol class="sn-liste"><li><a href="#grundwissen">1. Grundwissen: die Namen</a></li><li><a href="#trainer">2. Konstruktions-Trainer</a></li><li><a href="#blatt-5b">3. Arbeitsblatt 5B: Trapeze</a></li><li><a href="#rezept-trapez">4. Das Rezept fürs Trapez (a ∥ c)</a></li><li><a href="#rezept-parallelogramm">5. Das Rezept fürs Parallelogramm</a></li><li><a href="#rezept-raute">6. Das Rezept für die Raute</a></li><li><a href="#checkliste">7. Checkliste zum Schluss</a></li></ol>
 <a class="sn-hoch" href="#">↑ nach oben</a>
 </nav>
 <style>
@@ -502,7 +577,7 @@ html.still svg :is(.eye,.tw,.fx-bob,.fx-sway,.fx-kipp,.fx-zirkel,.fx-dampf){anim
  var t;addEventListener('resize',function(){if(Math.abs(innerWidth-breite)<2||!ungezoomt())return;clearTimeout(t);t=setTimeout(los,300)})})();
 </script>
 <!-- ===== Ende Stunden-Navigation v1 ===== -->
-<footer class="fuss">Aufgaben: Arbeitsblatt Aufgabe 4 (Parallelogramme) und Aufgabe 6 (Trapeze); Rauten R1–R3 als Zusatzaufgaben. Grafiken: eigene Zeichnungen.</footer>
+<footer class="fuss">Aufgaben: Arbeitsblatt Aufgabe 4 (Parallelogramme) und Aufgabe 6 (Trapeze); Arbeitsblatt 5B (Trapeze, Aufgaben 1–3); Rauten R1–R3 als Zusatzaufgaben. Grafiken: eigene Zeichnungen.</footer>
 
 <script>
 (function(){
@@ -517,15 +592,47 @@ var AUF=[
  {id:'4a',typ:'Parallelogramm',txt:'a = 7 cm, α = 70°, d = 5 cm',s:'a',L:7,V:'L',th:70,leg:5,f:{t:'len',m:7}},
  {id:'4b',typ:'Parallelogramm',txt:'d = 5 cm, δ = 60°, c = 3 cm',s:'c',L:3,V:'L',th:60,leg:5,f:{t:'len',m:3}},
  {id:'4c',typ:'Parallelogramm',txt:'b = 4 cm, γ = 45°, c = 6 cm',s:'c',L:6,V:'R',th:45,leg:4,f:{t:'len',m:6}},
+ {id:'1',blatt:'Arbeitsblatt 5B',typ:'Trapez',txt:'a = 5 cm, b = 4 cm, β = 40°, c = 3 cm',s:'a',L:5,V:'R',th:40,leg:4,f:{t:'len',m:3}},
+ {id:'2',blatt:'Arbeitsblatt 5B',typ:'Trapez',txt:'a = 5 cm, b = 4,2 cm, β = 100°, c = 3,8 cm',s:'a',L:5,V:'R',th:100,leg:4.2,f:{t:'len',m:3.8}},
+ {id:'3a',blatt:'Arbeitsblatt 5B',typ:'Trapez',txt:'a = 5,5 cm, β = 49°, b = 6,3 cm, c = 4,8 cm',s:'a',L:5.5,V:'R',th:49,leg:6.3,f:{t:'len',m:4.8}},
+ {id:'3b',blatt:'Arbeitsblatt 5B',typ:'Trapez',txt:'b = 5,4 cm, γ = 113°, c = 4,5 cm, δ = 55°',s:'c',L:4.5,V:'R',th:113,leg:5.4,f:{t:'winkel',phi:55}},
+ {id:'3c',blatt:'Arbeitsblatt 5B',typ:'Trapez',par:'b ∥ d',txt:'d = 6 cm, a = 4,6 cm, α = 37°, c = 5,2 cm',s:'a',bau:bau3c},
+ {id:'3d',blatt:'Arbeitsblatt 5B',typ:'Trapez',par:'b ∥ d (siehe Hinweis)',txt:'c = 4,9 cm, b = 5,6 cm, γ = 111°, β = 54°',s:'c',bau:bau3d},
  {id:'R1',typ:'Raute',txt:'a = 5 cm, α = 60°',s:'a',L:5,V:'L',th:60,leg:5,f:{t:'len',m:5}},
  {id:'R2',typ:'Raute',txt:'a = 4 cm, α = 110°',s:'a',L:4,V:'L',th:110,leg:4,f:{t:'len',m:4}},
  {id:'R3',typ:'Raute',txt:'c = 4,5 cm, γ = 50°',s:'c',L:4.5,V:'R',th:50,leg:4.5,f:{t:'len',m:4.5}}
 ];
 var GR={A:'α',B:'β',C:'γ',D:'δ'};
+function pol(p,deg,len){return {x:p.x+len*Math.cos(deg*Math.PI/180),y:p.y+len*Math.sin(deg*Math.PI/180)}}
+function schnittLL(p,d1,q,d2){var r=Math.PI/180,ux=Math.cos(d1*r),uy=Math.sin(d1*r),vx=Math.cos(d2*r),vy=Math.sin(d2*r),det=-ux*vy+uy*vx,rx=q.x-p.x,ry=q.y-p.y;return pol(p,d1,(-rx*vy+ry*vx)/det)}
+function schnittKL(c,rr,p,d){var ux=Math.cos(d*Math.PI/180),uy=Math.sin(d*Math.PI/180),fx=p.x-c.x,fy=p.y-c.y,b=2*(ux*fx+uy*fy),cc=fx*fx+fy*fy-rr*rr,w=Math.sqrt(b*b-4*cc);return [(-b-w)/2,(-b+w)/2]}
+function winkelVon(p,q){return Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI}
+function bau3c(){var A={x:0,y:0},B={x:4.6,y:0},D=pol(A,37,6),t=schnittKL(D,5.2,B,37)[1],C=pol(B,37,t);
+ return {pts:{A:A,B:B,C:C,D:D},extra:[pol(A,37,7.2),pol(B,37,t+1),pol(B,217,1)],
+ quiz:'Richtig! An A liegt α = 37°, und dort geht d = 6 cm ab: a – α – d. Weiter!',
+ schritte:[
+ {h:'Startseite a zeichnen',p:['Zeichne <b>a = 4,6 cm</b> waagerecht unten.','Links ist <b>A</b>, rechts ist <b>B</b>.'],ops:function(g){linie(A,B,'k-haupt ziehen',g);wert(A,B,'a = 4,6 cm',g);pkt(A,'A',g);pkt(B,'B',g)}},
+ {h:'Winkel α antragen',p:['Null-Markierung des Geodreiecks auf <b>A</b>, lange Kante auf a.','Miss <b>α = 37°</b> ab und zeichne einen langen Strahl nach oben.'],ops:function(g){bogen(A,40,0,37,'k-bogen ziehen',g,'37°');strahl(A,37,7.2,g)}},
+ {h:'d abmessen',p:['Miss auf dem Strahl <b>d = 6 cm</b> ab.','Dort ist die Ecke <b>D</b>.'],ops:function(g){linie(A,D,'k-akz ziehen',g);wert(A,D,'d = 6 cm',g);pkt(D,'D',g)}},
+ {h:'Parallele zu d durch B',p:['<b>Achtung:</b> Hier sind <b>b und d</b> parallel, nicht a und c!','Zeichne deshalb durch <b>B</b> eine lange Parallele zu <b>d</b>. Die letzte Ecke C liegt auf dieser Linie.'],ops:function(g){linie(pol(B,217,1),pol(B,37,t+1),'k-hilf',g)}},
+ {h:'Vierte Ecke C mit dem Zirkel',p:['Übrig ist <b>c = 5,2 cm</b>. Zirkel auf 5,2 cm einstellen, in <b>D</b> einstechen, Bogen schlagen.','Wo er die Parallele schneidet, ist <b>C</b>. Nimm den Schnittpunkt oben rechts.'],ops:function(g){var w=winkelVon(D,C);bogen(D,5.2*S,w-22,w+22,'k-zirkel fade',g);wert(D,C,'c = 5,2 cm',g);pkt(C,'C',g)}},
+ {h:'Verbinden. Fertig!',p:['Verbinde <b>C</b> mit <b>B</b> und mit <b>D</b>.','Probe: b und d müssen parallel sein. Lege die Hilfslinien des Geodreiecks an.'],ops:function(g){fertig(g)}}]}}
+function bau3d(){var D={x:0,y:0},C={x:4.9,y:0},B=pol(C,291,5.6),A=schnittLL(B,111+54,D,291);
+ return {pts:{A:A,B:B,C:C,D:D},extra:[pol(C,291,6.8),pol(B,165,7),pol(D,291,6),pol(D,111,1)],
+ quiz:'Richtig! An C liegt γ = 111°, und dort geht b = 5,6 cm ab: c – γ – b. Weiter!',
+ schritte:[
+ {h:'Startseite c zeichnen',p:['Zeichne <b>c = 4,9 cm</b> waagerecht, weiter oben im Heft (unten Platz lassen!).','Links ist <b>D</b>, rechts ist <b>C</b>.'],ops:function(g){linie(D,C,'k-haupt ziehen',g);wert(D,C,'c = 4,9 cm',g);pkt(D,'D',g);pkt(C,'C',g)}},
+ {h:'Winkel γ antragen',p:['Null-Markierung auf <b>C</b>, lange Kante auf c.','Miss <b>γ = 111°</b> ab und zeichne einen langen Strahl nach unten.'],ops:function(g){bogen(C,40,180,291,'k-bogen ziehen',g,'111°');strahl(C,291,6.8,g)}},
+ {h:'b abmessen',p:['Miss auf dem Strahl <b>b = 5,6 cm</b> ab.','Dort ist die Ecke <b>B</b>.'],ops:function(g){linie(C,B,'k-akz ziehen',g);wert(C,B,'b = 5,6 cm',g);pkt(B,'B',g)}},
+ {h:'Winkel β an B antragen',p:['β liegt zwischen <b>b</b> und <b>a</b>. Null-Markierung auf <b>B</b>, lange Kante auf b.','Miss <b>β = 54°</b> ab, in die Figur hinein (nach links), und zeichne einen langen Strahl.'],ops:function(g){bogen(B,40,111,165,'k-bogen ziehen',g,'54°');strahl(B,165,7,g)}},
+ {h:'Parallele zu b durch D',p:['Hier sind <b>b und d</b> parallel. Zeichne durch <b>D</b> eine Parallele zu <b>b</b>.','Wo sie den Strahl aus Schritt 5 schneidet, ist <b>A</b>.'],ops:function(g){linie(pol(D,111,1),pol(D,291,6),'k-hilf',g);pkt(A,'A',g)}},
+ {h:'Verbinden. Fertig!',p:['Die Seiten a und d sind jetzt schon da. Ziehe alles kräftig nach und beschrifte.','Probe: b und d parallel? Dann stimmt es.'],ops:function(g){fertig(g)}}]}}
 var SEITE={AB:'a',BA:'a',BC:'b',CB:'b',CD:'c',DC:'c',DA:'d',AD:'d'};
 function rad(d){return d*Math.PI/180}
 function dirAt(a,ende,w){ // Strahlrichtung (Grad, mathematisch) an linkem/rechtem Ende
  if(a.s==='a')return ende==='L'?w:180-w; return ende==='L'?-w:180+w}
+function fertig(g){var order=['A','B','C','D'];var pl=order.map(function(k){return X(K.pts[k]).toFixed(1)+','+Y(K.pts[k]).toFixed(1)}).join(' ');
+ var f=el('polygon',{points:pl,'class':'k-flaeche fade'},g);brett.insertBefore(f,brett.children[1]);el('polygon',{points:pl,'class':'k-haupt',style:'stroke-width:3.6'},g)}
 function berechne(a){
  var Ln=a.s==='a'?'A':'D',Rn=a.s==='a'?'B':'C';
  var P0={x:0,y:0},P1={x:a.L,y:0};
@@ -547,10 +654,10 @@ var cur=0,step=0,G,K,S,ox,oy,quizOk=null;
 function el(n,at,par){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);(par||brett).appendChild(e);return e}
 function X(p){return ox+p.x*S}function Y(p){return oy-p.y*S}
 function fmt(n){return String(Math.round(n*10)/10).replace('.',',')}
-function setup(){var a=AUF[cur];K=berechne(a);
+function setup(){var a=AUF[cur];K=a.bau?a.bau():berechne(a);
  var xs=[],ys=[];function add(p){xs.push(p.x);ys.push(p.y)}
  for(var k in K.pts)add(K.pts[k]);
- var rl=a.leg+1.2;add({x:K.V.x+rl*Math.cos(rad(K.dV)),y:K.V.y+rl*Math.sin(rad(K.dV))});
+ if(a.bau)K.extra.forEach(add);else{var rl=a.leg+1.2;add({x:K.V.x+rl*Math.cos(rad(K.dV)),y:K.V.y+rl*Math.sin(rad(K.dV))})}
  var minx=Math.min.apply(0,xs)-1,maxx=Math.max.apply(0,xs)+1,miny=Math.min.apply(0,ys),maxy=Math.max.apply(0,ys);
  S=Math.min((W0-2*PAD)/(maxx-minx),(H0-2*PAD)/(maxy-miny||1),58);
  ox=(W0-(maxx-minx)*S)/2-minx*S;oy=(H0+(maxy-miny)*S)/2+miny*S;
@@ -580,7 +687,7 @@ function zeichne(){var a=AUF[cur];brett.innerHTML='';gitter();
   order.forEach(function(k){pkt(K.pts[k],k,g)});
   var t=el('text',{x:20,y:40,'class':'k-txt wert',style:'font-size:24px'},g);t.textContent='Planfigur (nur grob skizziert)';
   return}
- for(var s=1;s<=step;s++){var g=el('g',{'class':s===step?'neu':''});teil(s,g,a)}
+ for(var s=1;s<=step;s++){var g=el('g',{'class':s===step?'neu':''});if(a.bau)K.schritte[s-1].ops(g);else teil(s,g,a)}
 }
 function teil(s,g,a){
  var vE=a.V,wE=a.V==='L'?'R':'L';
@@ -601,6 +708,7 @@ function teil(s,g,a){
 // ===== Texte =====
 function texte(){var a=AUF[cur],fig=a.typ,unten=a.s==='a';
  var richt=unten?'nach oben':'nach unten',rl=a.V==='L'?'rechts':'links';
+ if(a.bau)return [{h:'Planfigur und Startseite',p:['Skizziere zuerst schnell ein '+fig+' und markiere die gegebenen Werte farbig.','<b>Frage:</b> Mit welcher Seite fängst du an? Suche die Kette <b>Seite – Winkel – Seite</b>.'],q:true}].concat(K.schritte);
  var T=[
   {h:'Planfigur und Startseite',p:['Skizziere zuerst schnell ein '+fig+' und markiere die gegebenen Werte farbig.','<b>Frage:</b> Mit welcher Seite fängst du an? Suche die Kette <b>Seite – Winkel – Seite</b>.'],q:true},
   {h:'Startseite '+a.s+' zeichnen',p:['Zeichne <b>'+a.s+' = '+fmt(a.L)+' cm</b> waagerecht '+(unten?'unten ins Heft':'weiter oben (unten Platz lassen!)')+'.','Links ist <b>'+K.Ln+'</b>, rechts ist <b>'+K.Rn+'</b>.']},
@@ -624,23 +732,32 @@ function zeige(){var T=texte(),t=T[step],a=AUF[cur];
  zeichne()}
 function waehle(i){cur=i;step=0;setup();
  [].forEach.call(document.querySelectorAll('#aufgaben .chip'),function(b,j){b.setAttribute('aria-pressed',String(j===i))});
- document.getElementById('gegeben').innerHTML='<b>'+AUF[i].typ+' '+AUF[i].id+':</b> '+AUF[i].txt+(AUF[i].typ==='Trapez'?', a ∥ c':AUF[i].typ==='Raute'?', alle vier Seiten gleich lang':'');zeige()}
+ document.getElementById('gegeben').innerHTML='<b>'+(AUF[i].blatt==='Arbeitsblatt 5B'?'Blatt 5B, Aufgabe '+AUF[i].id:AUF[i].typ+' '+AUF[i].id)+':</b> '+AUF[i].txt+(AUF[i].par?', '+AUF[i].par:AUF[i].typ==='Trapez'?', a ∥ c':AUF[i].typ==='Raute'?', alle vier Seiten gleich lang':'');zeige()}
 var box=document.getElementById('aufgaben');
-AUF.forEach(function(a,i){var b=document.createElement('button');b.className='chip';b.textContent=(a.typ==='Trapez'?'Trapez ':a.typ==='Raute'?'Raute ':'Parallelogr. ')+a.id;b.onclick=function(){waehle(i)};box.appendChild(b)});
-document.getElementById('weiter').onclick=function(){if(step<6){step++;zeige()}};
+var last=null;AUF.forEach(function(a,i){a.blatt=a.blatt||(a.typ==='Raute'?'Zusatz: Rauten':'Arbeitsblatt Aufgabe 4 und 6');if(a.blatt!==last){last=a.blatt;var hd=document.createElement('div');hd.className='blatt';hd.textContent=a.blatt;box.appendChild(hd)}var b=document.createElement('button');b.className='chip';b.textContent=(a.blatt==='Arbeitsblatt 5B'?'Aufg. ':a.typ==='Trapez'?'Trapez ':a.typ==='Raute'?'Raute ':'Parallelogr. ')+a.id;b.onclick=function(){waehle(i)};box.appendChild(b)});
+document.getElementById('weiter').onclick=function(){if(step<texte().length-1){step++;zeige()}};
 document.getElementById('zurueck').onclick=function(){if(step>0){step--;zeige()}};
 document.getElementById('neu').onclick=function(){step=0;zeige()};
 document.getElementById('schritt').addEventListener('click',function(e){var b=e.target.closest('[data-q]');if(!b)return;var a=AUF[cur],r=document.getElementById('rueck');
- if(b.dataset.q===a.s){r.className='rueck ok';r.innerHTML='Richtig! An '+K.Vn+' liegt '+GR[K.Vn]+' = '+a.th+'°, und dort geht '+K.legN+' = '+fmt(a.leg)+' cm ab. Weiter!'}
+ if(b.dataset.q===a.s){r.className='rueck ok';r.innerHTML=a.bau?K.quiz:'Richtig! An '+K.Vn+' liegt '+GR[K.Vn]+' = '+a.th+'°, und dort geht '+K.legN+' = '+fmt(a.leg)+' cm ab. Weiter!'}
  else{r.className='rueck nein';r.innerHTML='Fast. Starte mit a oder c, und zwar mit der, an deren Ende ein gegebener Winkel liegt. Schau in die Winkel-Tabelle oben.'}});
 document.addEventListener('keydown',function(e){if(!ZOOM.darf(e))return;var tag=(e.target.tagName||'');if(/INPUT|TEXTAREA|SELECT/.test(tag))return;
  if(e.key==='ArrowRight'){document.getElementById('weiter').click()}if(e.key==='ArrowLeft'){document.getElementById('zurueck').click()}});
 // Checkliste merken
 var KEY='vierecke-check';var cbs=document.querySelectorAll('#check input');var st=[];try{st=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
 [].forEach.call(cbs,function(c,i){c.checked=!!st[i];c.onchange=function(){st=[].map.call(cbs,function(x){return x.checked});try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-zeige]');if(!b)return;var i=AUF.findIndex(function(a){return a.blatt==='Arbeitsblatt 5B'&&a.id===b.dataset.zeige});if(i<0)return;waehle(i);document.getElementById('trainer').scrollIntoView({behavior:'smooth'})});
 window.TRAINER={waehle:waehle,schritt:function(n){step=n;zeige()},AUF:AUF,berechne:berechne};
 waehle(0);
 })();
+// ===== Aufgabe 2: Reihenfolge =====
+(function(){var sels=document.querySelectorAll('#a2 select');if(!sels.length)return;
+ [].forEach.call(sels,function(s){s.innerHTML='<option value="">–</option>'+[1,2,3,4,5,6].map(function(n){return '<option>'+n+'</option>'}).join('')});
+ document.getElementById('a2-pruef').onclick=function(){var ok=0;[].forEach.call(sels,function(s){var l=s.closest('.ord'),gut=s.value===s.dataset.sol;l.classList.toggle('ok',gut);l.classList.toggle('nein',!!s.value&&!gut);if(gut)ok++});
+  var r=document.getElementById('a2-rueck');r.className='rueck '+(ok===6?'ok':'nein');r.textContent=ok===6?'Alles richtig! 6 von 6.':ok+' von 6 richtig. Tipp: Was zeichnest du ganz zuerst? Und was brauchst du, bevor du eine Parallele durch C zeichnen kannst?'};
+ var lb=document.getElementById('a2-loes'),lz=document.getElementById('a2-loesung'),t=null;
+ lb.onclick=function(){lz.hidden=!lz.hidden;lb.textContent=lz.hidden?'Lösung zeigen':'Lösung verbergen'};
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!t){t=setTimeout(function(){lb.hidden=false},60000);io.disconnect()}})},{threshold:.25});io.observe(document.getElementById('a2'))})();
 // ===== Bewegung an/aus (doodle-generator) =====
 (function(){var R=document.documentElement,KEY='uw-still',ex=null,mq=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
  try{ex=localStorage.getItem(KEY)}catch(e){}var still=ex==='1'||(ex!=='0'&&!!(mq&&mq.matches));
