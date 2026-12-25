@@ -1,17 +1,6 @@
 {
- "stand": "2026-12-24",
+ "stand": "2026-12-25",
  "seiten": [
-  {
-   "ordner": "ef-inf-autovermietung",
-   "titel": "Palm Bay Rentals – Autovermietung in Java",
-   "kurs": "EF Informatik",
-   "ablauf": "2026-12-24",
-   "pfad": "seiten/ef-inf-autovermietung/",
-   "fach": "Informatik",
-   "stufe": "EF",
-   "reihe": "Autovermietung in Java",
-   "unterseiten": []
-  },
   {
    "ordner": "10-inf-java-python",
    "titel": "Eine Idee – zwei Sprachen (Informatik 10 Diff)",
