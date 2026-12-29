@@ -1,30 +1,6 @@
 {
- "stand": "2026-12-28",
+ "stand": "2026-12-29",
  "seiten": [
-  {
-   "ordner": "10-inf-java-python",
-   "titel": "Eine Idee – zwei Sprachen (Informatik 10 Diff)",
-   "kurs": "Informatik 10 Diff",
-   "ablauf": "2026-12-28",
-   "pfad": "seiten/10-inf-java-python/",
-   "fach": "Informatik",
-   "stufe": "10",
-   "reihe": "Eine Idee – zwei Sprachen (Java vs. Python)",
-   "unterseiten": [
-    {
-     "titel": "Stunde 1: Eine Idee – zwei Sprachen",
-     "pfad": "seiten/10-inf-java-python/Stunde1_Eine_Idee_zwei_Sprachen.html"
-    },
-    {
-     "titel": "Stunde 2: Übersetzen: Python ↔ Java",
-     "pfad": "seiten/10-inf-java-python/Stunde2_Uebersetzen.html"
-    },
-    {
-     "titel": "Stunde 3: Wordle PLUS",
-     "pfad": "seiten/10-inf-java-python/Stunde3_Wordle_PLUS.html"
-    }
-   ]
-  },
   {
    "ordner": "q1-nl-filmles-de-storm",
    "titel": "Kijkopdrachten · De Storm (2009) · Watersnoodramp 1953",
