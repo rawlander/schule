@@ -106,7 +106,7 @@ dialog .box+.box{margin-top:20px}dialog ol{margin:0;padding-left:1.4em}
 <fieldset><legend>Oder sofort allein gegen</legend><div class="wahl" id="wAnz"></div></fieldset>
 <fieldset><legend>Stärke der Bots</legend><div class="wahl" id="wStufe"></div></fieldset>
 <button id="solo" class="leise">Gegen Bots spielen</button></section>
-<section class="box"><h2>Einstellungen</h2>
+<section class="box" id="bEin"><h2>Einstellungen</h2>
 <fieldset><legend>Startchips</legend><div class="wahl" id="wStart"></div></fieldset>
 <fieldset><legend>Blinds verdoppeln</legend><div class="wahl" id="wAuf"></div></fieldset></section>
 <p class="klein" id="lmeld" role="status"></p>
@@ -309,7 +309,7 @@ $('abbr').onclick=()=>verlassen(true);
 $('kopie').onclick=async()=>{try{await navigator.clipboard.writeText(einladung());$('kopie').textContent='Kopiert';setTimeout(()=>$('kopie').textContent='Link kopieren',1800)}catch(e){$('wstat').textContent='Kopieren ging nicht. Markiere den Link von Hand.'}};
 $('teilen').hidden=!navigator.share;$('teilen').onclick=()=>navigator.share({title:'Hold’em am Küchentisch',text:`Komm an unseren Pokertisch, Code ${ICH.code}:`,url:einladung()}).catch(()=>{});
 function start(){seite('lobby');const gast=location.search==='?mit',code=decodeURIComponent(location.hash.slice(1)).toUpperCase().slice(0,6);if(code)$('code').value=code;
- $('bNeu').hidden=gast&&!!code;
+ $('bNeu').hidden=$('bEin').hidden=gast&&!!code;
  const a=gast?ls.get('tisch-g'):ls.get('tisch-h')||ls.get('tisch-g'),ok=a&&a.ICH&&(!code||a.ICH.code===code);$('forts').hidden=!ok;
  if(ok){$('forts').textContent=`Weiterspielen an Tisch ${a.ICH.code}`;$('forts').onclick=()=>{ICH=a.ICH;S=a.S;da={};V=null;los()}}}
 start();
