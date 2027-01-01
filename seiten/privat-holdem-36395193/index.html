@@ -63,6 +63,10 @@ fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:8px;font-wei
 #grosscode{font:400 clamp(50px,16vw,84px)/1 "Abril Fatface",serif;letter-spacing:.07em;color:var(--zitrone);text-align:center;margin:0}
 #linktext{overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .plaetze{display:grid;gap:8px;list-style:none;margin:0;padding:0}.plaetze li{display:flex;align-items:center;gap:10px;background:#4a1238;border-radius:16px;padding:9px 10px 9px 16px;min-height:60px;font-weight:700}.plaetze li span{flex:1;overflow-wrap:anywhere}.plaetze small{display:block;font-size:16px;font-weight:500;color:#e9cfe0}.plaetze button{min-height:44px;font-size:16px;padding:6px 14px}.plaetze .leer{background:none;box-shadow:inset 0 0 0 2px #6b2453;color:#cba6bf;font-weight:500}
+.lek{display:grid;gap:10px}.lek button{display:flex;align-items:center;gap:14px;text-align:left;border-radius:18px;background:#4a1238;color:var(--creme);padding:13px 18px;width:100%}.lek button span{flex:1}.lek small{display:block;font-size:16px;font-weight:500;color:#e9cfe0;margin-top:3px}.lek i{flex:none;width:30px;height:30px;border-radius:50%;border:3px solid #8d4a76}.lek .ok i{background:var(--minze);border-color:var(--minze)}
+#coach{max-width:620px;margin:0 auto;background:var(--creme);color:var(--tinte);border-radius:18px;padding:13px 17px;font-size:18px;line-height:1.38}#coach p{margin:0}#coach .nein{color:#a33a00;font-weight:700;margin-bottom:6px}#coach.kurz{font-size:16px;padding:9px 14px}
+#tisch.lernt :is(#meld,#einsatz,#blatt){display:none}#tisch.lernt #akt,#tisch.hilft #akt{min-height:58px}#tisch.hilft :is(#meld,#einsatz){display:none}@media(max-height:760px) and (orientation:portrait){#tisch.lernt,#tisch.hilft{--k:min(17vw,8.4vh);gap:6px}#tisch:is(.lernt,.hilft) #ich{--k:min(20vw,10.4vh)}#tisch.lernt #coach{font-size:17px;padding:11px 15px}#tisch:is(.lernt,.hilft) .topf{font-size:22px}}.zeig{outline:4px solid var(--zitrone);outline-offset:5px;border-radius:14px;animation:zeig 1s ease-in-out 3 alternate}@keyframes zeig{to{outline-offset:10px}}
+#lernen.kurz .held p{display:none}#lernen.kurz .held{padding:16px}#lernen.kurz .held h1{font-size:32px}.quiz{display:grid;gap:12px;justify-items:center;text-align:center}.quiz .kk{display:flex;gap:6px;justify-content:center}.quiz .paar{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;--k:min(17vw,84px)}.quiz .paar>button{border-radius:20px;background:#4a1238;color:var(--creme);display:grid;gap:10px;justify-items:center;padding:14px 8px}.quiz .paar>button.richtig{outline:4px solid var(--minze)}.quiz>button{width:100%}.quiz .tischk{--k:min(16vw,84px)}
 /* Tisch */
 #tisch{position:fixed;inset:0;display:grid;grid-template-rows:auto auto minmax(min-content,1fr) auto auto;background:radial-gradient(ellipse at 50% 42%,#6a1c50,var(--filz) 48%,var(--tief));padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));gap:8px;overflow:auto}
 .kopf{display:flex;align-items:center;gap:10px;font-size:16px}.kopf #info{flex:1}.kopf button{min-height:44px;padding:6px 16px;font-size:16px}
@@ -101,11 +105,13 @@ dialog .box+.box{margin-top:20px}dialog ol{margin:0;padding-left:1.4em}
 <div class="innen">
 <label class="box"><span>Dein Name</span><input type="text" id="name" maxlength="14" autocomplete="nickname" placeholder="Name"></label>
 <button id="forts" hidden></button>
+<button id="lern" class="m">Poker lernen</button>
 <section class="box" id="bMit"><h2>Mitspielen</h2><div class="reihe"><input type="text" id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Tischcode" placeholder="Code" style="flex:1 1 150px"><button id="mit">An den Tisch</button></div></section>
 <section class="box" id="bNeu"><h2>Tisch eröffnen</h2>
 <button id="neu">Tisch für Freunde eröffnen</button>
 <fieldset><legend>Oder sofort allein gegen</legend><div class="wahl" id="wAnz"></div></fieldset>
 <fieldset><legend>Stärke der Bots</legend><div class="wahl" id="wStufe"></div></fieldset>
+<div class="wahl"><label><input type="checkbox" id="wTipp"><span>Mit Tipps vom Coach</span></label></div>
 <button id="solo" class="leise">Gegen Bots spielen</button></section>
 <section class="box" id="bEin"><h2>Einstellungen</h2>
 <fieldset><legend>Startchips</legend><div class="wahl" id="wStart"></div></fieldset>
@@ -113,6 +119,7 @@ dialog .box+.box{margin-top:20px}dialog ol{margin:0;padding-left:1.4em}
 <p class="klein" id="lmeld" role="status"></p>
 </div>
 </main>
+<main id="lernen" hidden><div class="held"><h1>Poker lernen</h1><p>Fünf kurze Übungshände mit Erklärungen, ein Quiz und danach Üben mit Tipps.</p></div><div class="innen" id="linnen"></div></main>
 <main id="warte" hidden>
 <div class="held"><h1 id="wtitel">Tisch ist offen</h1><p id="wtext"></p></div>
 <div class="innen">
@@ -126,13 +133,14 @@ dialog .box+.box{margin-top:20px}dialog ol{margin:0;padding-left:1.4em}
 <section class="sitz" id="gegner"></section>
 <section class="mitte"><div class="topf" id="topf"></div><div id="board"></div><div class="einsatz" id="einsatz"></div><div id="meld" role="status"></div></section>
 <div><section class="sitz" id="ich"></section><div id="blatt"></div></div>
-<section id="akt"></section>
+<div style="display:grid;gap:9px"><div id="coach" role="status" hidden></div><section id="akt"></section></div>
 <div id="blase" hidden></div>
 </main>
 <dialog id="dlg"></dialog>
 <script src="mqtt.min.js"></script>
 <script src="engine.js?v=3"></script>
-<script src="karten.js?v=1"></script>
+<script src="karten.js?v=2"></script>
+<script src="lernen.js?v=1"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),H=Holdem;
@@ -206,14 +214,14 @@ function revanche(){S.P=S.P.filter(p=>!p.weg);for(const p of S.P){p.stack=ICH.op
 function raus(p,kick){p.weg=true;p.gekickt=!!kick;S.v++;if(S.phase==='warten')S.P=S.P.filter(x=>x!==p||kick);else if(!p.drin||S.turn<0)p.letzte='Gegangen';else p.letzte='Geht'}
 function nachher(){merken();gruss();zeige();takt()}
 function takt(){
- clearTimeout(lauf);if(!S||ICH.rolle!=='h')return;
+ clearTimeout(lauf);if(!S||ICH.rolle!=='h')return;if(TUT)return tutTakt();
  if(S.phase==='lauf')return void(lauf=setTimeout(()=>{H.schritt(S);nachher()},1600));
  if(S.turn<0){if((S.phase==='ende'||S.phase==='aus')&&S.P.some(p=>p.bereit))lauf=setTimeout(()=>{if(bereit())nachher();else takt()},1000);return}
  const i=S.turn,p=S.P[i],v=S.v;
  if(p.weg||p.art==='b'||!online(p)){const ms=p.weg?500:p.art==='b'?(S.P.some(x=>x.art!=='b'&&H.dabei(x))?700+Math.random()*700:300):Math.max(500,40000-(Date.now()-(da[p.id]||0)));
   lauf=setTimeout(()=>{if(!S||S.v!==v)return;if(p.art==='g'&&!p.weg&&online(p))return takt();const e=H.erlaubt(S,i);H.zug(S,i,p.art==='b'&&!p.weg?H.bot(S,i):{t:e.call?'fold':'call'});nachher()},ms)}}
-function zug(a){offen=false;const v=sicht();a.k=schl(v);if(ICH.rolle==='h')tun(ICH.id,a);else{aktX=a;gruss();zeige()}}
-function merken(){if(ICH)ls.set('tisch-'+ICH.rolle,{ICH,S})}
+function zug(a){if(TUT&&!tutZug(a))return;offen=false;const v=sicht();a.k=schl(v);if(ICH.rolle==='h')tun(ICH.id,a);else{aktX=a;gruss();zeige()}}
+function merken(){if(ICH&&!ICH.tut)ls.set('tisch-'+ICH.rolle,{ICH,S})}
 function setzeBot(stufe){if(S.P.filter(p=>!p.weg).length>=H.MAX)return;const frei=BOTS.filter(n=>!S.P.some(p=>p.name==='Bot '+n)),n='Bot '+frei[Math.floor(Math.random()*frei.length)];
  const p=H.spieler('bot'+wuerfel(9),n,'b',ICH.opt.start,stufe);if(S.phase!=='warten')p.letzte='Ab nächster Hand';S.P.push(p);S.v++}
 setInterval(()=>{if(!ICH)return;if(ICH.rolle==='g'){gruss();const on=Date.now()-gesehen<13000;if(on!==warOn){warOn=on;zeige()}}
@@ -222,7 +230,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ICH){N.cl
 addEventListener('online',()=>N.cl.forEach(c=>{if(!c.connected)try{c.reconnect()}catch(e){}}));
 
 /* Anzeige */
-function seite(x){for(const i of['lobby','warte','tisch'])$(i).hidden=i!==x;scrollTo(0,0)}
+function seite(x){for(const i of['lobby','lernen','warte','tisch'])$(i).hidden=i!==x;scrollTo(0,0)}
 function wartetext(){if(!ICH||$('warte').hidden)return;$('wstat').textContent=!N.da?'Verbinde … Klappt das nicht, probier es einmal ohne WLAN über mobile Daten.':ICH.rolle==='h'?'Verbunden. Andere können jetzt dazukommen.':V?'Verbunden. Die Karten gibt, wer den Tisch eröffnet hat.':'Verbunden. Warte auf den Tisch. Dort muss die Seite geöffnet sein.'}
 setInterval(wartetext,1000);
 const plus=n=>n.toLocaleString('de-DE'),netz=()=>`${N.cl.filter(c=>c.connected).length} von ${N.cl.length} Servern erreichbar`;
@@ -264,11 +272,12 @@ function zeige(){
  if(!ich.drin&&!ende)m+=ich.stack?'<br>Du spielst ab der nächsten Hand mit.':'<br>Du bist ausgeschieden und schaust zu.';
  if(ICH.rolle==='g'&&!warOn)m='Keine Verbindung zum Tisch. Sobald die Seite dort wieder offen ist, geht es weiter.';
  $('meld').innerHTML=m;aktionen(v,p);
+ if(TUT&&(v.phase==='ende'||v.phase==='aus'))$('ich').querySelector('.a').innerHTML=R.g[p]?'+'+plus(R.g[p]):'&nbsp;';
  document.title=v.turn===p?'Du bist dran · Hold’em':'Hold’em am Küchentisch';
  if(!alt||alt.v!==v.v){if(v.turn===p&&(!alt||alt.turn!==p||neuH)){piep(660);setTimeout(()=>piep(880),120);try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}else if(R&&!(alt&&alt.res)){const w=R.g[p]>0;[523,w?659:440,w?784:349].forEach((f,i)=>setTimeout(()=>piep(f,.2),i*130))}else if(alt&&(alt.turn!==v.turn||alt.phase!==v.phase))piep(300,.06,.07)}
  letzteSicht=v}
 function aktionen(v,p){
- const A=$('akt'),ich=v.P[p];$('tisch').classList.toggle('setzt',offen&&!!v.erl&&!aktX);
+ const A=$('akt'),ich=v.P[p];coach(v,p);if(TUT&&tutKnopf(A))return;$('tisch').classList.toggle('setzt',offen&&!!v.erl&&!aktX);
  if(aktX){A.innerHTML='<button disabled>Wird übertragen …</button>';return}
  if(v.phase==='ende'||v.phase==='aus'){const darf=v.phase==='aus'||ich.stack>0||!v.P.some(x=>x.art!=='b'&&x.stack>0&&!x.weg&&x.on!==false);
   A.innerHTML=!darf?'':`<button id="w" ${ich.bereit?'disabled':''}>${ich.bereit?'Gleich geht es weiter …':v.phase==='aus'?'Revanche':'Nächste Hand'}</button>`;if(darf)$('w').onclick=()=>zug({t:'weiter'});return}
@@ -288,15 +297,49 @@ function blase(m){if(m.n&&m.n===sagId)return;sagId=m.n;const t=SPR[m.x];if(!t)re
 function dialog(h){$('dlg').innerHTML=h+'<div class="box" style="margin-top:20px"><button class="leise" id="dz">Schließen</button></div>';$('dz').onclick=()=>$('dlg').close();if(!$('dlg').open)$('dlg').showModal()}
 $('spruch').onclick=()=>{dialog('<div class="box"><h2>Was sagst du?</h2>'+SPR.map((t,i)=>`<button class="leise" data-i="${i}">${t}</button>`).join('')+'</div>');$('dlg').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const o={t:'say',x:+b.dataset.i,n:Math.random()};if(ICH.rolle==='g')N.send({...o,id:ICH.id});else{o.wer=ICH.name;S.P.forEach(q=>q.art==='g'&&N.send(o,q.id))}$('dlg').close()})};
 const HILFE=`<div class="box"><h3 style="font-size:24px">Was schlägt was?</h3><ol><li>Royal Flush</li><li>Straight Flush: fünf in Folge, eine Farbe</li><li>Vierling</li><li>Full House: Drilling und Paar</li><li>Flush: fünf einer Farbe</li><li>Straße: fünf in Folge</li><li>Drilling</li><li>Zwei Paare</li><li>Ein Paar</li><li>Höchste Karte</li></ol><p class="klein">B = Bube, D = Dame, K = König, A = Ass. Es zählen die besten fünf aus deinen zwei und den fünf gemeinsamen Karten. Wer weniger Chips gesetzt hat als andere, kann nur den Teil des Pots gewinnen, den er mitbezahlt hat. Um den Rest spielen die anderen im Nebenpot.</p></div>`;
-$('menue').onclick=menue;
+$('menue').onclick=()=>TUT?tutMenue():menue();
 function menue(){const h=ICH.rolle==='h',v=sicht(),P=v.P.map((p,i)=>[p,i]).filter(([p])=>!p.weg);
- dialog(`<div class="box"><h2>Tisch ${esc(ICH.code)}</h2><p class="klein">${netz()}. Seite zugemacht? Einfach neu öffnen und auf „Weiterspielen“ tippen.</p>${h?`<button class="leise" id="dk">Einladungslink kopieren</button><ul class="plaetze">${P.map(([p,i])=>`<li><span>${esc(p.name)}<small>${artText(p)}</small></span>${i!==v.ich?`<button class="leise" data-raus="${i}">Entfernen</button>`:''}</li>`).join('')}</ul>${P.length<H.MAX?`<p style="margin:0;font-weight:700">Bot ab der nächsten Hand dazusetzen</p><div class="reihe">${Object.keys(STUFEN).map(k=>`<button class="leise" data-bot="${k}">${STUFEN[k]}</button>`).join('')}</div>`:''}<button class="leise" id="dn">Neues Spiel, alle mit vollen Chips</button>`:''}<button class="leise" id="dt">Ton ${ton?'aus':'an'}</button><div class="reihe"><button class="leise" id="db">Karten: ${bild?'schlicht':'bunt'}</button><button class="leise" id="dm">Bewegung ${bew?'aus':'an'}</button></div><button class="p" id="dw">Spiel verlassen</button></div>`+HILFE);
+ dialog(`<div class="box"><h2>Tisch ${esc(ICH.code)}</h2><p class="klein">${netz()}. Seite zugemacht? Einfach neu öffnen und auf „Weiterspielen“ tippen.</p>${h?`<button class="leise" id="dk">Einladungslink kopieren</button><ul class="plaetze">${P.map(([p,i])=>`<li><span>${esc(p.name)}<small>${artText(p)}</small></span>${i!==v.ich?`<button class="leise" data-raus="${i}">Entfernen</button>`:''}</li>`).join('')}</ul>${P.length<H.MAX?`<p style="margin:0;font-weight:700">Bot ab der nächsten Hand dazusetzen</p><div class="reihe">${Object.keys(STUFEN).map(k=>`<button class="leise" data-bot="${k}">${STUFEN[k]}</button>`).join('')}</div>`:''}<button class="leise" id="dn">Neues Spiel, alle mit vollen Chips</button>`:''}<button class="leise" id="dt">Ton ${ton?'aus':'an'}</button><div class="reihe"><button class="leise" id="db">Karten: ${bild?'schlicht':'bunt'}</button><button class="leise" id="dm">Bewegung ${bew?'aus':'an'}</button></div>${h&&P.every(([p])=>p.art!=='g')?`<button class="leise" id="dc">Tipps vom Coach ${tipps?'aus':'an'}</button>`:''}<button class="p" id="dw">Spiel verlassen</button></div>`+HILFE);
  $('dt').onclick=()=>{ton=!ton;ls.set('ton',ton);$('dt').textContent='Ton '+(ton?'aus':'an')};
+ if($('dc'))$('dc').onclick=()=>{tipps=!tipps;ls.set('tipps',tipps);$('wTipp').checked=tipps;zeige();menue()};
  $('db').onclick=()=>{bild=!bild;ls.set('bild',bild);look();zeige();menue()};$('dm').onclick=()=>{bew=!bew;ls.set('bew',bew);look();menue()};
  if(h){entfernen($('dlg'),menue);$('dlg').querySelectorAll('[data-bot]').forEach(b=>b.onclick=()=>{setzeBot(b.dataset.bot);nachher();menue()});
   $('dk').onclick=async()=>{try{await navigator.clipboard.writeText(einladung());$('dk').textContent='Kopiert'}catch(e){$('dk').textContent=einladung()}};
   $('dn').onclick=e=>{if(!e.target.dataset.s){e.target.dataset.s=1;e.target.textContent='Wirklich neu anfangen?';return}$('dlg').close();clearTimeout(lauf);revanche();nachher()}}
  $('dw').onclick=e=>{if(e.target.dataset.s){$('dlg').close();verlassen(true)}else{e.target.dataset.s=1;e.target.textContent=h?'Wirklich? Der Tisch schließt für alle.':'Wirklich verlassen?'}}};
+
+/* Poker lernen */
+let TUT=null,tipps=ls.get('tipps')===true,tippK='',tippT='';
+const fertigL=()=>ls.get('lern')||[];
+function lernseite(){seite('lernen');$('lernen').classList.remove('kurz');const F=fertigL();
+ $('linnen').innerHTML=`<div class="lek">${Lernen.L.map((l,i)=>`<button data-l="${i}" class="${F.includes(i)?'ok':''}"><i></i><span>${l.n}<small>${l.k}</small></span></button>`).join('')}<button id="lq" class="${F.includes('q')?'ok':''}"><i></i><span>Quiz: Wer gewinnt?<small>Acht Runden Karten lesen</small></span></button></div><button id="lc">Mit Tipps gegen zwei leichte Bots üben</button>${HILFE}<button class="leise" id="lz">Zur Startseite</button>`;
+ $('linnen').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>uebung(+b.dataset.l));$('lq').onclick=()=>quiz();$('lz').onclick=start;
+ $('lc').onclick=()=>{tipps=true;ls.set('tipps',true);if(!$('name').value.trim())$('name').value='Du';eroeffnen($('name').value.trim());setzeBot('leicht');setzeBot('leicht');H.geben(S);los()}}
+$('lern').onclick=lernseite;
+function uebung(i){clearTimeout(lauf);letzteSicht=null;offen=false;aktX=null;S=Lernen.baue(i);ICH={rolle:'h',code:'',id:'ich',name:'Du',opt:{start:1000,sb:10,auf:0},tut:true};TUT={l:i,i:0,nein:''};da={};zeige();tutTakt()}
+const schrittT=()=>Lernen.L[TUT.l].s[TUT.i];
+function tutWeiter(){TUT.i++;TUT.nein='';zeige();tutTakt()}
+function tutTakt(){clearTimeout(lauf);if(!TUT)return;const s=schrittT();
+ if(s.b){if(S.turn!==1){TUT.i++;TUT.nein='';return zeige(),tutTakt()}lauf=setTimeout(()=>{H.zug(S,1,s.b);tutWeiter()},1100)}
+ else if(s.l){if(S.phase!=='lauf')return tutWeiter();lauf=setTimeout(()=>{H.schritt(S);zeige();tutTakt()},1500)}
+ else if(s.e){const F=fertigL();if(!F.includes(TUT.l))ls.set('lern',[...F,TUT.l])}}
+function tutZug(a){const s=schrittT();if(!s.d)return false;if(!s.ok(a)){TUT.nein=s.nein(a);zeige();return false}TUT.i++;TUT.nein='';return true}
+function tutMenue(){dialog('<div class="box"><h2>Übung</h2><button class="leise" id="t1">Von vorn beginnen</button><button class="p" id="t2">Zur Übersicht</button></div>'+HILFE);$('t1').onclick=()=>{$('dlg').close();uebung(TUT.l)};$('t2').onclick=()=>{$('dlg').close();tutEnde()}}
+function tutEnde(){clearTimeout(lauf);TUT=ICH=S=letzteSicht=null;$('coach').hidden=true;$('tisch').classList.remove('lernt','hilft');document.title='Hold’em am Küchentisch';lernseite()}
+function tutKnopf(A){const s=schrittT();if(s.d)return false;const letzte=TUT.l===Lernen.L.length-1;
+ A.innerHTML=s.i?'<button id="tw">Weiter</button>':s.e?`<div class="drei" style="grid-template-columns:1fr 1fr"><button class="leise" id="tu">Übersicht</button><button id="tn">${letzte?'Zum Quiz':'Nächste Übung'}</button></div>`:'';
+ if(s.i)$('tw').onclick=tutWeiter;if(s.e){$('tu').onclick=tutEnde;$('tn').onclick=()=>{const n=TUT.l+1;if(letzte){tutEnde();quiz()}else uebung(n)}}return true}
+function coach(v,p){const C=$('coach'),T=$('tisch');document.querySelectorAll('.zeig').forEach(e=>e.classList.remove('zeig'));
+ T.classList.toggle('lernt',!!TUT);$('spruch').hidden=!!TUT;
+ if(TUT){const s=schrittT(),t=s.i||s.d||s.e;$('info').textContent=`Übung ${TUT.l+1}: ${Lernen.L[TUT.l].n}`;C.className='';C.hidden=offen;C.innerHTML=(TUT.nein?`<p class="nein">${TUT.nein}</p>`:'')+`<p>${t||(s.l?'Jetzt kommen die restlichen Karten …':'Berta überlegt …')}</p>`;if(s.z)document.querySelector(s.z)?.classList.add('zeig');return}
+ const nurBots=ICH.rolle==='h'&&S.P.every((q,i)=>i===p||q.art==='b');
+ if(!tipps||!nurBots||v.turn!==p||offen){C.hidden=true;T.classList.remove('hilft');return}
+ const k=schl(v);if(k!==tippK){tippK=k;tippT=Lernen.tipp(S,p)}C.className='kurz';C.hidden=false;T.classList.add('hilft');C.innerHTML='<p>'+tippT+'</p>'}
+function quiz(n=0,pkt=0){seite('lernen');$('lernen').classList.add('kurz');const q=Lernen.frage(),kk=(l,c)=>`<div class="kk">${l.map(k=>karte(k,c?(c.includes(k)?'g':'matt'):'')).join('')}</div>`;
+ const mal=w=>{const c=w!=null?q.c:null;$('linnen').innerHTML=`<div class="quiz"><p class="klein">Runde ${n+1} von 8 · ${pkt} richtig</p><h2>Wer gewinnt?</h2><div class="tischk">${kk(q.t,c)}</div><div class="paar">${[['Links',q.a],['Rechts',q.b]].map(([t,h],i)=>`<button data-w="${i}" class="${c&&(q.w===i||q.w===2)?'richtig':''}" ${c?'disabled style="opacity:1"':''}>${kk(h,c)}<span>${c?q.n[i]:t}</span></button>`).join('')}</div>${c?`<p style="margin:0;font-weight:700">${w===q.w?'Richtig!':'Leider nein.'} ${q.w===2?'Beide haben gleich gute fünf Karten, der Pot wird geteilt.':`${q.w?'Rechts':'Links'} gewinnt.${q.gleich?' Bei gleicher Hand entscheiden die höheren Karten.':''}`}</p><button id="qn">${n<7?'Nächste Runde':'Ergebnis'}</button>`:'<button class="leise" data-w="2">Unentschieden</button>'}<button class="leise" id="qz">Zur Übersicht</button></div>`;
+  $('qz').onclick=lernseite;if(c)$('qn').onclick=()=>n<7?quiz(n+1,pkt):quizEnde(pkt);else $('linnen').querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const w=+b.dataset.w;if(w===q.w){pkt++;piep(784,.2)}else piep(260,.2);mal(w)})};mal(null)}
+function quizEnde(p){const F=fertigL();if(p>=6&&!F.includes('q'))ls.set('lern',[...F,'q']);$('linnen').innerHTML=`<div class="quiz"><h2>${p} von 8 richtig</h2><p style="margin:0">${p>=6?'Stark, du liest die Karten sicher.':'Schau dir die Rangfolge noch einmal an und versuch es erneut.'}</p><button id="q1">Noch einmal</button><button class="leise" id="q2">Zur Übersicht</button></div>`+HILFE;$('q1').onclick=()=>quiz();$('q2').onclick=lernseite}
+$('wTipp').checked=tipps;$('wTipp').onchange=e=>{tipps=e.target.checked;ls.set('tipps',tipps)};
 
 /* Lobby */
 look();
