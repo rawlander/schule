@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta name="ablauf" content="2099-12-31">
+<meta name="uebersicht" content="nein">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hold’em">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hold’em zu zweit</title>
+<!-- ===== Ablauf-Prüfung v1: Seite nach dem Ablaufdatum nicht mehr anzeigen ===== -->
+<script>
+(function(){
+ var m=document.querySelector('meta[name="ablauf"]');if(!m||!/^\d{4}-\d{2}-\d{2}$/.test(m.content))return;
+ var d=new Date(),p=function(n){return(n<10?'0':'')+n},heute=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+ var a=m.content.split('-'),txt=a[2]+'.'+a[1]+'.'+a[0];
+ if(heute>m.content){document.documentElement.className+=' ka-abgelaufen';
+  document.addEventListener('DOMContentLoaded',function(){var nl=(document.documentElement.lang||'').slice(0,2)==='nl';
+   document.body.innerHTML='<main class="ka-weg"><h1>'+(nl?'Deze pagina is verlopen':'Diese Seite ist abgelaufen')+'</h1><p>'+
+    (nl?'Ze was beschikbaar tot '+txt+'. Vraag je docent als je haar nog nodig hebt.':'Sie war bis zum '+txt+' verfügbar. Frag deine Lehrkraft, wenn du sie noch brauchst.')+'</p></main>';});}
+ else document.addEventListener('DOMContentLoaded',function(){[].forEach.call(document.querySelectorAll('[data-ablauf-text]'),function(e){e.textContent=txt})});
+})();
+</script>
+<style>
+html.ka-abgelaufen body>*:not(.ka-weg){display:none}
+.ka-weg{max-width:640px;margin:15vh auto;padding:0 20px;font-family:Assistant,Arial,Helvetica,sans-serif;color:#605f5f}
+.ka-weg h1{color:var(--fa,#5B6B8C);font-weight:400;font-size:30px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@500;700;800&display=swap">
+<style>
+:root{--filz:#4a1238;--tief:#2b0a22;--creme:#fff6e6;--zitrone:#ffe14d;--minze:#6fe0bd;--koralle:#ff7f66;--rot:#d2264a;--tinte:#241020;--k:min(17.2vw,10.6vh,104px)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:dark;background:var(--tief);color:var(--creme);font:500 18px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Abril Fatface",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+button{font:800 18px/1.15 Figtree,system-ui,sans-serif;min-height:52px;padding:10px 18px;border:0;border-radius:999px;background:var(--zitrone);color:var(--tinte);cursor:pointer;touch-action:manipulation}
+button.leise{background:#6b2453;color:var(--creme)}button:disabled{opacity:.45;cursor:default}
+:is(button,input,summary):focus-visible{outline:3px solid #fff;outline-offset:3px}
+input[type=text]{width:100%;font:700 20px Figtree,sans-serif;padding:13px 16px;border:0;border-radius:14px;background:var(--creme);color:var(--tinte)}
+/* Karten */
+.c{position:relative;width:var(--k);aspect-ratio:5/7;border-radius:calc(var(--k)*.12);background:var(--creme);color:var(--tinte);box-shadow:0 3px 9px #0007;flex:none;overflow:hidden}
+.c.r{color:var(--rot)}.c b{position:absolute;left:10%;top:3%;font:400 calc(var(--k)*.47)/1 "Abril Fatface",Georgia,serif}
+.c svg{position:absolute;right:7%;bottom:6%;width:56%;height:auto}
+.c.z{background:repeating-linear-gradient(45deg,#ff7f66 0 7px,#e9604a 7px 14px);border:calc(var(--k)*.06) solid var(--creme)}
+.c.l{background:#ffffff12;box-shadow:inset 0 0 0 2px #ffffff26}
+.c.g{outline:4px solid var(--zitrone);outline-offset:-1px}.c.matt{filter:brightness(.55)}
+.c.neu{animation:gib .42s cubic-bezier(.2,.8,.3,1.1) both;animation-delay:var(--d,0s)}@keyframes gib{from{transform:translateY(-60px) rotate(-14deg);opacity:0}}
+/* Lobby */
+.held{background:var(--filz);padding:34px 20px 30px;text-align:center;overflow:hidden}
+.held h1{font-size:clamp(46px,13vw,84px)}.held p{margin:10px auto 0;max-width:30ch;font-size:19px}
+.faecher{display:flex;justify-content:center;--k:min(23vw,120px);margin:8px 0 26px;height:calc(var(--k)*1.55);align-items:flex-end}
+.faecher .c{margin:0 calc(var(--k)*-.13);transform:rotate(var(--w)) translateY(var(--y))}
+.innen{max-width:620px;margin:0 auto;padding:24px 18px 60px;display:grid;gap:22px}
+.box{display:grid;gap:14px}.box h2{font-size:28px}
+fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:8px;font-weight:700}
+.wahl{display:flex;flex-wrap:wrap;gap:8px}.wahl label{position:relative}.wahl input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.wahl span{display:block;padding:11px 17px;border-radius:999px;background:#6b2453;font-weight:700}.wahl input:checked+span{background:var(--minze);color:var(--tinte)}.wahl input:focus-visible+span{outline:3px solid #fff}
+.reihe{display:flex;gap:10px;flex-wrap:wrap}.reihe>*{flex:1 1 auto}
+#code{text-transform:uppercase;letter-spacing:.18em}
+.klein{font-size:16px;color:#e9cfe0;margin:0}
+#grosscode{font:400 clamp(50px,16vw,84px)/1 "Abril Fatface",serif;letter-spacing:.07em;color:var(--zitrone);text-align:center;margin:0}
+#linktext{overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+/* Tisch */
+#tisch{position:fixed;inset:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;background:radial-gradient(ellipse at 50% 42%,#6a1c50,var(--filz) 48%,var(--tief));padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));gap:8px;overflow:auto}
+.kopf{display:flex;align-items:center;gap:10px;font-size:16px}.kopf #info{flex:1}.kopf button{min-height:44px;padding:6px 16px;font-size:16px}
+.sitz{display:flex;align-items:center;justify-content:center;gap:16px}
+.sitz .kk{display:flex;gap:6px}#gegner{--k:min(13vw,7.6vh,74px)}#ich{--k:min(23vw,13.5vh,130px)}
+.wer{display:grid;gap:3px;min-width:128px;padding:9px 14px;border-radius:18px;background:#0003;border:3px solid transparent;flex:0 1 auto}
+.wer.dran{border-color:var(--zitrone)}.wer .n{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:36vw}
+.wer .s{font:400 27px/1 "Abril Fatface",serif;font-variant-numeric:tabular-nums}.wer .a{font-size:16px;color:var(--minze);font-weight:700;min-height:1.45em}
+.d{display:inline-block;background:var(--creme);color:var(--tinte);border-radius:50%;width:22px;height:22px;text-align:center;font-size:14px;line-height:22px;margin-left:5px}
+.mitte{display:grid;align-content:center;justify-items:center;gap:10px}
+#board{display:flex;gap:min(1.4vw,8px)}
+.topf{font:400 clamp(24px,7vw,36px)/1.1 "Abril Fatface",serif}
+.einsatz{font-weight:800;color:var(--zitrone);min-height:1.45em}
+#meld{font-size:19px;font-weight:700;text-align:center;min-height:1.5em;max-width:36ch}
+#blatt{text-align:center;font-weight:700;color:#e9cfe0;min-height:1.45em}
+#akt{display:grid;gap:9px;max-width:620px;width:100%;margin:0 auto;min-height:118px;align-content:end}
+.drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.drei button{min-height:58px;padding:6px 8px}
+.p{background:var(--koralle)}.m{background:var(--minze)}
+.vier{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.vier button{min-height:44px;padding:5px;font-size:16px}
+input[type=range]{width:100%;height:40px;accent-color:var(--zitrone);margin:0}
+#blase{position:absolute;left:50%;top:17%;transform:translateX(-50%);background:var(--creme);color:var(--tinte);border-radius:20px;padding:11px 20px;font-weight:800;z-index:3;white-space:nowrap}
+dialog{border:0;border-radius:24px;background:#5a1844;color:var(--creme);padding:22px;width:min(520px,92vw);max-height:88vh;overflow:auto}dialog::backdrop{background:#12030ecc}
+dialog .box+.box{margin-top:20px}dialog ol{margin:0;padding-left:1.4em}
+@media(orientation:landscape) and (max-height:560px){#tisch{--k:min(8vw,19vh);grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1fr);column-gap:18px}.kopf{grid-column:1/-1}#gegner{grid-area:2/1;--k:12vh}.mitte{grid-area:3/1/5/2}#ich{grid-area:2/2/4/3;--k:20vh}#akt{grid-area:4/2;min-height:0}#blatt{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="lobby">
+<div class="held"><div class="faecher" id="faecher" aria-hidden="true"></div><h1>Hold’em zu zweit</h1><p>Texas Hold’em auf zwei Geräten, egal wie weit ihr auseinander seid. Gespielt wird um Spielchips.</p></div>
+<div class="innen">
+<label class="box"><span>Dein Name</span><input type="text" id="name" maxlength="14" autocomplete="nickname" placeholder="Name"></label>
+<button id="forts" hidden></button>
+<section class="box" id="bMit"><h2>Mitspielen</h2><div class="reihe"><input type="text" id="code" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Tischcode" placeholder="Code" style="flex:1 1 150px"><button id="mit">An den Tisch</button></div></section>
+<section class="box" id="bNeu"><h2>Tisch eröffnen</h2>
+<fieldset><legend>Startchips</legend><div class="wahl" id="wStart"></div></fieldset>
+<fieldset><legend>Blinds verdoppeln</legend><div class="wahl" id="wAuf"></div></fieldset>
+<button id="neu">Tisch eröffnen</button></section>
+<p class="klein" id="lmeld" role="status"></p>
+</div>
+</main>
+<main id="warte" hidden>
+<div class="held"><h1>Tisch ist offen</h1><p>Schick den Link oder den Code an deine Mitspielerin oder deinen Mitspieler.</p></div>
+<div class="innen"><p id="grosscode"></p><div class="reihe"><button id="teilen">Link teilen</button><button id="kopie" class="leise">Link kopieren</button></div><p class="klein" id="linktext"></p><p id="wstat" role="status"></p><button id="abbr" class="leise">Tisch schließen</button></div>
+</main>
+<main id="tisch" hidden>
+<div class="kopf"><span id="info"></span><button class="leise" id="spruch">Spruch</button><button class="leise" id="menue">Menü</button></div>
+<section class="sitz" id="gegner"></section>
+<section class="mitte"><div class="topf" id="topf"></div><div id="board"></div><div class="einsatz" id="einsatz"></div><div id="meld" role="status"></div></section>
+<div><section class="sitz" id="ich"></section><div id="blatt"></div></div>
+<section id="akt"></section>
+<div id="blase" hidden></div>
+</main>
+<dialog id="dlg"></dialog>
+<script src="mqtt.min.js"></script>
+<script src="engine.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),H=Holdem;
+const ls={get(k){try{return JSON.parse(localStorage.getItem('holdem2-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('holdem2-'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('holdem2-'+k)}catch(e){}}};
+const SERVER=(ls.get('server')||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt']);
+const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',wuerfel=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>ABC[x%32]).join('');
+const PFAD=['M50 8C34 30 10 42 10 62c0 20 24 26 35 11-1 10-5 16-12 20h34c-7-4-11-10-12-20 11 15 35 9 35-11C90 42 66 30 50 8z','M50 92C20 66 8 50 8 32 8 8 40 4 50 28 60 4 92 8 92 32c0 18-12 34-42 60z','M50 5L86 50 50 95 14 50z','M50 7c-20 0-27 20-15 33C18 34 6 46 9 60c4 17 27 19 36 7-1 12-5 20-12 26h34c-7-6-11-14-12-26 9 12 32 10 36-7 3-14-9-26-26-20C77 27 70 7 50 7z'];
+const FARBE=['Pik','Herz','Karo','Kreuz'],RANG=['2','3','4','5','6','7','8','9','10','B','D','K','A'];
+const karte=(k,x='',d=0)=>k==null?'<div class="c l"></div>':k<0?`<div class="c z ${x}" style="--d:${d}s"></div>`:`<div class="c ${[1,2].includes(k/13|0)?'r':''} ${x}" style="--d:${d}s" role="img" aria-label="${FARBE[k/13|0]} ${RANG[k%13]}"><b>${RANG[k%13]}</b><svg viewBox="0 0 100 100"><path d="${PFAD[k/13|0]}" fill="currentColor"/></svg></div>`;
+let ICH=null;/* {rolle:'h'|'g',code,id} */let S=null,V=null,namen=['',''],gid=null,gesehen=0,warOn=false,aktX=null,offen=false,letzteSicht=null,uhr=0,lauf=0;
+let ton=ls.get('ton')!==false,AC=null;
+function piep(f,d=.12,v=.12){if(!ton)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
+
+/* Verbindung: verschlüsselt über zwei Vermittlungsserver gleichzeitig, doppelte Nachrichten schaden nicht */
+const N={cl:[],key:null,an:null,
+ async auf(code){this.zu();const te=new TextEncoder(),hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const roh=await crypto.subtle.importKey('raw',te.encode(code),'PBKDF2',false,['deriveBits']);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:te.encode('holdem-zu-zweit-v1'),iterations:200000},roh,384));
+  this.key=await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-GCM',false,['encrypt','decrypt']);
+  const t='holdem2/'+hex(bits.slice(32));this.rein=t+(ICH.rolle==='h'?'/h':'/g');this.raus=t+(ICH.rolle==='h'?'/g':'/h');const k=this.key;
+  for(const u of SERVER){const c=mqtt.connect(u,{clientId:'h2_'+hex(crypto.getRandomValues(new Uint8Array(8))),clean:true,keepalive:20,reconnectPeriod:2500,connectTimeout:9000});
+   c.on('connect',()=>c.subscribe(this.rein,()=>gruss()));c.on('error',()=>{});
+   c.on('message',async(_,m)=>{try{const p=await crypto.subtle.decrypt({name:'AES-GCM',iv:m.slice(0,12)},k,m.slice(12));if(k===N.key)empfang(JSON.parse(new TextDecoder().decode(p)))}catch(e){}});
+   this.cl.push(c)}},
+ zu(){this.cl.forEach(c=>{try{c.end(true)}catch(e){}});this.cl=[];this.key=null},
+ get da(){return this.cl.some(c=>c.connected)},
+ async send(o){if(!this.key)return;const iv=crypto.getRandomValues(new Uint8Array(12)),b=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},this.key,new TextEncoder().encode(JSON.stringify(o))));
+  const m=new Uint8Array(12+b.length);m.set(iv);m.set(b,12);const B=mqtt.Buffer||window.Buffer;for(const c of this.cl)if(c.connected)c.publish(this.raus,B?B.from(m):m)}};
+function gruss(){if(!ICH)return;if(ICH.rolle==='g')N.send({t:'hi',id:ICH.id,name:namen[1],akt:aktX});else if(S&&gid)N.send({t:'st',id:gid,v:H.sicht(S,1),name:namen[0]});else if(gid)N.send({t:'da',id:gid,name:namen[0]})}
+function empfang(m){
+ if(ICH.rolle==='h'){
+  if(m.t!=='hi'&&m.t!=='say')return;
+  if(gid&&m.id!==gid){if(Date.now()-gesehen<20000||m.t!=='hi')return N.send({t:'voll',id:m.id});gid=null}
+  const neu=!gid,wieder=Date.now()-gesehen>12000;gid=m.id;gesehen=Date.now();
+  if(m.t==='say')return blase(m);if(m.name)namen[1]=String(m.name).slice(0,14);
+  if(!S){S=H.neu(ICH.opt);H.geben(S);piep(700,.2);nachher()}
+  else if(m.akt&&tun(1,m.akt)){}else if(neu||wieder){merken();gruss();zeige()}
+ }else{
+  if(m.id!==ICH.id)return;
+  if(m.t==='voll'){const c=ICH.code;verlassen();$('lmeld').textContent=`Am Tisch ${c} sitzen schon zwei.`;return}
+  gesehen=Date.now();if(m.t==='say')return blase(m);if(m.t==='weg'){verlassen();$('lmeld').textContent='Der Tisch wurde geschlossen.';return}
+  if(m.name)namen[0]=String(m.name).slice(0,14);
+  if(m.t==='st'&&(!V||m.v.v>=V.v)){const neu=!V||m.v.v>V.v;V=m.v;if(neu){aktX=null;zeige()}else if(!warOn)zeige()}
+ }}
+/* nur das Gerät, das den Tisch eröffnet hat, führt das Spiel */
+function tun(p,a){
+ if(a.v!==S.v)return false;
+ if(a.t==='weiter'){if(S.phase==='lauf'||S.turn>=0||S.bereit[p])return false;S.bereit[p]=true;S.v++;
+  if(S.bereit[0]&&S.bereit[1]){if(S.phase==='aus'){const v=S.v;S=H.neu(ICH.opt);S.v=v}H.geben(S)}}
+ else if(!H.zug(S,p,a))return false;
+ nachher();return true}
+function nachher(){merken();gruss();zeige();clearTimeout(lauf);if(S.phase==='lauf')lauf=setTimeout(()=>{H.schritt(S);nachher()},S.board.length===5?1500:1700)}
+function zug(a){offen=false;const v=sicht();a.v=v.v;if(ICH.rolle==='h'){if(tun(0,a))gruss()}else{aktX=a;gruss();zeige()}}
+function merken(){if(ICH)ls.set('tisch-'+ICH.rolle,{ICH,S,namen,gid})}
+const sicht=()=>ICH.rolle==='h'?S&&H.sicht(S,0):V;
+setInterval(()=>{if(!ICH)return;gruss();const on=Date.now()-gesehen<13000;if(on!==warOn){warOn=on;if(!$('tisch').hidden)zeige();wartetext()}},3500);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ICH){N.cl.forEach(c=>{if(!c.connected)try{c.reconnect()}catch(e){}});gruss()}});
+addEventListener('online',()=>N.cl.forEach(c=>{if(!c.connected)try{c.reconnect()}catch(e){}}));
+
+/* Anzeige */
+function seite(x){for(const i of['lobby','warte','tisch'])$(i).hidden=i!==x;scrollTo(0,0)}
+function wartetext(){if($('warte').hidden)return;$('wstat').textContent=!N.da?'Verbinde …':ICH.rolle==='h'?'Verbunden. Sobald ihr zu zweit seid, geht es von allein los.':'Verbunden. Warte auf den Tisch. Dort muss die Seite geöffnet sein.'}
+setInterval(wartetext,1000);
+const plus=n=>n.toLocaleString('de-DE');
+function zeige(){
+ const v=sicht();if(!v)return;const p=ICH.rolle==='h'?0:1,o=1-p,alt=letzteSicht,neuH=!alt||alt.hand!==v.hand;seite0();
+ warOn=Date.now()-gesehen<13000;const ende=v.phase==='ende'||v.phase==='aus',c=v.res&&v.res.c;
+ const mark=k=>c?(c.includes(k)?'g':'matt'):'';
+ $('info').textContent=`Hand ${v.hand} · Blinds ${plus(v.bl)}/${plus(v.bl*2)}`;
+ const wer=q=>`<div class="wer ${v.turn===q?'dran':''}"><span class="n">${esc(namen[q]||(q===p?'Du':'Gegenüber'))}${v.btn===q?'<span class="d" title="Dealer">D</span>':''}</span><span class="s">${plus(v.stack[q])}</span><span class="a">${esc(v.letzte[q])}</span></div>`;
+ const auf=alt&&!alt.zeig&&v.zeig;
+ $('gegner').innerHTML=wer(o)+`<div class="kk">${v.hole[o].map((k,i)=>karte(k,(neuH||auf?'neu ':'')+(v.zeig?mark(k):''),i*.12)).join('')}</div>`;
+ $('ich').innerHTML=`<div class="kk">${v.hole[p].map((k,i)=>karte(k,(neuH?'neu ':'')+mark(k),.06+i*.12)).join('')}</div>`+wer(p);
+ const ab=neuH?0:alt.board.length;
+ $('board').innerHTML=[0,1,2,3,4].map(i=>karte(v.board[i],(i>=ab?'neu ':'')+mark(v.board[i]),(i-ab)*.14)).join('');
+ const sum=v.pot+v.bet[0]+v.bet[1];$('topf').textContent=ende?`Pot ${plus(v.res?v.res.pot:0)}`:`Pot ${plus(sum)}`;
+ $('einsatz').textContent=!ende&&v.bet[0]+v.bet[1]?`Dein Einsatz ${plus(v.bet[p])} · Gegenüber ${plus(v.bet[o])}`:'';
+ $('blatt').textContent=v.board.length>=3?H.name(H.beste([...v.hole[p],...v.board]).v):'';
+ const on=esc(namen[o]||'Gegenüber');let m='';
+ if(v.res){const r=v.res;m=r.w<0?`Geteilter Pot: ${r.n[p]}`:r.art==='fold'?(r.w===p?`${on} passt. ${plus(r.pot)} Chips für dich.`:`Du hast gepasst. ${plus(r.pot)} Chips an ${on}.`):(r.w===p?`Du gewinnst mit: ${r.n[p]}`:`${on} gewinnt mit: ${r.n[o]}`);
+  if(v.phase==='aus')m=(r.w===p?'Du hast das Spiel gewonnen! ':`${on} hat das Spiel gewonnen. `)+(r.n?r.n[r.w]:'')}
+ else if(v.phase==='lauf')m='All-in! Die restlichen Karten kommen.';
+ else if(v.turn===p)m='Du bist dran.';else m=`${on} ist dran.`;
+ if(!warOn)m=`Keine Verbindung zu ${on}. Sobald beide Seiten offen sind, geht es weiter.`;
+ $('meld').innerHTML=m;aktionen(v,p,on);
+ document.title=v.turn===p?'Du bist dran · Hold’em':'Hold’em zu zweit';
+ if(!alt||alt.v!==v.v){if(v.turn===p&&(!alt||alt.turn!==p)){piep(660);setTimeout(()=>piep(880),120);try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}else if(v.res&&!(alt&&alt.res)){const w=v.res.w===p;[523,w?659:440,w?784:349].forEach((f,i)=>setTimeout(()=>piep(f,.2),i*130))}else piep(300,.06,.07)}
+ letzteSicht=v}
+function seite0(){if($('tisch').hidden)seite('tisch')}
+function aktionen(v,p,on){
+ const A=$('akt');
+ if(aktX){A.innerHTML='<button disabled>Wird übertragen …</button>';return}
+ if(v.phase==='ende'||v.phase==='aus'){A.innerHTML=`<button id="w" ${v.bereit[p]?'disabled':''}>${v.bereit[p]?`Warte auf ${on} …`:v.phase==='aus'?'Revanche':'Nächste Hand'}</button>`;$('w').onclick=()=>zug({t:'weiter'});return}
+ const e=v.erl;if(!e){offen=false;A.innerHTML='';return}
+ if(offen&&e.kann){
+  const pot=v.pot+v.bet[0]+v.bet[1]+e.call,basis=Math.max(v.bet[0],v.bet[1]),gr=x=>Math.max(e.min,Math.min(e.max,Math.round(x)));
+  A.innerHTML=`<div class="vier"><button class="leise" data-x="${e.min}">Min</button><button class="leise" data-x="${gr(basis+pot/2)}">½ Pot</button><button class="leise" data-x="${gr(basis+pot)}">Pot</button><button class="leise" data-x="${e.max}">Max</button></div><input type="range" id="sl" aria-label="Einsatz" min="${e.min}" max="${e.max}" step="1" value="${e.min}"><div class="drei" style="grid-template-columns:1fr 2fr"><button class="leise" id="zr">Zurück</button><button id="ok"></button></div>`;
+  const sl=$('sl'),t=()=>{const x=+sl.value;$('ok').textContent=(x===v.bet[p]+v.stack[p]?'All-in ':basis?'Erhöhen auf ':'Setzen ')+plus(x)};
+  sl.oninput=()=>{const x=+sl.value,s=v.bl;if(x<e.max&&x>e.min)sl.value=Math.max(e.min,Math.round(x/s)*s);t()};A.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{sl.value=b.dataset.x;t()});t();
+  $('zr').onclick=()=>{offen=false;aktionen(v,p,on)};$('ok').onclick=()=>zug({t:'raise',x:+sl.value});return}
+ A.innerHTML=`<div class="drei"><button class="p" id="f" ${e.call?'':'disabled'}>Passen</button><button class="m" id="c">${e.call?(e.call===v.stack[p]?'All-in ':'Mitgehen ')+plus(e.call):'Schieben'}</button><button id="r" ${e.kann?'':'disabled'}>${Math.max(v.bet[0],v.bet[1])?'Erhöhen':'Setzen'}</button></div>`;
+ $('f').onclick=()=>zug({t:'fold'});$('c').onclick=()=>zug({t:'call'});$('r').onclick=()=>{offen=true;aktionen(v,p,on)};
+}
+/* Sprüche */
+const SPR=['Gut gespielt!','Das war doch ein Bluff!','Ich glaub dir kein Wort.','Trau dich!','Puh, Glück gehabt.','Moment, ich überlege.','Kurze Pause?'];let bt=0,sagId=0;
+function blase(m){if(m.n&&m.n===sagId)return;sagId=m.n;const t=SPR[m.x];if(!t)return;$('blase').textContent=t;$('blase').hidden=false;piep(980,.08);clearTimeout(bt);bt=setTimeout(()=>$('blase').hidden=true,4000)}
+function dialog(h){$('dlg').innerHTML=h+'<div class="box" style="margin-top:20px"><button class="leise" id="dz">Schließen</button></div>';$('dz').onclick=()=>$('dlg').close();if(!$('dlg').open)$('dlg').showModal()}
+$('spruch').onclick=()=>{dialog('<div class="box"><h2>Was sagst du?</h2>'+SPR.map((t,i)=>`<button class="leise" data-i="${i}">${t}</button>`).join('')+'</div>');$('dlg').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{N.send({t:'say',x:+b.dataset.i,n:Math.random(),id:ICH.rolle==='g'?ICH.id:gid});$('dlg').close()})};
+$('menue').onclick=()=>{dialog(`<div class="box"><h2>Tisch ${esc(ICH.code)}</h2><p class="klein">Seite zugemacht? Einfach neu öffnen und auf „Weiterspielen“ tippen.</p><button class="leise" id="dt">Ton ${ton?'aus':'an'}</button><button class="p" id="dw">Spiel verlassen</button></div><div class="box"><h3 style="font-size:24px">Was schlägt was?</h3><ol><li>Royal Flush</li><li>Straight Flush: fünf in Folge, eine Farbe</li><li>Vierling</li><li>Full House: Drilling und Paar</li><li>Flush: fünf einer Farbe</li><li>Straße: fünf in Folge</li><li>Drilling</li><li>Zwei Paare</li><li>Ein Paar</li><li>Höchste Karte</li></ol><p class="klein">B = Bube, D = Dame, K = König, A = Ass. Es zählen die besten fünf aus deinen zwei und den fünf gemeinsamen Karten. Der Dealer (D) zahlt den Small Blind und beginnt vor dem Flop, danach beginnt das Gegenüber.</p></div>`);
+ $('dt').onclick=()=>{ton=!ton;ls.set('ton',ton);$('dt').textContent='Ton '+(ton?'aus':'an')};
+ $('dw').onclick=e=>{if(e.target.dataset.s){$('dlg').close();verlassen(true)}else{e.target.dataset.s=1;e.target.textContent=ICH.rolle==='h'?'Wirklich? Der Spielstand geht verloren.':'Wirklich verlassen?'}}};
+
+/* Lobby */
+$('faecher').innerHTML=[12,24,49,35].map((k,i)=>karte(k).replace('--d:0s',`--w:${(i-1.5)*12}deg;--y:${Math.abs(i-1.5)**2*5}%`)).join('');
+const opt=ls.get('opt')||{start:1000,sb:10,auf:10};
+function radios(id,l,f){$(id).innerHTML=l.map(([v,t])=>`<label><input type="radio" name="${id}" value="${v}" ${opt[f]===v?'checked':''}><span>${t}</span></label>`).join('');$(id).onchange=e=>{opt[f]=+e.target.value;ls.set('opt',opt)}}
+radios('wStart',[[500,'500'],[1000,'1.000'],[2000,'2.000']],'start');radios('wAuf',[[0,'nie'],[10,'alle 10 Hände'],[20,'alle 20 Hände']],'auf');
+$('name').value=ls.get('name')||'';
+const einladung=()=>location.origin+location.pathname+'?mit#'+ICH.code;
+function nameOk(r){const n=$('name').value.trim();if(!n){$('lmeld').textContent='';$('name').focus();$('name').placeholder='Bitte erst deinen Namen eintragen';return false}ls.set('name',n);namen=r==='h'?[n,'']:['',n];return true}
+async function los(){letzteSicht=null;gesehen=0;warOn=false;aktX=null;merken();const g=ICH.rolle==='g';$('grosscode').textContent=ICH.code;$('linktext').textContent=einladung();
+ $('warte').querySelector('h1').textContent=g?'Du bist dabei':'Tisch ist offen';$('warte').querySelector('.held p').textContent=g?'Gleich geht es los.':'Schick den Link oder den Code an deine Mitspielerin oder deinen Mitspieler.';
+ $('teilen').parentNode.hidden=$('linktext').hidden=g;$('abbr').textContent=g?'Zurück':'Tisch schließen';
+ if(sicht())zeige();else seite('warte');wartetext();
+ try{await N.auf(ICH.code)}catch(e){$('wstat').textContent='Dein Browser unterstützt die verschlüsselte Verbindung nicht.'}
+ if(S&&S.phase==='lauf')nachher()}
+function verlassen(selbst){if(selbst&&ICH.rolle==='h'&&gid)N.send({t:'weg',id:gid});clearTimeout(lauf);ls.del('tisch-'+ICH.rolle);const k=N.key;ICH=null;S=V=gid=aktX=letzteSicht=null;setTimeout(()=>{if(N.key===k)N.zu()},400);history.replaceState(null,'',location.pathname);document.title='Hold’em zu zweit';start()}
+$('neu').onclick=()=>{if(!nameOk('h'))return;ICH={rolle:'h',code:wuerfel(6),opt:{...opt}};S=null;gid=null;los()};
+$('mit').onclick=()=>{const c=$('code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6){$('lmeld').textContent='Der Code hat sechs Zeichen.';$('code').focus();return}if(!nameOk('g'))return;const a=ls.get('tisch-g');ICH={rolle:'g',code:c,id:a&&a.ICH.code===c?a.ICH.id:wuerfel(12)};V=null;los()};
+$('code').onkeydown=e=>{if(e.key==='Enter')$('mit').click()};
+$('abbr').onclick=()=>verlassen(true);
+$('kopie').onclick=async()=>{try{await navigator.clipboard.writeText(einladung());$('kopie').textContent='Kopiert';setTimeout(()=>$('kopie').textContent='Link kopieren',1800)}catch(e){$('wstat').textContent='Kopieren ging nicht. Markiere den Link von Hand.'}};
+$('teilen').hidden=!navigator.share;$('teilen').onclick=()=>navigator.share({title:'Hold’em zu zweit',text:`Komm an meinen Pokertisch, Code ${ICH.code}:`,url:einladung()}).catch(()=>{});
+function start(){seite('lobby');const gast=location.search==='?mit',code=decodeURIComponent(location.hash.slice(1)).toUpperCase().slice(0,6);if(code)$('code').value=code;
+ $('bNeu').hidden=gast&&!!code;
+ const a=gast?ls.get('tisch-g'):ls.get('tisch-h')||ls.get('tisch-g'),ok=a&&a.ICH&&(!code||a.ICH.code===code);$('forts').hidden=!ok;
+ if(ok){$('forts').textContent=`Weiterspielen an Tisch ${a.ICH.code}`;$('forts').onclick=()=>{ICH=a.ICH;S=a.S;namen=a.namen;gid=a.gid;V=null;los()}}}
+start();
+}
+</script>
+</body>
+</html>
