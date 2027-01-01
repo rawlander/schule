@@ -121,7 +121,7 @@ dialog .box+.box{margin-top:20px}dialog ol{margin:0;padding-left:1.4em}
 {
 const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),H=Holdem;
 const ls={get(k){try{return JSON.parse(localStorage.getItem('holdem2-'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('holdem2-'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('holdem2-'+k)}catch(e){}}};
-const SERVER=(ls.get('server')||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt']);
+const SERVER=(ls.get('server')||['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt']);
 const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',wuerfel=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>ABC[x%32]).join('');
 const PFAD=['M50 8C34 30 10 42 10 62c0 20 24 26 35 11-1 10-5 16-12 20h34c-7-4-11-10-12-20 11 15 35 9 35-11C90 42 66 30 50 8z','M50 92C20 66 8 50 8 32 8 8 40 4 50 28 60 4 92 8 92 32c0 18-12 34-42 60z','M50 5L86 50 50 95 14 50z','M50 7c-20 0-27 20-15 33C18 34 6 46 9 60c4 17 27 19 36 7-1 12-5 20-12 26h34c-7-6-11-14-12-26 9 12 32 10 36-7 3-14-9-26-26-20C77 27 70 7 50 7z'];
 const FARBE=['Pik','Herz','Karo','Kreuz'],RANG=['2','3','4','5','6','7','8','9','10','B','D','K','A'];
@@ -130,7 +130,7 @@ let ICH=null;/* {rolle:'h'|'g',code,id} */let S=null,V=null,namen=['',''],gid=nu
 let ton=ls.get('ton')!==false,AC=null;
 function piep(f,d=.12,v=.12){if(!ton)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
 
-/* Verbindung: verschlüsselt über zwei Vermittlungsserver gleichzeitig, doppelte Nachrichten schaden nicht */
+/* Verbindung: verschlüsselt über drei Vermittlungsserver gleichzeitig, doppelte Nachrichten schaden nicht */
 const N={cl:[],key:null,an:null,
  async auf(code){this.zu();const te=new TextEncoder(),hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
   const roh=await crypto.subtle.importKey('raw',te.encode(code),'PBKDF2',false,['deriveBits']);
@@ -178,8 +178,9 @@ addEventListener('online',()=>N.cl.forEach(c=>{if(!c.connected)try{c.reconnect()
 
 /* Anzeige */
 function seite(x){for(const i of['lobby','warte','tisch'])$(i).hidden=i!==x;scrollTo(0,0)}
-function wartetext(){if($('warte').hidden)return;$('wstat').textContent=!N.da?'Verbinde …':ICH.rolle==='h'?'Verbunden. Sobald ihr zu zweit seid, geht es von allein los.':'Verbunden. Warte auf den Tisch. Dort muss die Seite geöffnet sein.'}
+function wartetext(){if($('warte').hidden)return;$('wstat').textContent=!N.da?'Verbinde … Klappt das nicht, probier es einmal ohne WLAN über mobile Daten.':ICH.rolle==='h'?'Verbunden. Sobald ihr zu zweit seid, geht es von allein los.':'Verbunden. Warte auf den Tisch. Dort muss die Seite geöffnet sein.'}
 setInterval(wartetext,1000);
+const netz=()=>`${N.cl.filter(c=>c.connected).length} von ${N.cl.length} Servern erreichbar`;
 const plus=n=>n.toLocaleString('de-DE');
 function zeige(){
  const v=sicht();if(!v)return;const p=ICH.rolle==='h'?0:1,o=1-p,alt=letzteSicht,neuH=!alt||alt.hand!==v.hand;seite0();
@@ -225,7 +226,7 @@ const SPR=['Gut gespielt!','Das war doch ein Bluff!','Ich glaub dir kein Wort.',
 function blase(m){if(m.n&&m.n===sagId)return;sagId=m.n;const t=SPR[m.x];if(!t)return;$('blase').textContent=t;$('blase').hidden=false;piep(980,.08);clearTimeout(bt);bt=setTimeout(()=>$('blase').hidden=true,4000)}
 function dialog(h){$('dlg').innerHTML=h+'<div class="box" style="margin-top:20px"><button class="leise" id="dz">Schließen</button></div>';$('dz').onclick=()=>$('dlg').close();if(!$('dlg').open)$('dlg').showModal()}
 $('spruch').onclick=()=>{dialog('<div class="box"><h2>Was sagst du?</h2>'+SPR.map((t,i)=>`<button class="leise" data-i="${i}">${t}</button>`).join('')+'</div>');$('dlg').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{N.send({t:'say',x:+b.dataset.i,n:Math.random(),id:ICH.rolle==='g'?ICH.id:gid});$('dlg').close()})};
-$('menue').onclick=()=>{dialog(`<div class="box"><h2>Tisch ${esc(ICH.code)}</h2><p class="klein">Seite zugemacht? Einfach neu öffnen und auf „Weiterspielen“ tippen.</p><button class="leise" id="dt">Ton ${ton?'aus':'an'}</button><button class="p" id="dw">Spiel verlassen</button></div><div class="box"><h3 style="font-size:24px">Was schlägt was?</h3><ol><li>Royal Flush</li><li>Straight Flush: fünf in Folge, eine Farbe</li><li>Vierling</li><li>Full House: Drilling und Paar</li><li>Flush: fünf einer Farbe</li><li>Straße: fünf in Folge</li><li>Drilling</li><li>Zwei Paare</li><li>Ein Paar</li><li>Höchste Karte</li></ol><p class="klein">B = Bube, D = Dame, K = König, A = Ass. Es zählen die besten fünf aus deinen zwei und den fünf gemeinsamen Karten. Der Dealer (D) zahlt den Small Blind und beginnt vor dem Flop, danach beginnt das Gegenüber.</p></div>`);
+$('menue').onclick=()=>{dialog(`<div class="box"><h2>Tisch ${esc(ICH.code)}</h2><p class="klein">Seite zugemacht? Einfach neu öffnen und auf „Weiterspielen“ tippen.</p><p class="klein">${netz()}</p><button class="leise" id="dt">Ton ${ton?'aus':'an'}</button><button class="p" id="dw">Spiel verlassen</button></div><div class="box"><h3 style="font-size:24px">Was schlägt was?</h3><ol><li>Royal Flush</li><li>Straight Flush: fünf in Folge, eine Farbe</li><li>Vierling</li><li>Full House: Drilling und Paar</li><li>Flush: fünf einer Farbe</li><li>Straße: fünf in Folge</li><li>Drilling</li><li>Zwei Paare</li><li>Ein Paar</li><li>Höchste Karte</li></ol><p class="klein">B = Bube, D = Dame, K = König, A = Ass. Es zählen die besten fünf aus deinen zwei und den fünf gemeinsamen Karten. Der Dealer (D) zahlt den Small Blind und beginnt vor dem Flop, danach beginnt das Gegenüber.</p></div>`);
  $('dt').onclick=()=>{ton=!ton;ls.set('ton',ton);$('dt').textContent='Ton '+(ton?'aus':'an')};
  $('dw').onclick=e=>{if(e.target.dataset.s){$('dlg').close();verlassen(true)}else{e.target.dataset.s=1;e.target.textContent=ICH.rolle==='h'?'Wirklich? Der Spielstand geht verloren.':'Wirklich verlassen?'}}};
 
