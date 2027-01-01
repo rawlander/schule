@@ -1,17 +1,6 @@
 {
- "stand": "2026-12-31",
+ "stand": "2027-01-01",
  "seiten": [
-  {
-   "ordner": "q1-nl-filmles-de-storm",
-   "titel": "Kijkopdrachten · De Storm (2009) · Watersnoodramp 1953",
-   "kurs": "Q1 Niederländisch",
-   "ablauf": "2026-12-31",
-   "pfad": "seiten/q1-nl-filmles-de-storm/",
-   "fach": "Niederländisch",
-   "stufe": "Q1",
-   "reihe": "Proefwerk-voorbereiding",
-   "unterseiten": []
-  },
   {
    "ordner": "q1-nl-proefwerk-klimaat",
    "titel": "Op weg naar het proefwerk",
