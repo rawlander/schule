@@ -28,6 +28,7 @@ html.ka-abgelaufen body>*:not(.ka-weg){display:none}
 .ka-weg h1{color:var(--fa,#5B6B8C);font-weight:400;font-size:30px}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Figtree:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="karten.css?v=1">
 <style>
 :root{--filz:#4a1238;--tief:#2b0a22;--creme:#fff6e6;--zitrone:#ffe14d;--minze:#6fe0bd;--koralle:#ff7f66;--rot:#d2264a;--tinte:#241020;--k:min(17.2vw,10.6vh,104px)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -131,6 +132,7 @@ dialog .box+.box{margin-top:20px}dialog ol{margin:0;padding-left:1.4em}
 <dialog id="dlg"></dialog>
 <script src="mqtt.min.js"></script>
 <script src="engine.js?v=3"></script>
+<script src="karten.js?v=1"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),H=Holdem;
@@ -139,7 +141,14 @@ const SERVER=(ls.get('server')||['wss://mqtt.eclipseprojects.io:443/mqtt','wss:/
 const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',wuerfel=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>ABC[x%32]).join('');
 const PFAD=['M50 8C34 30 10 42 10 62c0 20 24 26 35 11-1 10-5 16-12 20h34c-7-4-11-10-12-20 11 15 35 9 35-11C90 42 66 30 50 8z','M50 92C20 66 8 50 8 32 8 8 40 4 50 28 60 4 92 8 92 32c0 18-12 34-42 60z','M50 5L86 50 50 95 14 50z','M50 7c-20 0-27 20-15 33C18 34 6 46 9 60c4 17 27 19 36 7-1 12-5 20-12 26h34c-7-6-11-14-12-26 9 12 32 10 36-7 3-14-9-26-26-20C77 27 70 7 50 7z'];
 const FARBE=['Pik','Herz','Karo','Kreuz'],RANG=['2','3','4','5','6','7','8','9','10','B','D','K','A'];
-const karte=(k,x='',d=0)=>k==null?'<div class="c l"></div>':k<0?`<div class="c z ${x}" style="--d:${d}s"></div>`:`<div class="c ${[1,2].includes(k/13|0)?'r':''} ${x}" style="--d:${d}s" role="img" aria-label="${FARBE[k/13|0]} ${RANG[k%13]}"><b>${RANG[k%13]}</b><svg viewBox="0 0 100 100"><path d="${PFAD[k/13|0]}" fill="currentColor"/></svg></div>`;
+let bild=ls.get('bild')!==false,bew=ls.get('bew')!==false;
+const karte=(k,x='',d=0)=>k==null?'<div class="c l"></div>':k<0?`<div class="c z ${x}" style="--d:${d}s">${bild?Kartenbild.RUECK:''}</div>`:`<div class="c f${k/13|0} ${[1,2].includes(k/13|0)?'r':''} ${x}" style="--d:${d}s" role="img" aria-label="${FARBE[k/13|0]} ${RANG[k%13]}"><b>${RANG[k%13]}</b><svg class="sy" viewBox="0 0 100 100"><path d="${PFAD[k/13|0]}" fill="currentColor"/></svg>${bild?Kartenbild.motiv(k%13):''}</div>`;
+function look(){document.body.classList.toggle('trop',bild);document.body.classList.toggle('still',!bew);$('ich').classList.add('lebt');$('faecher').classList.add('lebt');
+ $('faecher').innerHTML=[12,24,49,35].map((k,i)=>karte(k).replace('--d:0s',`--w:${(i-1.5)*12}deg;--y:${Math.abs(i-1.5)**2*5}%`)).join('')}
+/* Parallaxe: Farbflächen verschieben sich leicht gegen die Tinte, per Maus, Finger oder Neigung */
+{let x=0,y=0,raf=0;const z=(a,b)=>{x=Math.max(-1,Math.min(1,a));y=Math.max(-1,Math.min(1,b));if(!raf&&bild&&bew)raf=requestAnimationFrame(()=>{raf=0;const s=document.documentElement.style;s.setProperty('--mx',x.toFixed(2));s.setProperty('--my',y.toFixed(2))})};
+addEventListener('pointermove',e=>z(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1),{passive:true});addEventListener('pointerdown',e=>z(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1),{passive:true});
+if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission!=='function')addEventListener('deviceorientation',e=>{if(e.gamma!=null)z(e.gamma/30,((e.beta||0)-45)/30)},{passive:true})}
 let ICH=null;/* {rolle:'h'|'g',code,id,name} */let S=null,V=null,da={},gesehen=0,warOn=false,aktX=null,offen=false,letzteSicht=null,lauf=0,wuhr=0,wann=0;
 let ton=ls.get('ton')!==false,AC=null;
 function piep(f,d=.12,v=.12){if(!ton)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch(e){}}
@@ -281,15 +290,16 @@ $('spruch').onclick=()=>{dialog('<div class="box"><h2>Was sagst du?</h2>'+SPR.ma
 const HILFE=`<div class="box"><h3 style="font-size:24px">Was schlägt was?</h3><ol><li>Royal Flush</li><li>Straight Flush: fünf in Folge, eine Farbe</li><li>Vierling</li><li>Full House: Drilling und Paar</li><li>Flush: fünf einer Farbe</li><li>Straße: fünf in Folge</li><li>Drilling</li><li>Zwei Paare</li><li>Ein Paar</li><li>Höchste Karte</li></ol><p class="klein">B = Bube, D = Dame, K = König, A = Ass. Es zählen die besten fünf aus deinen zwei und den fünf gemeinsamen Karten. Wer weniger Chips gesetzt hat als andere, kann nur den Teil des Pots gewinnen, den er mitbezahlt hat. Um den Rest spielen die anderen im Nebenpot.</p></div>`;
 $('menue').onclick=menue;
 function menue(){const h=ICH.rolle==='h',v=sicht(),P=v.P.map((p,i)=>[p,i]).filter(([p])=>!p.weg);
- dialog(`<div class="box"><h2>Tisch ${esc(ICH.code)}</h2><p class="klein">${netz()}. Seite zugemacht? Einfach neu öffnen und auf „Weiterspielen“ tippen.</p>${h?`<button class="leise" id="dk">Einladungslink kopieren</button><ul class="plaetze">${P.map(([p,i])=>`<li><span>${esc(p.name)}<small>${artText(p)}</small></span>${i!==v.ich?`<button class="leise" data-raus="${i}">Entfernen</button>`:''}</li>`).join('')}</ul>${P.length<H.MAX?`<p style="margin:0;font-weight:700">Bot ab der nächsten Hand dazusetzen</p><div class="reihe">${Object.keys(STUFEN).map(k=>`<button class="leise" data-bot="${k}">${STUFEN[k]}</button>`).join('')}</div>`:''}<button class="leise" id="dn">Neues Spiel, alle mit vollen Chips</button>`:''}<button class="leise" id="dt">Ton ${ton?'aus':'an'}</button><button class="p" id="dw">Spiel verlassen</button></div>`+HILFE);
+ dialog(`<div class="box"><h2>Tisch ${esc(ICH.code)}</h2><p class="klein">${netz()}. Seite zugemacht? Einfach neu öffnen und auf „Weiterspielen“ tippen.</p>${h?`<button class="leise" id="dk">Einladungslink kopieren</button><ul class="plaetze">${P.map(([p,i])=>`<li><span>${esc(p.name)}<small>${artText(p)}</small></span>${i!==v.ich?`<button class="leise" data-raus="${i}">Entfernen</button>`:''}</li>`).join('')}</ul>${P.length<H.MAX?`<p style="margin:0;font-weight:700">Bot ab der nächsten Hand dazusetzen</p><div class="reihe">${Object.keys(STUFEN).map(k=>`<button class="leise" data-bot="${k}">${STUFEN[k]}</button>`).join('')}</div>`:''}<button class="leise" id="dn">Neues Spiel, alle mit vollen Chips</button>`:''}<button class="leise" id="dt">Ton ${ton?'aus':'an'}</button><div class="reihe"><button class="leise" id="db">Karten: ${bild?'schlicht':'bunt'}</button><button class="leise" id="dm">Bewegung ${bew?'aus':'an'}</button></div><button class="p" id="dw">Spiel verlassen</button></div>`+HILFE);
  $('dt').onclick=()=>{ton=!ton;ls.set('ton',ton);$('dt').textContent='Ton '+(ton?'aus':'an')};
+ $('db').onclick=()=>{bild=!bild;ls.set('bild',bild);look();zeige();menue()};$('dm').onclick=()=>{bew=!bew;ls.set('bew',bew);look();menue()};
  if(h){entfernen($('dlg'),menue);$('dlg').querySelectorAll('[data-bot]').forEach(b=>b.onclick=()=>{setzeBot(b.dataset.bot);nachher();menue()});
   $('dk').onclick=async()=>{try{await navigator.clipboard.writeText(einladung());$('dk').textContent='Kopiert'}catch(e){$('dk').textContent=einladung()}};
   $('dn').onclick=e=>{if(!e.target.dataset.s){e.target.dataset.s=1;e.target.textContent='Wirklich neu anfangen?';return}$('dlg').close();clearTimeout(lauf);revanche();nachher()}}
  $('dw').onclick=e=>{if(e.target.dataset.s){$('dlg').close();verlassen(true)}else{e.target.dataset.s=1;e.target.textContent=h?'Wirklich? Der Tisch schließt für alle.':'Wirklich verlassen?'}}};
 
 /* Lobby */
-$('faecher').innerHTML=[12,24,49,35].map((k,i)=>karte(k).replace('--d:0s',`--w:${(i-1.5)*12}deg;--y:${Math.abs(i-1.5)**2*5}%`)).join('');
+look();
 const opt=ls.get('opt')||{start:1000,sb:10,auf:10,anz:3,stufe:'mittel'};
 function radios(id,l,f){$(id).innerHTML=l.map(([v,t])=>`<label><input type="radio" name="${id}" value="${v}" ${opt[f]===v?'checked':''}><span>${t}</span></label>`).join('');$(id).onchange=e=>{opt[f]=isNaN(e.target.value)?e.target.value:+e.target.value;ls.set('opt',opt)}}
 radios('wAnz',[1,2,3,4,5].map(n=>[n,n===1?'1 Bot':n+' Bots']),'anz');radios('wStufe',Object.entries(STUFEN),'stufe');radios('wStart',[[500,'500'],[1000,'1.000'],[2000,'2.000']],'start');radios('wAuf',[[0,'nie'],[10,'alle 10 Hände'],[20,'alle 20 Hände']],'auf');
